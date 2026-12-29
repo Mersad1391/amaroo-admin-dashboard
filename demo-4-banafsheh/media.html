@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light" data-accent="purple" data-skin="banafsheh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>گالری رسانه — بنفشه | داشبورد مدیریت سایت</title>
+  <meta name="description" content="مدیریت تصاویر، ویدیوها و سندهای سایت" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f1fb" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f0a1c" />
+  <link rel="canonical" href="media.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="بنفشه" />
+  <meta property="og:locale" content="fa_IR" />
+  <meta property="og:title" content="گالری رسانه — بنفشه | داشبورد مدیریت سایت" />
+  <meta property="og:description" content="بارگذاری و مدیریت تصاویر، ویدیوها و سندهای سایت" />
+  <meta property="og:image" content="assets/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="گالری رسانه — بنفشه" />
+  <meta name="twitter:description" content="رسانه‌های سایت در داشبورد بنفشه" />
+  <meta name="twitter:image" content="assets/og-cover.png" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%237c3aed'/%3E%3Cpath d='M16 40l10-11 8 8 14-16' fill='none' stroke='white' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="js/boot.js"></script>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/extras.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/skin.css" />
+</head>
+<body data-page="media">
+  <section class="page" id="page-media">
+    <div class="page-head">
+      <div class="ph-txt"><h2>گالری رسانه</h2><p>تصاویر، ویدیوها و سندهای سایت</p></div>
+    </div>
+    <label class="drop" id="dropZone">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4" /><path d="m7 9 5-5 5 5" /><path d="M5 20h14" /></svg>
+      <b>فایل‌ها را اینجا رها کنید</b>
+      <span>یا برای انتخاب کلیک کنید</span>
+      <input id="mediaPick" type="file" multiple accept="image/*,video/*,.pdf,.doc,.docx" />
+    </label>
+    <div class="toolbar">
+      <div class="chips" id="mediaChips" role="group" aria-label="نوع فایل"></div>
+      <span class="grow"></span>
+      <span class="usage">فضای مصرف‌شده: <b id="mediaUsage"></b></span>
+      <span class="usage-bar" id="mediaMeter" style="--sc:var(--brand)"></span>
+    </div>
+    <div class="mgrid" id="mediaGrid"></div>
+  </section>
+
+  <script src="js/core.js"></script>
+  <script src="js/avatar.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/pages.js"></script>
+  <script src="js/modules.js"></script>
+  <script src="js/fx.js"></script>
+  <script src="js/motion.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

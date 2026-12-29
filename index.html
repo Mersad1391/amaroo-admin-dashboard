@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>کاتالوگ دموهای پنل مدیریت — آمارو</title>
+  <meta name="description" content="کاتالوگ پنج دموی پنل مدیریت فارسی و راست‌چین آمارو: امکانات یکسان، پنج ظاهر متفاوت" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#15202b" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f7f8fa; --surface: #ffffff; --ink: #15202b; --ink-2: #4b5563; --ink-3: #8a94a0; --line: #e5e8ec;
+      --navy: #15202b; --font: 'Vazirmatn', Tahoma, system-ui, sans-serif;
+      --shadow: 0 12px 32px -20px rgba(21, 32, 43, .35), 0 1px 3px rgba(21, 32, 43, .06);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    body { margin: 0; font-family: var(--font); font-size: .95rem; line-height: 1.8; color: var(--ink); background: var(--bg); }
+    h1, h2, h3, p { margin: 0; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    code { font-family: ui-monospace, 'SF Mono', Consolas, monospace; font-size: .86em; direction: ltr; unicode-bidi: embed; padding: 1px 6px; border-radius: 6px; background: var(--surface); border: 1px solid var(--line); }
+    .wrap { width: min(1200px, 100% - 32px); margin: 0 auto; }
+    :focus-visible { outline: 3px solid #2563eb; outline-offset: 3px; }
+    .fa { font-variant-numeric: tabular-nums; }
+
+    /* ---------- سربرگ ---------- */
+    .hero { position: relative; overflow: hidden; color: #fff; background: radial-gradient(900px 400px at 100% -10%, rgba(94, 234, 212, .28), transparent 60%), radial-gradient(700px 400px at 0 110%, rgba(251, 191, 36, .2), transparent 60%), var(--navy); padding: 56px 0 44px; }
+    .eyebrow { display: inline-block; padding: 2px 12px; border: 1px solid rgba(255, 255, 255, .25); border-radius: 999px; font-size: .76rem; font-weight: 600; color: rgba(255, 255, 255, .8); }
+    .hero h1 { margin-top: 14px; font-size: clamp(1.6rem, 3.2vw, 2.5rem); font-weight: 900; line-height: 1.35; letter-spacing: -.02em; }
+    .hero .lead { max-width: 800px; margin-top: 10px; font-size: 1rem; color: rgba(255, 255, 255, .78); }
+    .toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; padding: 0; list-style: none; }
+    .toc a { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px; border-radius: 999px; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .14); font-size: .84rem; font-weight: 600; transition: background-color .15s; }
+    .toc a:hover { background: rgba(255, 255, 255, .16); }
+    .toc i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); font-style: normal; }
+    .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 26px; }
+    .facts div { padding: 12px 14px; border: 1px solid rgba(255, 255, 255, .12); border-radius: 12px; background: rgba(255, 255, 255, .05); }
+    .facts b { display: block; font-size: 1.5rem; font-weight: 900; line-height: 1.3; }
+    .facts span { font-size: .78rem; color: rgba(255, 255, 255, .7); }
+
+    /* ---------- بخش‌ها و کارت دمو ---------- */
+    main { padding: 36px 0 64px; }
+    section { margin-top: 40px; }
+    .sec-h { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .sec-h h2 { font-size: 1.3rem; font-weight: 900; }
+    .sec-h p { font-size: .84rem; color: var(--ink-3); }
+    .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+    .card { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); overflow: hidden; transition: transform .2s, box-shadow .2s; }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 20px 44px -22px rgba(21, 32, 43, .4), 0 1px 3px rgba(21, 32, 43, .06); }
+    .card.wide { grid-column: 1 / -1; }
+    .shot { display: block; position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #e9ecf0; border-bottom: 1px solid var(--line); }
+    .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform .4s; }
+    .card:hover .shot img { transform: scale(1.02); }
+    .body { display: flex; flex-direction: column; gap: 8px; padding: 20px 22px 22px; flex: 1; }
+    .title { display: flex; align-items: center; gap: 12px; }
+    .num { width: 36px; height: 36px; flex: none; display: grid; place-items: center; border-radius: 12px; background: var(--c); color: #fff; font-weight: 900; font-size: 1.05rem; }
+    .title h3 { font-size: 1.2rem; font-weight: 900; line-height: 1.3; }
+    .title small { display: block; font-size: .72rem; color: var(--ink-3); font-weight: 500; line-height: 1.4; }
+    .title .go { margin-inline-start: auto; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { padding: 2px 10px; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); font-size: .72rem; font-weight: 600; color: var(--ink-2); white-space: nowrap; }
+    .tag.dark { background: #1f2937; color: #f9fafb; border-color: transparent; }
+    .desc { font-size: .88rem; color: var(--ink-2); }
+    .pages { display: flex; flex-wrap: wrap; gap: 6px 12px; margin: 4px 0 0; padding: 0; list-style: none; font-size: .8rem; font-weight: 600; }
+    .pages a { display: inline-flex; align-items: center; gap: 4px; color: var(--c2); }
+    .pages a:hover { text-decoration: underline; }
+    .pages .more { color: var(--ink-3); font-weight: 500; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 18px; border-radius: 999px; background: var(--c); color: #fff; font-size: .84rem; font-weight: 700; white-space: nowrap; transition: filter .15s, transform .15s; }
+    .btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: auto; padding-top: 10px; }
+    .actions .ghost { background: var(--surface); color: var(--ink); border: 1px solid #d1d5db; }
+    .actions .ghost:hover { border-color: var(--c); color: var(--c); filter: none; }
+
+    /* ---------- جدول مقایسه و گالری ---------- */
+    .table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }
+    table { width: 100%; min-width: 760px; border-collapse: collapse; font-size: .86rem; }
+    th, td { padding: 12px 16px; text-align: start; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-size: .74rem; font-weight: 700; color: var(--ink-3); background: #f3f4f6; white-space: nowrap; }
+    tr:last-child td { border-bottom: 0; }
+    tbody tr:hover td { background: #fafafa; }
+    td b { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; white-space: nowrap; }
+    td b i { width: 12px; height: 12px; border-radius: 4px; background: var(--c); font-style: normal; }
+    .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .gallery a { display: block; overflow: hidden; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow); }
+    .gallery img { aspect-ratio: 16 / 9; width: 100%; object-fit: cover; object-position: top center; }
+    .gallery span { display: block; padding: 10px 14px; font-size: .8rem; font-weight: 600; }
+
+    /* ---------- راهنما ---------- */
+    .guide { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; }
+    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; box-shadow: var(--shadow); }
+    .panel h3 { font-size: 1rem; font-weight: 800; margin-bottom: 8px; }
+    .panel ol, .panel ul { margin: 0; padding-inline-start: 20px; font-size: .86rem; color: var(--ink-2); }
+    .panel li { margin-bottom: 4px; }
+    pre { margin: 0; padding: 14px 16px; border-radius: 12px; background: var(--navy); color: #e5e7eb; font-size: .78rem; line-height: 1.7; direction: ltr; text-align: left; overflow-x: auto; font-family: ui-monospace, 'SF Mono', Consolas, monospace; }
+    footer { padding: 24px 0 40px; text-align: center; font-size: .8rem; color: var(--ink-3); }
+    .skip { position: absolute; inset-inline-start: -999px; }
+    .skip:focus { inset-inline-start: 12px; top: 12px; z-index: 10; padding: 8px 14px; background: #fff; color: var(--ink); border-radius: 8px; }
+
+    @media (max-width: 900px) {
+      .cards, .gallery, .guide { grid-template-columns: minmax(0, 1fr); }
+      .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero { padding: 36px 0 28px; }
+      .title { flex-wrap: wrap; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
+  </style>
+</head>
+<body>
+<a class="skip" href="#demos">رفتن به فهرست دموها</a>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">HTML · CSS · JavaScript خالص · فارسی و راست‌چین</span>
+    <h1>کاتالوگ دموهای پنل مدیریت «آمارو»</h1>
+    <p class="lead">پنج دمو با امکانات یکسان و ظاهرهای کاملاً متفاوت. هر دمو هر ۱۴ صفحه را دارد (نمای کلی، آمار، مالی، سفارش‌ها، محصولات، کوپن‌ها، نوشته‌ها، تقویم، رسانه، دیدگاه‌ها، پیام‌ها، کاربران، پروفایل، تنظیمات)؛ در همه آواتار تصویری و آپلود عکس از پروفایل، جستجوی سراسری (Ctrl+K)، تم روشن/تیره، شش تم رنگی، نمودارهای تعاملی و انیمیشن‌ها کار می‌کنند. در موبایل همه سایدبار کشویی و نوار پایین دارند.</p>
+    <ol class="toc" aria-label="پرش سریع به دموها">
+      <li style="--c:#0f766e"><a href="#demo-1"><i aria-hidden="true"></i>۱ · آمارو</a></li>
+      <li style="--c:#2563eb"><a href="#demo-2"><i aria-hidden="true"></i>۲ · نور</a></li>
+      <li style="--c:#ff6a00"><a href="#demo-3"><i aria-hidden="true"></i>۳ · آذر</a></li>
+      <li style="--c:#7c3aed"><a href="#demo-4"><i aria-hidden="true"></i>۴ · بنفشه</a></li>
+      <li style="--c:#e3b23c"><a href="#demo-5"><i aria-hidden="true"></i>۵ · سپیدار</a></li>
+      <li style="--c:#64748b"><a href="#compare"><i aria-hidden="true"></i>مقایسه‌ی سریع</a></li>
+    </ol>
+    <div class="fa facts" aria-label="آمار کاتالوگ">
+      <div><b>۵</b><span>دمو با ظاهر متفاوت</span></div>
+      <div><b>۱۴</b><span>صفحه در هر دمو</span></div>
+      <div><b>۷۰</b><span>صفحه‌ی آماده در مجموع</span></div>
+      <div><b>۳</b><span>دموی تیره · ۲ دموی روشن</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="demos">
+  <div class="sec-h">
+    <h2>دموها</h2>
+    <p>روی تصویر کلیک کنید تا دمو باز شود. هر دمو پوشه‌ی مستقل خودش را دارد.</p>
+  </div>
+  <div class="cards">
+
+    <article class="card wide" id="demo-1" style="--c:#0a7c81; --c2:#0a7c81">
+      <a class="shot" href="demo-1-amaroo/index.html" aria-label="باز کردن دموی ۱ (آمارو)"><img src="assets/shots/demo-1-amaroo.jpg" alt="نمای کلی پنل آمارو با سایدبار تیره و نمودارهای تعاملی" loading="lazy" /></a>
+      <div class="body">
+        <div class="title"><span class="num">۱</span><div><h3>آمارو <small>نسخه‌ی اصلی · v1.0.1 (بازبینی‌شده)</small></h3><small>demo-1-amaroo</small></div><a class="btn go" href="demo-1-amaroo/index.html">باز کردن دمو</a></div>
+        <div class="tags"><span class="tag dark">تم تیره فیروزه‌ای/سرمه‌ای با زرد</span><span class="tag">سایدبار در سمت راست</span><span class="tag">هیروی تیره با ذرات</span><span class="tag">۱۴ صفحه</span><span class="tag">نوار پایین در موبایل</span></div>
+        <p class="desc">نسخه‌ی اصلی و کامل: پنل مدیریت محتوا و فروشگاه با نمودارهای تعاملی، صفحه‌ی مالی، تقویم محتوا، گالری رسانه، کوپن‌ها، کاربران، پروفایل با آواتار تصویری و آپلود عکس. چهار دموی بعدی همین امکانات را با ظاهر متفاوت دارند.</p>
+        <ul class="pages">
+          <li><a href="demo-1-amaroo/index.html">نمای کلی</a></li><li><a href="demo-1-amaroo/analytics.html">آمار</a></li><li><a href="demo-1-amaroo/finance.html">مالی</a></li><li><a href="demo-1-amaroo/orders.html">سفارش‌ها</a></li><li><a href="demo-1-amaroo/products.html">محصولات</a></li><li><a href="demo-1-amaroo/posts.html">نوشته‌ها</a></li><li><a href="demo-1-amaroo/calendar.html">تقویم</a></li><li><a href="demo-1-amaroo/media.html">رسانه</a></li><li><a href="demo-1-amaroo/profile.html">پروفایل</a></li><span class="more">و ۵ صفحه‌ی دیگر</span>
+        </ul>
+      </div>
+    </article>
+
+    <article class="card" id="demo-2" style="--c:#2563eb; --c2:#2563eb">
+      <a class="shot" href="demo-2-noor/index.html" aria-label="باز کردن دموی ۲ (نور)"><img src="assets/shots/demo-2-noor.jpg" alt="داشبورد سفید نور با هیروی روشن و نمودار آبی" loading="lazy" /></a>
+      <div class="body">
+        <div class="title"><span class="num">۲</span><div><h3>نور <small>سفید و سرزنده با آبی</small></h3><small>demo-2-noor</small></div><a class="btn go" href="demo-2-noor/index.html">باز کردن دمو</a></div>
+        <div class="tags"><span class="tag">تم سفید</span><span class="tag">هیروی روشن</span><span class="tag">سایدبار سفید در سمت راست</span><span class="tag">شش تم رنگی اختصاصی</span><span class="tag">نمودارهای خطی با نقطه‌های سفید</span><span class="tag">۱۴ صفحه</span></div>
+        <p class="desc">همه‌ی صفحه‌ها و امکانات آمارو با ظاهری سفید و پرانرژی: هیروی روشن به‌جای پنل تیره، کارت‌های شناور بدون خط، سایدبار سفید، پس‌زمینه‌ی رنگی زنده. پالت رنگی شخصی‌سازی مخصوص همین دموست (آبی، آسمانی، نیلی، ارغوانی، یشمی، کهربایی) و شکل نمودارها هم متفاوت: خط اصلی ضخیم‌تر با نقطه‌های سفید و بدون هاله، دونات نازک، نقشه‌ی حرارتی نقطه‌ای و میله‌های کپسولی.</p>
+        <ul class="pages"><li><a href="demo-2-noor/index.html">نمای کلی</a></li><li><a href="demo-2-noor/orders.html">سفارش‌ها</a></li><li><a href="demo-2-noor/messages.html">پیام‌ها</a></li><li><a href="demo-2-noor/profile.html">پروفایل</a></li><span class="more">و ۱۰ صفحه‌ی دیگر</span></ul>
+        <div class="actions"><a class="btn" href="demo-2-noor/index.html">باز کردن دمو</a><a class="btn ghost" href="assets/shots/demo-2-noor-profile.jpg">تصویر پروفایل و آواتارها</a></div>
+      </div>
+    </article>
+
+    <article class="card" id="demo-3" style="--c:#ff6a00; --c2:#ea580c">
+      <a class="shot" href="demo-3-azar/index.html" aria-label="باز کردن دموی ۳ (آذر)"><img src="assets/shots/demo-3-azar.jpg" alt="داشبورد تیره آذر با نارنجی جیغ و سایدبار سمت چپ" loading="lazy" /></a>
+      <div class="body">
+        <div class="title"><span class="num">۳</span><div><h3>آذر <small>تیره با نارنجی جیغ</small></h3><small>demo-3-azar</small></div><a class="btn go" href="demo-3-azar/index.html">باز کردن دمو</a></div>
+        <div class="tags"><span class="tag dark">تم تیره</span><span class="tag">سایدبار در سمت چپ</span><span class="tag">گوشه‌های کوچک</span><span class="tag">بدون انیمیشن‌های تزئینی</span><span class="tag">۱۴ صفحه</span></div>
+        <p class="desc">مشکیِ گرم با نارنجی جیغ؛ سایدبار، هیرو، کارت‌ها و نمودارها همه در یک خانواده‌ی رنگی‌اند. سایدبار در سمت چپ (و در موبایل هم از چپ باز می‌شود)، گوشه‌های کوچک و فرم‌های زاویه‌دار، نشان‌های خطی، کارت‌های تخت و هیروی فشرده. بدون اسپلش، ذرات و انیمیشن‌های تزئینی؛ مناسب کار روزمره‌ی سریع.</p>
+        <ul class="pages"><li><a href="demo-3-azar/index.html">نمای کلی</a></li><li><a href="demo-3-azar/orders.html">سفارش‌ها</a></li><li><a href="demo-3-azar/finance.html">مالی</a></li><li><a href="demo-3-azar/profile.html">پروفایل</a></li><span class="more">و ۱۰ صفحه‌ی دیگر</span></ul>
+        <div class="actions"><a class="btn" href="demo-3-azar/index.html">باز کردن دمو</a><a class="btn ghost" href="assets/shots/demo-3-azar-orders.jpg">تصویر صفحه‌ی سفارش‌ها</a></div>
+      </div>
+    </article>
+
+    <article class="card" id="demo-4" style="--c:#7c3aed; --c2:#6d28d9">
+      <a class="shot" href="demo-4-banafsheh/index.html" aria-label="باز کردن دموی ۴ (بنفشه)"><img src="assets/shots/demo-4-banafsheh.jpg" alt="داشبورد بنفش بنفشه با کارت‌های گرد و سایدبار بنفش تیره" loading="lazy" /></a>
+      <div class="body">
+        <div class="title"><span class="num">۴</span><div><h3>بنفشه <small>بنفش و شیشه‌ای</small></h3><small>demo-4-banafsheh</small></div><a class="btn go" href="demo-4-banafsheh/index.html">باز کردن دمو</a></div>
+        <div class="tags"><span class="tag">تم روشن بنفش</span><span class="tag">سایدبار بنفش تیره در سمت راست</span><span class="tag">کپسول‌ها و گوشه‌های خیلی گرد</span><span class="tag">کارت‌های آماری رنگی</span><span class="tag">نمودارهای کمتر و انتخاب‌شده</span><span class="tag">۱۴ صفحه</span></div>
+        <p class="desc">بنفش و شیشه‌ای: دکمه‌ها، فیلدها و منوها به شکل کپسول، سایدبار بنفش تیره با منوی کپسولی، نوار بالای شیشه‌ای، کارت‌های آماری با ته‌رنگِ رنگ خودشان و نقطه‌ی رنگی پیش از تیتر هر کارت. نمودارهای داشبورد عمداً کمترند (نمودار خطی، دونات و منابع ترافیک) تا صفحه خلوت‌تر باشد؛ بقیه‌ی صفحه‌ها کامل‌اند.</p>
+        <ul class="pages"><li><a href="demo-4-banafsheh/index.html">نمای کلی</a></li><li><a href="demo-4-banafsheh/messages.html">پیام‌ها</a></li><li><a href="demo-4-banafsheh/users.html">کاربران</a></li><li><a href="demo-4-banafsheh/profile.html">پروفایل</a></li><span class="more">و ۱۰ صفحه‌ی دیگر</span></ul>
+        <div class="actions"><a class="btn" href="demo-4-banafsheh/index.html">باز کردن دمو</a><a class="btn ghost" href="assets/shots/demo-4-banafsheh-messages.jpg">تصویر پیام‌ها</a></div>
+      </div>
+    </article>
+
+    <article class="card" id="demo-5" style="--c:#1f6b4f; --c2:#1f6b4f">
+      <a class="shot" href="demo-5-sepidar/index.html" aria-label="باز کردن دموی ۵ (سپیدار)"><img src="assets/shots/demo-5-sepidar.jpg" alt="داشبورد تیره‌ی زمردی سپیدار با طلایی، تیترهای لاله‌زار و نوار آمار یکپارچه" loading="lazy" /></a>
+      <div class="body">
+        <div class="title"><span class="num">۵</span><div><h3>سپیدار <small>زمردی تیره با طلایی</small></h3><small>demo-5-sepidar</small></div><a class="btn go" href="demo-5-sepidar/index.html">باز کردن دمو</a></div>
+        <div class="tags"><span class="tag dark">تم تیره زمردی</span><span class="tag">سایدبار سبز تیره در سمت راست</span><span class="tag">تیتر و اعداد با فونت لاله‌زار</span><span class="tag">نوار آمار یکپارچه</span><span class="tag">جدول‌های راه‌راه</span><span class="tag">۱۴ صفحه</span></div>
+        <p class="desc">زمردیِ تیره با طلایی: هیروی زمردی با شبکه‌ی طلایی و میله‌های طلایی، سایدبار سبز تیره با منوی طلایی، نوار آمار یکپارچه با جداکننده، خط طلایی پیش از تیتر هر بخش، تیترها و اعداد با فونت لاله‌زار، نقشه‌ی حرارتی الماسی و جدول‌های راه‌راه. با تغییر تم به روشن، نسخه‌ی کرم با سبز جنگلی نمایش داده می‌شود. تایپوگرافی و چیدمان این دمو با بقیه تفاوت محسوسی دارد.</p>
+        <ul class="pages"><li><a href="demo-5-sepidar/index.html">نمای کلی</a></li><li><a href="demo-5-sepidar/products.html">محصولات</a></li><li><a href="demo-5-sepidar/users.html">کاربران</a></li><li><a href="demo-5-sepidar/analytics.html">آمار</a></li><li><a href="demo-5-sepidar/profile.html">پروفایل</a></li><span class="more">و ۹ صفحه‌ی دیگر</span></ul>
+        <div class="actions"><a class="btn" href="demo-5-sepidar/index.html">باز کردن دمو</a><a class="btn ghost" href="assets/shots/demo-5-sepidar-products.jpg">تصویر صفحه‌ی محصولات</a></div>
+      </div>
+    </article>
+  </div>
+
+  <section id="compare" aria-labelledby="compare-h">
+    <div class="sec-h"><h2 id="compare-h">مقایسه‌ی سریع</h2><p>امکانات در هر پنج دمو یکی است؛ تفاوت فقط در ظاهر و چیدمان است.</p></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">دمو</th><th scope="col">تم پیش‌فرض</th><th scope="col">سایدبار</th><th scope="col">شکل و تایپوگرافی</th><th scope="col">نقطه‌ی تمایز</th></tr></thead>
+        <tbody>
+          <tr><td><b style="--c:#0a7c81"><i aria-hidden="true"></i>آمارو</b></td><td>تیره فیروزه‌ای/سرمه‌ای با زرد</td><td>راست، تیره</td><td>گوشه‌های گرد، وزیرمتن</td><td>نسخه‌ی اصلی؛ هیروی تیره با ذرات و خطوط اتصال</td></tr>
+          <tr><td><b style="--c:#2563eb"><i aria-hidden="true"></i>نور</b></td><td>سفید با آبی</td><td>راست، سفید</td><td>گوشه‌های گرد، کارت‌های شناور</td><td>هیروی روشن، شش تم رنگی اختصاصی، نمودار خطی با نقطه‌های سفید</td></tr>
+          <tr><td><b style="--c:#ff6a00"><i aria-hidden="true"></i>آذر</b></td><td>مشکی با نارنجی جیغ</td><td><b>چپ</b>، مشکی</td><td>گوشه‌های کوچک، زاویه‌دار</td><td>سایدبار سمت چپ، همه‌چیز در خانواده‌ی نارنجی، بدون انیمیشن‌های تزئینی</td></tr>
+          <tr><td><b style="--c:#7c3aed"><i aria-hidden="true"></i>بنفشه</b></td><td>بنفش روشن</td><td>راست، بنفش تیره</td><td>خیلی گرد، کپسولی</td><td>کارت‌های آماری رنگی، نمودارهای کمتر، نوار بالای شیشه‌ای</td></tr>
+          <tr><td><b style="--c:#e3b23c"><i aria-hidden="true"></i>سپیدار</b></td><td>زمردی تیره با طلایی (نسخه‌ی روشن: کرم و سبز)</td><td>راست، سبز تیره</td><td>فونت تیتر لاله‌زار، خط طلایی پیش از تیترها</td><td>نوار آمار یکپارچه، جدول‌های راه‌راه، نقشه‌ی حرارتی الماسی</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="common-h">
+    <div class="sec-h"><h2 id="common-h">امکانات مشترک هر پنج دمو</h2><p>فقط ظاهر تفاوت دارد؛ این‌ها در همه‌ی دموها کار می‌کنند.</p></div>
+    <div class="guide">
+      <div class="panel">
+        <h3>صفحه‌ها و داده‌ها</h3>
+        <ul>
+          <li>۱۴ صفحه: نمای کلی، آمار و تحلیل، مالی، سفارش‌ها، محصولات، کوپن‌ها، نوشته‌ها، تقویم محتوا، گالری رسانه، دیدگاه‌ها، پیام‌ها، کاربران، پروفایل، تنظیمات</li>
+          <li>نمودارهای تعاملی (خطی، ستونی، دونات، قیف، نقشه‌ی حرارتی) بدون کتابخانه؛ شکل نمودارها و تعدادشان در هر دمو متفاوت است</li>
+          <li>فیلتر، جستجو، مرتب‌سازی، انتخاب گروهی، کشوها و پنجره‌های تأیید، خروجی CSV</li>
+          <li>اعداد فارسی و تاریخ شمسی؛ داده‌ها در حافظه‌ی مرورگر ذخیره می‌شوند</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>پروفایل و ظاهر</h3>
+        <ul>
+          <li>آواتارهای تصویری (SVG دست‌ساز) و آپلود عکس پروفایل با پنجره‌ی برش — از دکمه، کشیدن و رها کردن یا Ctrl+V</li>
+          <li>جستجوی سراسری و دستورها با Ctrl+K</li>
+          <li>تم روشن/تیره و شش تم رنگی (در نور: پالت اختصاصی همان دمو)، جمع کردن سایدبار، پنل سفارشی‌سازی</li>
+          <li>انیمیشن‌های ورود، شمارنده‌ها، ذرات هیرو و انتقال نرم بین صفحه‌ها (در آذر کمتر و فقط بدون انیمیشن‌های تزئینی)؛ پشتیبانی از reduced-motion</li>
+          <li>واکنش‌گرا: سایدبار کشویی و نوار پایین در موبایل</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="gallery-h">
+    <div class="sec-h"><h2 id="gallery-h">نماهای دیگر</h2><p>برای دیدن جزئیات و تعامل، خود دمو را باز کنید.</p></div>
+    <div class="gallery">
+      <a href="demo-2-noor/profile.html"><img src="assets/shots/demo-2-noor-profile.jpg" alt="صفحه‌ی پروفایل نور با گالری آواتار و آپلود عکس" loading="lazy" /><span>نور · پروفایل و آواتارها</span></a>
+      <a href="demo-3-azar/orders.html"><img src="assets/shots/demo-3-azar-orders.jpg" alt="صفحه‌ی سفارش‌ها در دموی آذر" loading="lazy" /><span>آذر · سفارش‌ها</span></a>
+      <a href="demo-4-banafsheh/messages.html"><img src="assets/shots/demo-4-banafsheh-messages.jpg" alt="پیام‌ها در دموی بنفشه" loading="lazy" /><span>بنفشه · پیام‌ها</span></a>
+      <a href="demo-5-sepidar/products.html"><img src="assets/shots/demo-5-sepidar-products.jpg" alt="محصولات در دموی سپیدار" loading="lazy" /><span>سپیدار · محصولات</span></a>
+    </div>
+  </section>
+
+  <section class="guide" aria-labelledby="guide-h">
+    <div class="panel">
+      <h3 id="guide-h">چطور باز کنم؟</h3>
+      <ol>
+        <li>پوشه‌ی کاتالوگ را از حالت فشرده خارج کنید.</li>
+        <li>این فایل (<code>index.html</code>) را در مرورگر باز کنید و دمو را انتخاب کنید؛ یا مستقیم <code>demo-N-…/index.html</code> را باز کنید.</li>
+        <li>برای اجرا به سرور نیاز نیست؛ اگر مرورگرتان فایل محلی را محدود کرد، پوشه را با یک وب‌سرور ساده باز کنید.</li>
+      </ol>
+      <p style="margin-top:12px;font-size:.8rem;color:var(--ink-3)">فونت‌ها از Google Fonts بار می‌شوند (وزیرمتن، و لاله‌زار در سپیدار)؛ بدون اینترنت پنل با فونت جایگزین سیستم نمایش داده می‌شود.</p>
+    </div>
+    <div class="panel">
+      <h3>ساختار پوشه‌ها</h3>
+<pre>Amaroo-Demos-Catalog/
+├─ index.html          this catalog page
+├─ README.md
+├─ demo-1-amaroo/      Demo 1 · Amaroo v1.0.1 (original, 14 pages)
+├─ demo-2-noor/        Demo 2 · Noor      (white + blue)
+├─ demo-3-azar/        Demo 3 · Azar      (dark + orange, left sidebar)
+├─ demo-4-banafsheh/   Demo 4 · Banafsheh (violet, glassy)
+├─ demo-5-sepidar/     Demo 5 · Sepidar   (dark emerald + gold, Lalezar font)
+└─ assets/shots/       screenshots used by this page
+
+demo-2 … demo-5 (each one, 14 html pages + README.md)
+├─ css/style.css · extras.css · responsive.css   shared engine styles
+├─ css/skin.css                                  the look of that demo (tokens + shapes)
+└─ js/                                           shared features (small per-demo chart settings)</pre>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">کاتالوگ دموهای پنل مدیریت آمارو · تمام داده‌ها نمونه‌ای هستند · ۱۴۰۴</footer>
+</body>
+</html>

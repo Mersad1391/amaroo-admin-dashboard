@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light" data-accent="blue" data-skin="noor">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>نمای کلی — نور | داشبورد مدیریت سایت</title>
+  <meta name="description" content="نمای کلی داشبورد مدیریت سایت: آمار امروز، بازدید، فروش، سفارش‌ها، قیف فروش، محتوا و سلامت سایت" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8fafc" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0f17" />
+  <link rel="canonical" href="index.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="نور" />
+  <meta property="og:locale" content="fa_IR" />
+  <meta property="og:title" content="نمای کلی — نور | داشبورد مدیریت سایت" />
+  <meta property="og:description" content="نمای کلی داشبورد مدیریت سایت: آمار امروز، بازدید، فروش، سفارش‌ها، قیف فروش، محتوا و سلامت سایت" />
+  <meta property="og:image" content="assets/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="نمای کلی — نور | داشبورد مدیریت سایت" />
+  <meta name="twitter:description" content="داشبورد مدیریت سایت فارسی و راست‌چین با HTML، CSS و JavaScript خالص" />
+  <meta name="twitter:image" content="assets/og-cover.png" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"SoftwareApplication","name":"نور","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":"fa","description":"داشبورد مدیریت سایت فارسی و راست‌چین؛ آمار، فروش، سفارش‌ها، محتوا و کاربران با HTML، CSS و JavaScript خالص","featureList":["۱۴ صفحه مدیریتی","نمودارهای تعاملی","برد کانبان سفارش‌ها","۶ تم رنگی","جستجوی Ctrl + K","واکنش‌گرا و موبایل"]}
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Cpath d='M16 40l10-11 8 8 14-16' fill='none' stroke='white' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- پوسته ذخیره‌شده پیش از رندر اعمال می‌شود تا صفحه پرش رنگ نداشته باشد -->
+  <script src="js/boot.js"></script>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/extras.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/skin.css" />
+</head>
+<body data-page="overview">
+  <!-- بخش محتوای این صفحه؛ سایدبار و نوار بالا را js/core.js می‌سازد -->
+  <section class="page" id="page-overview">
+
+    <!-- ===== هیرو: امروز در یک نگاه ===== -->
+    <div class="hero ink">
+      <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="hero-grid">
+        <div>
+          <p class="hero-date" id="todayDate"></p>
+          <h2 class="hero-title" id="todayHello">سلام، سارا</h2>
+          <p class="hero-sub" id="heroType">امروز سایت شما این‌طور پیش می‌رود</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="posts.html?focus=new">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg>
+              نوشته جدید
+            </a>
+            <a class="btn btn-ghost" href="analytics.html">گزارش کامل</a>
+            <a class="btn btn-ghost" href="users.html?focus=new">کاربر جدید</a>
+          </div>
+          <div class="today-stats" id="todayStats"></div>
+        </div>
+        <div class="hero-chart">
+          <div class="hero-live">
+            <span class="pulse" aria-hidden="true"></span>
+            <span class="odo" id="heroLive" role="img"></span>
+            <span>نفر همین حالا در سایت‌اند</span>
+          </div>
+          <div class="hours"><div class="hours-row" id="todayHours"></div></div>
+          <div class="hours-x" id="todayHoursX" aria-hidden="true"></div>
+          <p class="today-foot" id="todayForecast"></p>
+          <p class="today-foot">عددها تا این ساعت‌اند و با همین روز در هفته قبل مقایسه می‌شوند.</p>
+        </div>
+      </div>
+      <div class="ticker">
+        <span class="tk-label"><span class="pulse" aria-hidden="true"></span>رویداد نمونه</span>
+        <span class="tk-text" id="tickerText"></span>
+      </div>
+    </div>
+
+    <!-- ===== کارهای در انتظار ===== -->
+    <div class="sec-head">
+      <div class="ph-txt">
+        <h2>کارهای در انتظار شما</h2>
+        <p>روی هر کارت بزنید تا همان فهرست باز شود</p>
+      </div>
+      <span class="count-chip" id="attTotal"></span>
+    </div>
+    <div class="att-list" id="attList"></div>
+
+    <nav class="sec-nav" id="secNav" aria-label="بخش‌های صفحه">
+      <i class="ind" aria-hidden="true"></i>
+      <a href="#sec-perf">عملکرد</a>
+      <a href="#sec-sales">فروش</a>
+      <a href="#sec-content">محتوا</a>
+      <a href="#sec-health">سلامت سایت</a>
+    </nav>
+
+    <!-- ===== عملکرد ===== -->
+    <section class="home-sec" id="sec-perf">
+      <div class="sec-head">
+        <div class="ph-txt">
+          <h2>عملکرد سایت</h2>
+          <p>برای تغییر نمودار، روی هر کارت کلیک کنید</p>
+        </div>
+        <div class="seg" id="ovPeriod" role="group" aria-label="بازه زمانی">
+          <button type="button" data-days="7">۷ روز</button>
+          <button type="button" data-days="30" aria-pressed="true">۳۰ روز</button>
+          <button type="button" data-days="90">۹۰ روز</button>
+        </div>
+      </div>
+
+      <div class="grid g-kpi" id="kpiGrid"></div>
+
+      <div class="grid g-main">
+        <div class="card ink fill-card">
+          <div class="card-h">
+            <h3 id="trafficTitle">روند بازدید</h3>
+            <span class="sub" id="trafficRange"></span>
+            <span class="grow"></span>
+            <div class="legend" id="trafficLegend"></div>
+          </div>
+          <div class="card-b">
+            <div class="chart-box" id="trafficBox">
+              <canvas id="trafficChart"></canvas>
+              <div class="chart-tip" id="trafficTip"></div>
+            </div>
+            <div class="chart-stats" id="trafficStats"></div>
+          </div>
+        </div>
+        <div class="stack">
+          <div class="card ink">
+            <div class="card-b">
+              <div class="live-num num"><span class="pulse" aria-hidden="true"></span><span class="odo" id="liveNow" role="img"></span></div>
+              <p class="live-sub">بازدیدکننده هم‌اکنون در سایت</p>
+              <div class="live-bars-wrap" aria-hidden="true"><div class="live-bars" id="liveBars"></div></div>
+              <div class="live-pages" id="livePages"></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-h"><h3>دستگاه‌های بازدیدکنندگان</h3></div>
+            <div class="card-b">
+              <div class="donut-wrap">
+                <div class="donut" id="deviceDonut">
+                  <div class="donut-center"><b id="donutVal">۰</b><span id="donutLbl">بازدید</span></div>
+                </div>
+                <div class="d-legend" id="deviceLegend"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid g-main">
+        <div class="card">
+          <div class="card-h"><h3>قیف فروش</h3><span class="sub">از ورود تا خرید</span></div>
+          <div class="card-b">
+            <div class="hm-wrap"><div class="funnel" id="funnel"></div></div>
+            <p class="fn-note" id="funnelNote"></p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>منابع ورودی</h3></div>
+          <div class="card-b"><div class="src-list" id="sourcesList"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== فروش ===== -->
+    <section class="home-sec" id="sec-sales">
+      <div class="sec-head">
+        <div class="ph-txt">
+          <h2>فروش و سفارش‌ها</h2>
+          <p>هدف ماه، روند روزانه و آخرین خریدها</p>
+        </div>
+        <a class="btn btn-ghost btn-sm" href="orders.html">مدیریت سفارش‌ها</a>
+      </div>
+
+      <div class="grid g-main">
+        <div class="card">
+          <div class="card-h"><h3>تقویم فروش</h3><span class="sub">هر خانه یک روز، شش ماه گذشته</span><span class="grow"></span><span class="hm-key">کم<i></i>زیاد</span></div>
+          <div class="card-b">
+            <div class="hm-wrap"><div class="hm cal" id="salesCal"></div></div>
+            <div class="chart-stats" id="calStats"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>هدف فروش ۳۰ روزه</h3></div>
+          <div class="card-b">
+            <div class="goal">
+              <div class="goal-dial" id="goalDial"></div>
+              <div class="kv" id="goalInfo"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid g-main">
+        <div class="card">
+          <div class="card-h"><h3>آخرین سفارش‌ها</h3><span class="grow"></span><a class="btn btn-ghost btn-sm" href="orders.html">همه سفارش‌ها</a></div>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>شناسه</th><th>مشتری</th><th>مبلغ</th><th>وضعیت</th><th>تاریخ</th></tr></thead>
+              <tbody id="recentOrdersBody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>وضعیت سفارش‌ها</h3></div>
+          <div class="card-b">
+            <div class="mix-bar" id="mixBar" aria-hidden="true"></div>
+            <div class="mix-list" id="mixList"></div>
+            <div class="kv"><div class="kv-row"><span>میانگین مبلغ سفارش</span><b class="num" id="mixAvg"></b></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid g-half">
+        <div class="card">
+          <div class="card-h"><h3>پرفروش‌ترین محصولات</h3></div>
+          <div class="card-b" id="topProducts"></div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>فروش بر اساس شهر</h3></div>
+          <div class="card-b"><div class="src-list" id="cityList"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== محتوا ===== -->
+    <section class="home-sec" id="sec-content">
+      <div class="sec-head">
+        <div class="ph-txt">
+          <h2>محتوا و کاربران</h2>
+          <p>نوشته‌های پربازدید، دیدگاه‌ها و رویدادها</p>
+        </div>
+        <a class="btn btn-ghost btn-sm" href="posts.html">مدیریت نوشته‌ها</a>
+      </div>
+
+      <div class="grid g-half">
+        <div class="card">
+          <div class="card-h"><h3>پربازدیدترین نوشته‌ها</h3></div>
+          <div class="card-b" id="topPosts"></div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>دیدگاه‌های در انتظار</h3><span class="grow"></span><a class="btn btn-ghost btn-sm" href="comments.html">همه دیدگاه‌ها</a></div>
+          <div class="card-b" id="homeComments"></div>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <div class="card-h"><h3>رویدادهای اخیر</h3></div>
+          <div class="card-b"><div class="feed" id="activityFeed"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== سلامت سایت ===== -->
+    <section class="home-sec" id="sec-health">
+      <div class="sec-head">
+        <div class="ph-txt">
+          <h2>سلامت سایت</h2>
+          <p>سرعت و دسترس‌پذیری ۳۰ روز اخیر (داده نمونه)</p>
+        </div>
+      </div>
+      <div class="grid g-half">
+        <div class="card">
+          <div class="card-h"><h3>تجربه کاربر</h3></div>
+          <div class="card-b"><div id="vitals"></div></div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>دسترس‌پذیری و امنیت</h3></div>
+          <div class="card-b">
+            <div class="up-top"><span>دسترس‌پذیری</span><b class="num" id="uptimeVal"></b></div>
+            <div class="uptime" id="uptime"></div>
+            <div class="kv">
+              <div class="kv-row"><span>آخرین پشتیبان‌گیری</span><b>امروز، ساعت ۰۳:۰۰</b></div>
+              <div class="kv-row"><span>اعتبار گواهی SSL</span><b>۶۲ روز دیگر</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <noscript><p style="padding:24px;text-align:center">برای نمایش داشبورد باید جاوااسکریپت مرورگر فعال باشد.</p></noscript>
+
+  <script src="js/core.js"></script>
+  <script src="js/avatar.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/pages.js"></script>
+  <script src="js/home.js"></script>
+  <script src="js/fx.js"></script>
+  <script src="js/motion.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

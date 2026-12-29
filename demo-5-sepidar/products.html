@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark" data-accent="green" data-skin="sepidar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>محصولات — سپیدار | داشبورد مدیریت سایت</title>
+  <meta name="description" content="مدیریت محصولات فروشگاه: قیمت، موجودی، فروش و وضعیت" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f1e7" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a1711" />
+  <link rel="canonical" href="products.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="سپیدار" />
+  <meta property="og:locale" content="fa_IR" />
+  <meta property="og:title" content="محصولات — سپیدار | داشبورد مدیریت سایت" />
+  <meta property="og:description" content="مدیریت کالاها، موجودی انبار و فروش محصولات" />
+  <meta property="og:image" content="assets/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="محصولات — سپیدار" />
+  <meta name="twitter:description" content="مدیریت محصولات فروشگاه در داشبورد سپیدار" />
+  <meta name="twitter:image" content="assets/og-cover.png" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23e3b23c'/%3E%3Cpath d='M16 40l10-11 8 8 14-16' fill='none' stroke='white' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="js/boot.js"></script>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/extras.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/skin.css" />
+</head>
+<body data-page="products">
+  <section class="page" id="page-products">
+    <div class="page-head">
+      <div class="ph-txt"><h2>محصولات</h2><p>قیمت، موجودی و فروش کالاهای فروشگاه</p></div>
+      <button type="button" class="btn btn-primary" id="productNew">محصول جدید</button>
+    </div>
+    <div class="grid g-kpi" id="productStats"></div>
+    <div class="toolbar">
+      <div class="chips" id="productChips" role="group" aria-label="فیلتر محصولات"></div>
+      <span class="grow"></span>
+      <div class="search-box">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+        <input id="productSearch" class="input" type="text" placeholder="جستجوی محصول…" aria-label="جستجوی محصول" />
+      </div>
+    </div>
+    <div class="pgrid" id="productGrid"></div>
+  </section>
+
+  <script src="js/core.js"></script>
+  <script src="js/avatar.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/pages.js"></script>
+  <script src="js/modules.js"></script>
+  <script src="js/fx.js"></script>
+  <script src="js/motion.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

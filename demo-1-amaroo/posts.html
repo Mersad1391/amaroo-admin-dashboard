@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>نوشته‌ها — آمارو | داشبورد مدیریت سایت</title>
+  <meta name="description" content="مدیریت نوشته‌های سایت: ساخت و ویرایش، فیلتر وضعیت و دسته، مرتب‌سازی، عملیات گروهی و ترتیب دستی با کشیدن" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f7f8" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#081114" />
+  <link rel="canonical" href="posts.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="آمارو" />
+  <meta property="og:locale" content="fa_IR" />
+  <meta property="og:title" content="نوشته‌ها — آمارو | داشبورد مدیریت سایت" />
+  <meta property="og:description" content="مدیریت مقالات: ویرایشگر، فیلتر وضعیت و دسته، عملیات گروهی و ترتیب دستی" />
+  <meta property="og:image" content="assets/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="نوشته‌ها — آمارو" />
+  <meta name="twitter:description" content="مدیریت محتوای سایت در داشبورد آمارو" />
+  <meta name="twitter:image" content="assets/og-cover.png" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b7f83'/%3E%3Cpath d='M16 40l10-11 8 8 14-16' fill='none' stroke='white' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="js/boot.js"></script>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/extras.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body data-page="posts">
+  <section class="page" id="page-posts">
+    <div class="page-head">
+      <div class="ph-txt">
+        <h2>نوشته‌ها</h2>
+        <p>مدیریت مقالات و محتوای سایت</p>
+      </div>
+      <button type="button" class="btn btn-primary" id="postsNewBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg>
+        نوشته جدید
+      </button>
+    </div>
+
+    <div class="toolbar">
+      <div class="chips" id="postsStatus" role="group" aria-label="فیلتر وضعیت"></div>
+      <span class="grow"></span>
+      <div class="search-box">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+        <input id="postsSearch" class="input" type="text" placeholder="جستجوی نوشته…" aria-label="جستجوی نوشته" />
+      </div>
+      <select id="postsCat" class="select" aria-label="فیلتر دسته"></select>
+      <select id="postsSort" class="select" aria-label="مرتب‌سازی">
+        <option value="newest">جدیدترین</option>
+        <option value="oldest">قدیمی‌ترین</option>
+        <option value="views">پربازدیدترین</option>
+        <option value="title">بر اساس عنوان</option>
+        <option value="status" hidden>بر اساس وضعیت</option>
+        <option value="manual">ترتیب دستی (کشیدن)</option>
+      </select>
+    </div>
+
+    <div class="bulkbar" id="postsBulk" hidden>
+      <span id="postsBulkCount"></span>
+      <span class="grow"></span>
+      <button type="button" class="btn btn-soft btn-sm" data-bulk="publish">انتشار</button>
+      <button type="button" class="btn btn-ghost btn-sm" data-bulk="draft">پیش‌نویس</button>
+      <button type="button" class="btn btn-danger btn-sm" data-bulk="delete">حذف</button>
+      <button type="button" class="btn btn-ghost btn-sm" data-bulk="clear">انصراف</button>
+    </div>
+
+    <div class="card">
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th style="width:36px"><input type="checkbox" class="ck" id="postsCheckAll" aria-label="انتخاب همه" /></th>
+              <th class="sortable" data-key="title">نوشته<span class="arr"></span></th>
+              <th>دسته</th>
+              <th>نویسنده</th>
+              <th class="sortable" data-key="status">وضعیت<span class="arr"></span></th>
+              <th class="sortable" data-key="views">بازدید<span class="arr"></span></th>
+              <th class="sortable" data-key="date">تاریخ<span class="arr"></span></th>
+              <th style="width:90px"></th>
+            </tr>
+          </thead>
+          <tbody id="postsBody"></tbody>
+        </table>
+      </div>
+      <div class="pager">
+        <span id="postsInfo"></span>
+        <span class="grow"></span>
+        <button type="button" class="icon-btn" id="postsPrev" aria-label="صفحه قبل"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6" /></svg></button>
+        <span id="postsPageNum" class="num"></span>
+        <button type="button" class="icon-btn" id="postsNext" aria-label="صفحه بعد"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6" /></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <noscript><p style="padding:24px;text-align:center">برای نمایش داشبورد باید جاوااسکریپت مرورگر فعال باشد.</p></noscript>
+
+  <script src="js/core.js"></script>
+  <script src="js/avatar.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/pages.js"></script>
+  <script src="js/fx.js"></script>
+  <script src="js/motion.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

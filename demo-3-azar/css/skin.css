@@ -1,0 +1,142 @@
+/* =========================================================
+   آذر — پوسته‌ی تیره‌ی گرم با نارنجی جیغ برای هسته‌ی آمارو
+   باید بعد از style.css، extras.css و responsive.css بارگذار شود.
+   همه‌ی رنگ‌ها (سایدبار، هیرو، نمودارها) در یک خانواده‌ی نارنجی گرم‌اند.
+   سایدبار سمت چپ، گوشه‌های کوچک، بدون انیمیشن‌های تزئینی.
+   ========================================================= */
+
+/* ---------- توکن‌های مشترک ---------- */
+html[data-skin="azar"] {
+  --r-xl: 8px; --r-lg: 6px; --r-md: 5px; --r-sm: 4px; --sb-w: 236px;
+  --spring: cubic-bezier(.34, 1.2, .64, 1);
+  --scrim: rgba(12, 8, 5, .72);
+}
+@media (min-width: 1025px) {
+  html[data-skin="azar"].sb-collapsed { --sb-w: 86px; }
+}
+
+/* ---------- پوسته‌ی تیره (هویت اصلی: مشکیِ گرم با نارنجی) ---------- */
+html[data-skin="azar"][data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0c0907; --surface: #14100c; --surface-2: #1b1510; --surface-3: #261d15;
+  --border: #2a1f16; --border-strong: #4a3624;
+  --text: #f6f1eb; --text-2: #b9ab9c; --text-3: #8f8376;
+  --c1: #ff6a00; --c2: #ffc247; --c3: #ff8a3d; --c4: #ffad73; --c5: #e04e00; --c6: #ffd9a8; --c7: #fff0d6; --c8: #78716c;
+  --ok: #34d399; --ok-soft: rgba(52, 211, 153, .14); --warn: #fbbf24; --warn-soft: rgba(251, 191, 36, .14);
+  --danger: #fb7185; --danger-soft: rgba(251, 113, 133, .14); --info: #60a5fa; --info-soft: rgba(96, 165, 250, .14);
+  --violet: #a78bfa; --violet-soft: rgba(167, 139, 250, .16);
+  --on-brand: #1a0a00;
+  --sb-bg1: #1c130c; --sb-bg2: #0e0906; --sb-text: #cdbcab; --sb-text-strong: #fff7ee;
+  --sb-hover: rgba(255, 106, 0, .1); --sb-line: rgba(255, 214, 170, .09);
+  --shadow-1: 0 10px 30px -22px rgba(0, 0, 0, .9); --shadow-2: 0 30px 70px -20px rgba(0, 0, 0, .9);
+  --toast-bg: #1c130c; --toast-text: #fff7ee; --toast-acc: #ff6a00;
+  --tip-bg: #1c130c; --tip-text: #fff7ee;
+}
+html[data-skin="azar"][data-theme="dark"][data-accent="orange"] {
+  --brand: #ff6a00; --brand-2: #ff8a3d; --brand-soft: rgba(255, 106, 0, .14); --brand-text: #ffb380;
+  --c1: #ff6a00; --c2: #ffc247; --sb-acc: #ff6a00; --ink-bg: #0c0805; --ink-glow: #ff6a00;
+}
+/* هیرو و کارت‌های ink همیشه تیره‌اند و رنگ برند را روی خودشان بازتعریف می‌کنند؛ اینجا هم هم‌خانواده‌ی نارنجی می‌مانند */
+html[data-skin="azar"][data-accent="orange"] :is(.hero, .card).ink {
+  --brand: #ff6a00; --brand-2: #ff8a3d; --brand-soft: rgba(255, 106, 0, .14); --brand-text: #ffb380; --on-brand: #1a0a00;
+  --c1: #ff6a00; --c2: #ffc247; --ink-bg: #0c0805; --ink-glow: #ff6a00;
+}
+
+/* ---------- پوسته‌ی روشن (اگر کاربر تم را عوض کند) ---------- */
+html[data-skin="azar"][data-theme="light"] {
+  color-scheme: light;
+  --bg: #fbf7f2; --surface: #ffffff; --surface-2: #f6efe6; --surface-3: #eadfcf;
+  --border: #eadfcf; --border-strong: #d6c4ad;
+  --text: #1c1410; --text-2: #5c4a3a; --text-3: #78665a;
+  --c1: #ea580c; --c2: #d97706; --c3: #f97316; --c4: #fdba74; --c5: #c2410c; --c6: #fed7aa; --c7: #fff7ed; --c8: #a8a29e;
+  --ok: #15803d; --ok-soft: #dcfce7; --warn: #b45309; --warn-soft: #fef3c7;
+  --danger: #be123c; --danger-soft: #ffe4e6; --info: #1d4ed8; --info-soft: #dbeafe; --violet: #6d28d9; --violet-soft: #ede9fe;
+  --sb-bg1: #1c130c; --sb-bg2: #0e0906; --sb-text: #cdbcab; --sb-text-strong: #fff7ee;
+  --sb-hover: rgba(255, 106, 0, .1); --sb-line: rgba(255, 214, 170, .09);
+  --shadow-1: 0 1px 2px rgba(28, 20, 16, .06), 0 12px 30px -20px rgba(28, 20, 16, .35); --shadow-2: 0 30px 70px -24px rgba(28, 20, 16, .45);
+  --scrim: rgba(28, 20, 16, .55);
+  --toast-bg: #1c130c; --toast-text: #fff7ee; --toast-acc: #ff6a00;
+  --tip-bg: #1c130c; --tip-text: #fff7ee;
+}
+html[data-skin="azar"][data-theme="light"][data-accent="orange"] {
+  --brand: #ea580c; --brand-2: #c2410c; --brand-soft: #ffedd5; --brand-text: #c2410c; --c1: #ea580c;
+}
+
+/* ---------- بدون انیمیشن‌های تزئینی (فقط انتقال‌های کوتاه hover می‌ماند) ---------- */
+html[data-skin="azar"] *, html[data-skin="azar"] *::before, html[data-skin="azar"] *::after { animation: none !important; }
+html[data-skin="azar"] .particles, html[data-skin="azar"] .aurora { display: none; }
+html[data-skin="azar"] .page-head h2 { color: inherit; background: none; animation: none; width: auto; }
+html[data-skin="azar"] .toast-bar { display: none; }
+
+/* ---------- سایدبار در سمت چپ ---------- */
+@media (min-width: 1025px) {
+  html[data-skin="azar"] .sidebar { inset-inline-start: auto; inset-inline-end: var(--sb-gap); }
+  html[data-skin="azar"] .main { margin-inline-start: 18px; margin-inline-end: calc(var(--sb-w) + var(--sb-gap) + 18px); }
+}
+@media (max-width: 1024px) {
+  html[data-skin="azar"] .sidebar {
+    inset-inline-start: auto; inset-inline-end: 0; transform: translateX(-101%);
+    border-radius: 0; border-start-start-radius: var(--r-xl); border-end-start-radius: var(--r-xl);
+  }
+  html[data-skin="azar"] .sidebar.open { transform: none; box-shadow: 30px 0 70px -30px rgba(0, 0, 0, .85); }
+  html[data-skin="azar"] .main { margin-inline: 0; }
+}
+html[data-skin="azar"] .sidebar { box-shadow: none; }
+html[data-skin="azar"] .sidebar::before { background: radial-gradient(260px 200px at 0% 0%, rgba(255, 106, 0, .14), transparent 70%); }
+html[data-skin="azar"] .sb-collapse svg { transform: scaleX(-1); }
+html[data-skin="azar"].sb-collapsed .sb-collapse svg { transform: scaleX(-1) rotate(180deg); }
+html[data-skin="azar"] .sb-item { min-height: 40px; border-radius: 4px; font-weight: 500; letter-spacing: .2px; }
+html[data-skin="azar"] .sb-item.active { font-weight: 800; }
+html[data-skin="azar"] .sb-pill {
+  border-radius: 4px; background: rgba(255, 106, 0, .1);
+  box-shadow: inset 0 0 0 1px rgba(255, 106, 0, .35);
+}
+html[data-skin="azar"] .sb-pill::before { border-radius: 0; width: 4px; }
+html[data-skin="azar"] .sb-user { border-radius: 4px; }
+html[data-skin="azar"][data-theme="dark"] .topbar { background: var(--surface); }
+html[data-skin="azar"] .topbar.scrolled { box-shadow: 0 18px 40px -26px rgba(0, 0, 0, .8); }
+
+/* ---------- فرم‌های زاویه‌دار ---------- */
+html[data-skin="azar"] :is(.chip, .legend button, .delta, .count-chip, .sb-badge, .dd-ico, .feed-ico, .kpi-ico, .ph-icon) { border-radius: 4px; }
+html[data-skin="azar"] :is(.seg, .sec-nav) { border-radius: 6px; }
+html[data-skin="azar"] :is(.seg button, .sec-nav a) { border-radius: 4px; }
+html[data-skin="azar"] .st { background: transparent; border: 1px solid currentColor; border-radius: 4px; }
+html[data-skin="azar"] .st::before { border-radius: 1px; }
+html[data-skin="azar"] .tabbar { border-radius: 8px; }
+html[data-skin="azar"] .sb-logo { border-radius: 6px; }
+
+/* ---------- کارت‌های تخت در همان خانواده‌ی رنگ ---------- */
+html[data-skin="azar"] .card { box-shadow: none; }
+html[data-skin="azar"] .card:hover { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brand) 45%, transparent); }
+html[data-skin="azar"] .card::after { display: none; }
+html[data-skin="azar"] .btn-primary {
+  background: linear-gradient(180deg, var(--brand), color-mix(in srgb, var(--brand) 78%, #000));
+}
+html[data-skin="azar"] .kpi-ico { background: linear-gradient(135deg, color-mix(in srgb, var(--c1) 88%, #fff), var(--c1)); }
+html[data-skin="azar"] :is(.kpi-val, .live-num, .goal-num b, .donut-center b, .odo) { letter-spacing: -.02em; }
+html[data-skin="azar"] :is(.crumb h1, .page-head h2, .sec-head h2, .card-h h3, .hero-title, .sb-brand-txt b) { font-weight: 900; letter-spacing: -.02em; }
+
+/* ---------- هیروی فشرده و کاربردی: بدون ذرات و انیمیشن ---------- */
+html[data-skin="azar"] .hero { padding: 22px 24px 18px; }
+html[data-skin="azar"] .hero .hours-row i.now { animation: none; }
+html[data-skin="azar"] .hero .try-row { display: none; }
+html[data-skin="azar"] .hero .hero-live { margin: 0 0 8px; }
+html[data-skin="azar"] .hero .today-foot + .today-foot { display: none; }
+html[data-skin="azar"][data-theme="dark"] .hero {
+  background: radial-gradient(560px 300px at 0% 0%, rgba(255, 106, 0, .18), transparent 70%), var(--ink-bg);
+  border-color: #2a1f16;
+}
+html[data-skin="azar"][data-theme="dark"] .hero::before {
+  background-image: linear-gradient(rgba(255, 106, 0, .07) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 106, 0, .07) 1px, transparent 1px);
+}
+html[data-skin="azar"] :is(.hero-date, .ticker) { border-radius: 6px; }
+html[data-skin="azar"][data-theme="dark"] body::before {
+  background: radial-gradient(900px 520px at 100% -10%, rgba(255, 106, 0, .1), transparent 65%);
+}
+
+/* ---------- نمودارها: تخت و هم‌خانواده با نارنجی ---------- */
+html[data-skin="azar"] .donut circle { stroke-linecap: butt; stroke-width: 13; }
+html[data-skin="azar"] .hm-cell { border-radius: 2px; }
+html[data-skin="azar"] .bar-fill { border-radius: 2px 2px 0 0; width: 58%; }
+html[data-skin="azar"] .live-bars i { border-radius: 2px; }
+html[data-skin="azar"] .goal-dial line { stroke-width: 6; }

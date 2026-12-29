@@ -1,0 +1,169 @@
+/* =========================================================
+   سپیدار — پوسته‌ی تیره‌ی زمردی با طلایی برای هسته‌ی آمارو
+   باید بعد از style.css، extras.css و responsive.css بارگذار شود.
+   تفاوت ساختاری: نوار آمار یکپارچه با جداکننده، خط طلایی پیش از تیترها،
+   فونت لاله‌زار برای تیترها و اعداد، جدول‌های راه‌راه تیره.
+   ========================================================= */
+
+/* ---------- توکن‌های مشترک ---------- */
+html[data-skin="sepidar"] {
+  --display: 'Lalezar', 'Vazirmatn', system-ui, sans-serif;
+  --r-xl: 10px; --r-lg: 8px; --r-md: 7px; --r-sm: 6px; --sb-w: 252px;
+  --spring: cubic-bezier(.34, 1.45, .64, 1);
+  --scrim: rgba(2, 10, 7, .75);
+}
+/* عرض ریل در حالت جمع‌شده (پس از توکن پوسته باید دوباره تعریف شود) */
+@media (min-width: 1025px) {
+  html[data-skin="sepidar"].sb-collapsed { --sb-w: 86px; }
+}
+
+/* ---------- پوسته‌ی تیره (هویت اصلی: زمردی عمیق با طلایی) ---------- */
+html[data-skin="sepidar"][data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #08130e; --surface: #10231a; --surface-2: #173126; --surface-3: #214638;
+  --border: #1f3a2f; --border-strong: #2f5a48;
+  --text: #f4ecd8; --text-2: #cfc6ae; --text-3: #a39b85;
+  --c3: #5eead4; --c4: #f59e0b; --c5: #fb7185; --c6: #a78bfa; --c7: #e3b23c; --c8: #94a3b8;
+  --ok: #4ade80; --ok-soft: rgba(74, 222, 128, .14); --warn: #fbbf24; --warn-soft: rgba(251, 191, 36, .14);
+  --danger: #fb7185; --danger-soft: rgba(251, 113, 133, .14); --info: #60a5fa; --info-soft: rgba(96, 165, 250, .14);
+  --violet: #a78bfa; --violet-soft: rgba(167, 139, 250, .16);
+  --on-brand: #1d1406;
+  --sb-bg1: #0f2a1e; --sb-bg2: #071510; --sb-text: #b9d4c4; --sb-text-strong: #f4ecd8;
+  --sb-acc: #e3b23c; --sb-hover: rgba(227, 178, 60, .1); --sb-line: rgba(227, 178, 60, .12);
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, .4), 0 16px 36px -22px rgba(0, 0, 0, .8); --shadow-2: 0 30px 70px -24px rgba(0, 0, 0, .9);
+  --toast-bg: #0f2a1e; --toast-text: #f4ecd8; --toast-acc: #e3b23c;
+  --tip-bg: #0f2a1e; --tip-text: #f4ecd8;
+}
+html[data-skin="sepidar"][data-theme="dark"][data-accent="green"] {
+  --brand: #e3b23c; --brand-2: #f0c75e; --brand-soft: rgba(227, 178, 60, .16); --brand-text: #f0c75e;
+  --c1: #e3b23c; --c2: #7fd1a8; --ink-bg: #071510; --ink-glow: #1f6b4f;
+}
+
+/* ---------- پوسته‌ی روشن (اگر کاربر تم را عوض کند: کرم با سبز جنگلی) ---------- */
+html[data-skin="sepidar"][data-theme="light"] {
+  color-scheme: light;
+  --bg: #f6f1e7; --surface: #fffdf8; --surface-2: #f3ede0; --surface-3: #e8dfcb;
+  --border: #e8dfcb; --border-strong: #d3c5a8;
+  --text: #1a2417; --text-2: #4f5a47; --text-3: #6f7a67;
+  --c3: #0d9488; --c4: #ea580c; --c5: #db2777; --c6: #4f46e5; --c7: #ca8a04; --c8: #a3a38f;
+  --ok: #15803d; --ok-soft: #dcfce7; --warn: #b45309; --warn-soft: #fef3c7;
+  --danger: #be123c; --danger-soft: #ffe4e6; --info: #1d4ed8; --info-soft: #dbeafe; --violet: #6d28d9; --violet-soft: #ede9fe;
+  --sb-bg1: #143d2b; --sb-bg2: #0b2a1d; --sb-text: #cfe3d6; --sb-text-strong: #ffffff;
+  --sb-acc: #f0c75e; --sb-hover: rgba(240, 199, 94, .1); --sb-line: rgba(255, 255, 255, .1);
+  --ink-bg: #0b2a1d; --ink-glow: #1f6b4f;
+  --shadow-1: 0 1px 2px rgba(26, 36, 23, .05), 0 14px 34px -22px rgba(27, 94, 71, .35); --shadow-2: 0 30px 70px -26px rgba(27, 94, 71, .45);
+  --scrim: rgba(26, 36, 23, .5);
+  --toast-bg: #143d2b; --toast-text: #fffdf8; --toast-acc: #f0c75e;
+  --tip-bg: #143d2b; --tip-text: #fffdf8;
+}
+html[data-skin="sepidar"][data-theme="light"][data-accent="green"] {
+  --brand: #b8862b; --brand-2: #e3b23c; --brand-soft: #f6ead0; --brand-text: #8a5f1a;
+  --c1: #b8862b; --c2: #1b5e3f;
+}
+
+/* ---------- فونت نمایشی: تیترها و اعداد با لاله‌زار ---------- */
+html[data-skin="sepidar"] :is(h1, h2, h3, h4, .hero-title, .sb-brand-txt b) { font-family: var(--display); font-weight: 400; letter-spacing: 0; }
+html[data-skin="sepidar"] :is(h1, h2, h3) { font-size: 1.5em; line-height: 1.3; }
+html[data-skin="sepidar"] .hero-title { font-size: clamp(1.6rem, 2.4vw, 2.4rem); }
+html[data-skin="sepidar"] .sb-brand-txt b { font-size: 1.3em; }
+html[data-skin="sepidar"] :is(.kpi-val, .live-num, .donut-center b, .goal-num b, .stat-tile b, .stat-mini > div > b, .today-stats b, .att-item strong, .fn-row b, .chart-stats b, .pf-stats b, .odo) {
+  font-family: var(--display); font-weight: 400; letter-spacing: .01em;
+}
+html[data-skin="sepidar"] .hero-title { color: var(--brand); text-shadow: 0 2px 18px rgba(227, 178, 60, .25); }
+
+/* ---------- خط طلایی پیش از تیتر بخش‌ها (امضای سپیدار) ---------- */
+html[data-skin="sepidar"] :is(.sec-head h2, .page-head h2, .card-h h3) { position: relative; padding-inline-start: 16px; display: inline-flex; align-items: center; }
+html[data-skin="sepidar"] :is(.sec-head h2, .page-head h2, .card-h h3)::before {
+  content: ''; position: absolute; inset-inline-start: 0; top: 50%; width: 5px; height: 1.05em; border-radius: 999px;
+  transform: translateY(-50%);
+  background: linear-gradient(180deg, var(--brand), color-mix(in srgb, var(--brand) 40%, #7fd1a8));
+  box-shadow: 0 0 12px rgba(227, 178, 60, .45);
+}
+
+/* ---------- نوار آمار یکپارچه: کارت‌ها به هم می‌چسبند و با جداکننده از هم جدا می‌شوند ---------- */
+@media (min-width: 1025px) {
+  html[data-skin="sepidar"] #kpiGrid {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 6px;
+    gap: 0; box-shadow: var(--shadow-1); overflow: hidden;
+  }
+  html[data-skin="sepidar"] #kpiGrid button.kpi {
+    background: transparent; border: 0; border-radius: 8px; box-shadow: none;
+  }
+  html[data-skin="sepidar"] #kpiGrid button.kpi + button.kpi { border-inline-start: 1px solid var(--border); }
+  html[data-skin="sepidar"] #kpiGrid button.kpi:hover { background: var(--surface-2); }
+  html[data-skin="sepidar"] #kpiGrid button.kpi[aria-pressed="true"] { background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--brand); }
+}
+html[data-skin="sepidar"] .kpi-ico { background: transparent; color: var(--brand); border: 1px solid var(--border-strong); }
+html[data-skin="sepidar"] .card.ink { box-shadow: 0 30px 70px -36px rgba(31, 107, 79, .7); }
+html[data-skin="sepidar"] .card { background-image: linear-gradient(180deg, rgba(255, 255, 255, .015), transparent 40%); }
+html[data-skin="sepidar"][data-theme="dark"] .card:hover { border-color: var(--border-strong); }
+
+/* ---------- هیرو: زمردی عمیق با شبکه‌ی طلایی و هاله‌ی سبز ---------- */
+/* هیرو و کارت‌های ink، رنگ برند را روی خودشان بازتعریف می‌کنند (استایل پایه)؛ اینجا هم طلایی می‌شوند */
+html[data-skin="sepidar"][data-accent="green"] :is(.hero, .card).ink {
+  --brand: #e3b23c; --brand-2: #f0c75e; --brand-soft: rgba(227, 178, 60, .16); --brand-text: #f0c75e; --on-brand: #1d1406;
+  --c1: #e3b23c; --c2: #7fd1a8;
+}
+html[data-skin="sepidar"][data-theme="dark"] .hero {
+  background:
+    radial-gradient(700px 360px at 100% 0%, rgba(31, 107, 79, .55), transparent 65%),
+    radial-gradient(500px 300px at 0% 100%, rgba(227, 178, 60, .12), transparent 65%),
+    var(--ink-bg);
+  border-color: #2a5a44;
+  box-shadow: 0 40px 90px -40px rgba(31, 107, 79, .8);
+}
+html[data-skin="sepidar"][data-theme="dark"] .hero::before {
+  background-image: linear-gradient(rgba(227, 178, 60, .08) 1px, transparent 1px), linear-gradient(90deg, rgba(227, 178, 60, .08) 1px, transparent 1px);
+  mask-image: radial-gradient(ellipse at 100% 0%, #000 20%, transparent 70%);
+}
+html[data-skin="sepidar"] .hero-date { border-radius: 999px; color: var(--brand); background: var(--brand-soft); border-color: transparent; }
+html[data-skin="sepidar"] .ticker { border-radius: 999px; }
+html[data-skin="sepidar"] .hours-row i { border-radius: 999px 999px 0 0; }
+html[data-skin="sepidar"] .hours-row i.now { box-shadow: 0 0 0 3px rgba(227, 178, 60, .25); }
+
+/* ---------- نمودارها: بدونات ضخیم، نقشه‌ی حرارتی الماسی، میله‌های تیز ---------- */
+html[data-skin="sepidar"] .donut circle { stroke-width: 15; stroke-linecap: butt; }
+html[data-skin="sepidar"] .donut circle:hover { stroke-width: 19; }
+html[data-skin="sepidar"] .donut svg { filter: drop-shadow(0 12px 18px rgba(227, 178, 60, .2)); }
+html[data-skin="sepidar"] .hm-cell { border-radius: 3px; transform: rotate(45deg) scale(.72); }
+html[data-skin="sepidar"] .hm-cell:hover { transform: rotate(45deg) scale(.9); }
+html[data-skin="sepidar"] .hm { gap: 5px 6px; }
+html[data-skin="sepidar"] .bar-fill { width: 52%; border-radius: 6px 6px 0 0; }
+html[data-skin="sepidar"] .live-bars i { border-radius: 4px 4px 0 0; }
+html[data-skin="sepidar"] .meter { height: 7px; }
+html[data-skin="sepidar"] .goal-dial line { stroke-linecap: square; stroke-width: 6; }
+html[data-skin="sepidar"] .chart-tip { border-radius: 8px; border-color: var(--brand); }
+
+/* ---------- سایدبار زمردی ---------- */
+html[data-skin="sepidar"] .sidebar { box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .9); }
+html[data-skin="sepidar"] .sidebar::before { background: radial-gradient(380px 260px at 100% 0%, rgba(227, 178, 60, .18), transparent 70%); }
+html[data-skin="sepidar"] .sb-item { min-height: 42px; border-radius: 8px; }
+html[data-skin="sepidar"] .sb-pill {
+  border-radius: 8px; background: linear-gradient(90deg, rgba(227, 178, 60, .2), rgba(227, 178, 60, .06));
+  box-shadow: inset 0 0 0 1px rgba(227, 178, 60, .25);
+}
+html[data-skin="sepidar"] .sb-pill::before { border-radius: 999px; width: 4px; }
+html[data-skin="sepidar"] .sb-user { border-radius: 8px; }
+html[data-skin="sepidar"] .sb-logo { border-radius: 8px; }
+html[data-skin="sepidar"][data-theme="dark"] .topbar { background: color-mix(in srgb, var(--surface) 80%, transparent); border-color: var(--border); }
+html[data-skin="sepidar"] :is(.btn, .icon-btn, .search-trigger, .input, .select, .textarea) { border-radius: 8px; }
+html[data-skin="sepidar"] :is(.chip, .legend button, .count-chip, .delta, .hero-date, .ticker) { border-radius: 999px; }
+html[data-skin="sepidar"] :is(.kpi-ico, .ph-icon, .dd-ico, .feed-ico) { border-radius: 8px; }
+html[data-skin="sepidar"] .tabbar { border-radius: 12px; }
+
+/* ---------- جدول‌های راه‌راه ---------- */
+html[data-skin="sepidar"] tbody tr:nth-child(even) { background: rgba(255, 255, 255, .02); }
+html[data-skin="sepidar"][data-theme="light"] tbody tr:nth-child(even) { background: rgba(27, 94, 71, .05); }
+html[data-skin="sepidar"] .st { border-radius: 999px; }
+
+/* ---------- پس‌زمینه ---------- */
+html[data-skin="sepidar"][data-theme="dark"] body::before {
+  background:
+    radial-gradient(900px 520px at 100% -10%, rgba(31, 107, 79, .35), transparent 65%),
+    radial-gradient(700px 460px at 0% 105%, rgba(227, 178, 60, .08), transparent 65%);
+}
+html[data-skin="sepidar"][data-theme="light"] body::before {
+  background:
+    radial-gradient(800px 460px at 100% -10%, rgba(27, 94, 71, .16), transparent 60%),
+    radial-gradient(600px 400px at 0% 100%, rgba(227, 178, 60, .14), transparent 60%);
+}

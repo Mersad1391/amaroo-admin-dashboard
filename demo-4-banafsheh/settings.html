@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light" data-accent="purple" data-skin="banafsheh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>تنظیمات — بنفشه | داشبورد مدیریت سایت</title>
+  <meta name="description" content="تنظیمات داشبورد: نام و شعار سایت، واحد پول، اعلان‌ها، پوسته روشن و تیره و بازنشانی داده‌های نمونه" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f1fb" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f0a1c" />
+  <link rel="canonical" href="settings.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="بنفشه" />
+  <meta property="og:locale" content="fa_IR" />
+  <meta property="og:title" content="تنظیمات — بنفشه | داشبورد مدیریت سایت" />
+  <meta property="og:description" content="پیکربندی سایت، واحد پول، اعلان‌ها، تم رنگی و بازنشانی داده‌ها" />
+  <meta property="og:image" content="assets/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="تنظیمات — بنفشه" />
+  <meta name="twitter:description" content="تنظیمات داشبورد بنفشه" />
+  <meta name="twitter:image" content="assets/og-cover.png" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b7f83'/%3E%3Cpath d='M16 40l10-11 8 8 14-16' fill='none' stroke='white' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="js/boot.js"></script>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/extras.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/skin.css" />
+</head>
+<body data-page="settings">
+  <section class="page" id="page-settings">
+    <div class="page-head">
+      <div class="ph-txt">
+        <h2>تنظیمات</h2>
+        <p>پیکربندی عمومی سایت و داشبورد</p>
+      </div>
+    </div>
+    <div class="grid g-main">
+      <div class="stack">
+        <form class="card" id="settingsForm" autocomplete="off">
+          <div class="card-h"><h3>اطلاعات سایت</h3></div>
+          <div class="card-b">
+            <div class="field-row">
+              <div class="field">
+                <label for="setSiteName">نام سایت</label>
+                <input id="setSiteName" class="input full" type="text" maxlength="40" />
+              </div>
+              <div class="field">
+                <label for="setCurrency">واحد پول</label>
+                <select id="setCurrency" class="select full">
+                  <option value="toman">تومان</option>
+                  <option value="rial">ریال</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="setTagline">شعار سایت</label>
+              <input id="setTagline" class="input full" type="text" maxlength="80" />
+            </div>
+            <div class="sec-title">اعلان‌ها</div>
+            <div class="set-row">
+              <div class="txt"><b>سفارش جدید</b><small>با ثبت هر سفارش، اعلان دریافت کنید</small></div>
+              <button type="button" class="switch" id="swOrder" role="switch" aria-checked="true" aria-label="اعلان سفارش جدید"></button>
+            </div>
+            <div class="set-row">
+              <div class="txt"><b>دیدگاه جدید</b><small>دیدگاه‌های در انتظار بررسی را اعلام کن</small></div>
+              <button type="button" class="switch" id="swComment" role="switch" aria-checked="true" aria-label="اعلان دیدگاه جدید"></button>
+            </div>
+            <div class="set-row">
+              <div class="txt"><b>گزارش هفتگی</b><small>خلاصه عملکرد سایت، هر شنبه</small></div>
+              <button type="button" class="switch" id="swWeekly" role="switch" aria-checked="false" aria-label="گزارش هفتگی"></button>
+            </div>
+            <div style="display:flex;justify-content:flex-end;margin-top:14px">
+              <button type="submit" class="btn btn-primary">ذخیره تنظیمات</button>
+            </div>
+          </div>
+        </form>
+        <div class="card">
+          <div class="card-h"><h3 style="color:var(--danger)">منطقه خطر</h3></div>
+          <div class="card-b">
+            <div class="set-row" style="border:0;padding-top:2px">
+              <div class="txt"><b>بازنشانی داده‌های نمونه</b><small>همه تغییرات شما پاک و داده‌های اولیه بازیابی می‌شود</small></div>
+              <button type="button" class="btn btn-danger" id="resetDataBtn">بازنشانی داده‌ها</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="card">
+          <div class="card-h"><h3>ظاهر داشبورد</h3></div>
+          <div class="card-b">
+            <div class="sec-title">رنگ و تم قالب</div>
+            <div class="accent-grid" id="accentGrid"></div>
+            <p class="hint" style="margin:10px 0 16px">با انتخاب هر رنگ، کل قالب (دکمه‌ها، نمودارها، سایدبار و پنل‌ها) با همان رنگ می‌شود و پوسته پیشنهادی آن هم فعال می‌شود.</p>
+            <div class="sec-title">روشن یا تیره</div>
+            <div class="seg" id="themeSeg" style="width:100%" role="group" aria-label="پوسته">
+              <button type="button" data-thm="light" style="flex:1">روشن</button>
+              <button type="button" data-thm="dark" style="flex:1">تیره</button>
+            </div>
+            <p class="hint" style="margin-top:10px">انتخاب‌ها در همین مرورگر ذخیره می‌شوند و در همه صفحه‌ها اعمال می‌گردند.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>وضعیت سیستم</h3></div>
+          <div class="card-b">
+            <div class="kv">
+              <div class="kv-row"><span>ساختار پروژه</span><b>۱۴ صفحه HTML جدا</b></div>
+              <div class="kv-row"><span>فایل‌های مشترک</span><b>CSS و JavaScript مجزا</b></div>
+              <div class="kv-row"><span>حجم داده ذخیره‌شده</span><b class="num" id="storageSize">—</b></div>
+              <div class="kv-row"><span>وضعیت اتصال</span><b style="color:var(--ok)">ذخیره محلی فعال</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <noscript><p style="padding:24px;text-align:center">برای نمایش داشبورد باید جاوااسکریپت مرورگر فعال باشد.</p></noscript>
+
+  <script src="js/core.js"></script>
+  <script src="js/avatar.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/pages.js"></script>
+  <script src="js/fx.js"></script>
+  <script src="js/motion.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

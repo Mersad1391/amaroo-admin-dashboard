@@ -1,0 +1,150 @@
+/* =========================================================
+   بنفشه — پوسته‌ی بنفش و شیشه‌ای برای هسته‌ی آمارو
+   باید بعد از style.css، extras.css و responsive.css بارگذار شود.
+   تفاوت ساختاری: گوشه‌های خیلی گرد، دکمه‌ها و منوها به شکل کپسول،
+   کارت‌های آماری رنگ‌آمیزی‌شده، و نمودارهای کمتر و انتخاب‌شده‌تر.
+   ========================================================= */
+
+/* ---------- توکن‌های مشترک ---------- */
+html[data-skin="banafsheh"] {
+  --r-xl: 30px; --r-lg: 22px; --r-md: 16px; --r-sm: 12px; --sb-w: 262px;
+  --spring: cubic-bezier(.34, 1.7, .6, 1);
+}
+
+/* عرض ریل در حالت جمع‌شده (پس از توکن پوسته باید دوباره تعریف شود) */
+@media (min-width: 1025px) {
+  html[data-skin="banafsheh"].sb-collapsed { --sb-w: 86px; }
+}
+
+/* ---------- پوسته‌ی روشن (هویت اصلی: بنفش روشن) ---------- */
+html[data-skin="banafsheh"][data-theme="light"] {
+  color-scheme: light;
+  --bg: #f4f1fb; --surface: #ffffff; --surface-2: #f6f3fc; --surface-3: #ede9fe;
+  --border: #ebe6f7; --border-strong: #d9d1ee;
+  --text: #1e1333; --text-2: #5b4f7a; --text-3: #6f6490;
+  --c3: #06b6d4; --c4: #f59e0b; --c5: #f43f5e; --c6: #6366f1; --c7: #eab308; --c8: #a78bfa;
+  --ok: #15803d; --ok-soft: #dcfce7; --warn: #b45309; --warn-soft: #fef3c7;
+  --danger: #be123c; --danger-soft: #ffe4e6; --info: #2563eb; --info-soft: #dbeafe; --violet: #7c3aed; --violet-soft: #ede9fe;
+  --sb-bg1: #2e1065; --sb-bg2: #1e1b4b; --sb-text: #ddd6fe; --sb-text-strong: #ffffff;
+  --sb-acc: #c4b5fd; --sb-hover: rgba(255, 255, 255, .08); --sb-line: rgba(255, 255, 255, .1);
+  --ink-bg: #1e1b4b; --ink-glow: #7c3aed;
+  --shadow-1: 0 1px 2px rgba(30, 19, 51, .04), 0 16px 36px -22px rgba(124, 58, 237, .45);
+  --shadow-2: 0 30px 70px -26px rgba(124, 58, 237, .55);
+  --scrim: rgba(30, 19, 51, .45);
+  --toast-bg: #1e1333; --toast-text: #f4f1fb; --toast-acc: #c4b5fd;
+  --tip-bg: #1e1333; --tip-text: #f4f1fb;
+}
+html[data-skin="banafsheh"][data-theme="light"][data-accent="purple"] {
+  --brand: #7c3aed; --brand-2: #a855f7; --brand-soft: #ede9fe; --brand-text: #6d28d9; --c1: #7c3aed; --c2: #ec4899;
+}
+
+/* ---------- پوسته‌ی تیره (اگر کاربر تم را عوض کند) ---------- */
+html[data-skin="banafsheh"][data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f0a1c; --surface: #1a1128; --surface-2: #231735; --surface-3: #2f2145;
+  --border: #2f2145; --border-strong: #4c3b6b;
+  --text: #f3eefc; --text-2: #c9bfe0; --text-3: #9c8fbe;
+  --c3: #22d3ee; --c4: #fbbf24; --c5: #fb7185; --c6: #818cf8; --c7: #facc15; --c8: #a78bfa;
+  --ok: #4ade80; --ok-soft: rgba(74, 222, 128, .14); --warn: #fbbf24; --warn-soft: rgba(251, 191, 36, .14);
+  --danger: #fb7185; --danger-soft: rgba(251, 113, 133, .14); --info: #60a5fa; --info-soft: rgba(96, 165, 250, .14);
+  --violet: #c4b5fd; --violet-soft: rgba(196, 181, 253, .16);
+  --sb-bg1: #1a1128; --sb-bg2: #0f0a1c; --sb-text: #c9bfe0; --sb-text-strong: #ffffff;
+  --sb-hover: rgba(255, 255, 255, .06); --sb-line: rgba(255, 255, 255, .08);
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, .4), 0 16px 36px -22px rgba(0, 0, 0, .9); --shadow-2: 0 30px 70px -20px rgba(0, 0, 0, .9);
+  --scrim: rgba(10, 5, 20, .7);
+  --toast-bg: #f3eefc; --toast-text: #1e1333; --toast-acc: #7c3aed;
+  --tip-bg: #f3eefc; --tip-text: #1e1333;
+}
+html[data-skin="banafsheh"][data-theme="dark"][data-accent="purple"] {
+  --brand: #a78bfa; --brand-2: #8b5cf6; --brand-soft: rgba(167, 139, 250, .17); --brand-text: #c4b5fd; --on-brand: #2a0a5e;
+  --c1: #a78bfa; --c2: #f472b6; --ink-glow: #7c3aed;
+}
+
+/* ---------- کپسول‌ها ---------- */
+html[data-skin="banafsheh"] :is(.btn, .icon-btn, .search-trigger, .input, .select, .textarea) { border-radius: 999px; }
+html[data-skin="banafsheh"] :is(.chip, .legend button, .count-chip, .delta, .st, .hero-date, .ticker) { border-radius: 999px; }
+html[data-skin="banafsheh"] :is(.seg, .sec-nav) { border-radius: 999px; }
+html[data-skin="banafsheh"] :is(.seg button, .sec-nav a) { border-radius: 999px; }
+html[data-skin="banafsheh"] :is(.kpi-ico, .dd-ico, .feed-ico) { border-radius: 16px; }
+html[data-skin="banafsheh"] .tabbar { border-radius: 22px; }
+
+/* ---------- سایدبار بنفش تیره ---------- */
+html[data-skin="banafsheh"] .sidebar { border-color: rgba(255, 255, 255, .08); box-shadow: 0 30px 60px -30px rgba(109, 40, 217, .6); }
+html[data-skin="banafsheh"] .sidebar::before { background: radial-gradient(420px 280px at 100% 0%, rgba(168, 85, 247, .45), transparent 70%); }
+html[data-skin="banafsheh"] .sb-item { min-height: 42px; border-radius: 999px; }
+html[data-skin="banafsheh"] .sb-pill { border-radius: 999px; background: linear-gradient(90deg, rgba(196, 181, 253, .3), rgba(196, 181, 253, .12)); box-shadow: none; }
+html[data-skin="banafsheh"] .sb-pill::before { display: none; }
+html[data-skin="banafsheh"] .sb-item.active, html[data-skin="banafsheh"] .sb-item.active > span:first-of-type { color: #ffffff; }
+html[data-skin="banafsheh"] .sb-user { border-radius: 999px; }
+html[data-skin="banafsheh"] .sb-cta { border-radius: 20px; }
+html[data-skin="banafsheh"] .sb-logo { border-radius: 14px; box-shadow: 0 12px 24px -10px var(--sb-acc); }
+
+/* ---------- نوار بالا و کارت‌ها ---------- */
+html[data-skin="banafsheh"][data-theme="light"] .topbar {
+  background: color-mix(in srgb, var(--surface) 62%, transparent); border-color: rgba(255, 255, 255, .6);
+  box-shadow: 0 14px 34px -24px rgba(124, 58, 237, .55);
+}
+html[data-skin="banafsheh"][data-theme="light"] .topbar.scrolled { box-shadow: 0 18px 40px -26px rgba(124, 58, 237, .6); }
+html[data-skin="banafsheh"][data-theme="light"] .sec-nav { box-shadow: 0 10px 24px -18px rgba(124, 58, 237, .55); }
+html[data-skin="banafsheh"] .card:hover { box-shadow: 0 26px 50px -28px rgba(124, 58, 237, .6); }
+html[data-skin="banafsheh"] :is(.crumb h1, .page-head h2, .sec-head h2, .card-h h3, .hero-title, .sb-brand-txt b) { font-weight: 900; letter-spacing: -.02em; }
+html[data-skin="banafsheh"] .kpi-val { font-size: 1.9rem; }
+html[data-skin="banafsheh"] .fab { background: linear-gradient(135deg, var(--brand), var(--brand-2)); box-shadow: 0 16px 30px -12px var(--brand); }
+
+/* ارتقای ظاهر: کارت‌های آماری با ته‌رنگِ رنگ خودشان و خط بالایی گرادیانی */
+html[data-skin="banafsheh"] button.kpi { position: relative; overflow: hidden; isolation: isolate; }
+html[data-skin="banafsheh"] button.kpi::before {
+  content: ''; position: absolute; inset-inline: 18px; top: 0; height: 3px; border-radius: 999px;
+  background: linear-gradient(90deg, var(--k), color-mix(in srgb, var(--k) 30%, transparent)); opacity: .9;
+}
+html[data-skin="banafsheh"] button.kpi::after {
+  content: ''; position: absolute; width: 150px; height: 150px; inset-inline-end: -50px; top: -60px; border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--k) 22%, transparent), transparent 70%); z-index: -1;
+}
+html[data-skin="banafsheh"][data-theme="light"] button.kpi[aria-pressed="true"] {
+  background: linear-gradient(160deg, color-mix(in srgb, var(--k) 16%, #ffffff), #ffffff 65%);
+  border-color: var(--k);
+}
+html[data-skin="banafsheh"][data-theme="dark"] button.kpi[aria-pressed="true"] {
+  background: linear-gradient(160deg, color-mix(in srgb, var(--k) 22%, var(--surface)), var(--surface) 65%);
+  border-color: var(--k);
+}
+/* هیرو: حلقه‌های نرم بنفش به‌جای ذرات پیش‌فرض */
+html[data-skin="banafsheh"] .hero { box-shadow: 0 34px 80px -40px rgba(124, 58, 237, .7); }
+html[data-skin="banafsheh"] .aurora i { filter: blur(30px); }
+html[data-skin="banafsheh"] .card-h h3 { display: inline-flex; align-items: center; gap: 10px; }
+html[data-skin="banafsheh"] .card-h h3::before {
+  content: ''; width: 8px; height: 8px; border-radius: 999px;
+  background: linear-gradient(135deg, var(--brand), var(--brand-2)); box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 18%, transparent);
+}
+html[data-skin="banafsheh"] .card.ink { box-shadow: 0 30px 70px -34px rgba(109, 40, 217, .75); }
+html[data-skin="banafsheh"] .donut svg { filter: drop-shadow(0 12px 16px rgba(139, 92, 246, .25)); }
+html[data-skin="banafsheh"] .donut circle { stroke-linecap: round; stroke-width: 11; }
+html[data-skin="banafsheh"] .hm-cell { border-radius: 999px; }
+html[data-skin="banafsheh"] .bar-fill { border-radius: 999px 999px 0 0; }
+html[data-skin="banafsheh"] .live-bars i { border-radius: 999px; }
+html[data-skin="banafsheh"] .meter { height: 8px; }
+
+/* ---------- نمودارهای کمتر: نقشه‌ی حرارتی تقویم، صفحه‌نماب هدف و قیف فروش حذف می‌شوند ---------- */
+/* (فقط با CSS پنهان می‌شوند؛ ساختار صفحه و منطق JS دست‌نخورده می‌ماند) */
+html[data-skin="banafsheh"] #sec-sales .card:has(.hm) { display: none; }
+html[data-skin="banafsheh"] #sec-sales .card:has(.goal) { display: none; }
+html[data-skin="banafsheh"] #sec-perf .card:has(.funnel) { display: none; }
+/* جبران فضا: لیست منابع تمام عرض می‌شود و جدول سفارش‌ها دو ستونه می‌ماند */
+html[data-skin="banafsheh"] #sec-perf .g-main:has(#sourcesList) { grid-template-columns: 1fr; }
+html[data-skin="banafsheh"] #sec-sales .g-main { grid-template-columns: 1fr 1fr; }
+@media (max-width: 1024px) {
+  html[data-skin="banafsheh"] #sec-sales .g-main { grid-template-columns: 1fr; }
+}
+
+/* ---------- پس‌زمینه ---------- */
+html[data-skin="banafsheh"][data-theme="light"] body::before {
+  background:
+    radial-gradient(800px 460px at 100% -10%, rgba(168, 85, 247, .22), transparent 60%),
+    radial-gradient(600px 400px at 0% 100%, rgba(34, 211, 238, .14), transparent 60%);
+}
+html[data-skin="banafsheh"][data-theme="dark"] body::before {
+  background:
+    radial-gradient(900px 520px at 100% -10%, rgba(167, 139, 250, .16), transparent 65%),
+    radial-gradient(700px 460px at 0% 105%, rgba(34, 211, 238, .06), transparent 65%);
+}

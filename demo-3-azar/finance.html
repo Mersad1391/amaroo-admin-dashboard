@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark" data-accent="orange" data-skin="azar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>مالی — آذر | داشبورد مدیریت سایت</title>
+  <meta name="description" content="درآمد، هزینه، سود و تراکنش‌های فروشگاه" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fafaf9" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0b0d" />
+  <link rel="canonical" href="finance.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="آذر" />
+  <meta property="og:locale" content="fa_IR" />
+  <meta property="og:title" content="مالی — آذر | داشبورد مدیریت سایت" />
+  <meta property="og:description" content="درآمد و هزینه ماهانه، سود خالص و آخرین تراکنش‌ها" />
+  <meta property="og:image" content="assets/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="مالی — آذر" />
+  <meta name="twitter:description" content="گزارش مالی در داشبورد آذر" />
+  <meta name="twitter:image" content="assets/og-cover.png" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff6a00'/%3E%3Cpath d='M16 40l10-11 8 8 14-16' fill='none' stroke='white' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="js/boot.js"></script>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/extras.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/skin.css" />
+</head>
+<body data-page="finance">
+  <section class="page" id="page-finance">
+    <div class="page-head">
+      <div class="ph-txt"><h2>مالی</h2><p>درآمد از داده فروش؛ هزینه‌ها نمونه‌اند</p></div>
+      <button type="button" class="btn btn-ghost" id="financeCsv">خروجی CSV</button>
+    </div>
+    <div class="grid g-kpi" id="financeStats"></div>
+    <div class="grid g-main">
+      <div class="card">
+        <div class="card-h"><h3>درآمد و هزینه ماهانه</h3><span class="grow"></span><span class="key key-in">درآمد</span><span class="key key-out">هزینه</span></div>
+        <div class="card-b"><div class="bars" id="financeBars"></div></div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h3>ترکیب هزینه‌ها</h3></div>
+        <div class="card-b"><div class="src-list" id="expenseList"></div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h3>آخرین تراکنش‌ها</h3></div>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th>سفارش</th><th>مشتری</th><th>وضعیت</th><th>مبلغ</th><th>تاریخ</th></tr></thead>
+          <tbody id="txBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <script src="js/core.js"></script>
+  <script src="js/avatar.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/pages.js"></script>
+  <script src="js/modules.js"></script>
+  <script src="js/fx.js"></script>
+  <script src="js/motion.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

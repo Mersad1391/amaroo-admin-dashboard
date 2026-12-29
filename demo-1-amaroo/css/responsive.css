@@ -1,0 +1,224 @@
+/* =========================================================
+   آمارو — واکنش‌گرایی
+   همه قانون‌های موبایل، تبلت و مانیتور بزرگ اینجاست؛ باید آخرین فایل استایل باشد
+   مانیتور بزرگ: ۲۲۰۰ و ۱۶۰۰ | لپ‌تاپ: ۱۲۴۰ | تبلت: ۱۰۲۴ | موبایل: ۷۲۰
+   ========================================================= */
+
+@supports (height: 100dvh) { body, .main { min-height: 100dvh; } }
+
+/* ============ مانیتورهای بزرگ ============ */
+@media screen and (min-width: 1600px) {
+  html { font-size: 106%; }
+  :root { --page-max: 1760px; --sb-w: 300px; --topbar-h: 74px; --gap: 22px; }
+  .page { padding-top: 28px; }
+  .chart-box { height: 370px; }
+  .fill-card .chart-box { min-height: 400px; }
+  .pgrid { grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); }
+  .cgrid { grid-template-columns: repeat(auto-fill, minmax(390px, 1fr)); }
+  .mgrid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+}
+@media screen and (min-width: 2200px) {
+  html { font-size: 122%; }
+  :root { --page-max: 2100px; --sb-w: 340px; --topbar-h: 84px; --gap: 26px; }
+  .chart-box { height: 430px; }
+  .fill-card .chart-box { min-height: 470px; }
+}
+
+/* ============ لپ‌تاپ کوچک ============ */
+@media screen and (max-width: 1240px) {
+  .g-kpi { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .g-main, .g-bottom { grid-template-columns: minmax(0, 1fr); }
+}
+@media screen and (min-width: 721px) and (max-width: 1240px) {
+  /* کارت‌های ستون کناری به‌جای کشیده شدن، کنار هم می‌نشینند */
+  #sec-perf .g-main > .stack, #page-settings .g-main > .stack:last-child { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media screen and (max-width: 1100px) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .crumb p { display: none; }
+}
+
+/* ============ تبلت و موبایل: سایدبار کشویی ============ */
+@media screen and (max-width: 1024px) {
+  .sidebar {
+    top: 0; bottom: 0; inset-inline-start: 0; width: min(320px, 86vw); z-index: 90;
+    border: 0; border-radius: 0; border-start-end-radius: var(--r-xl); border-end-end-radius: var(--r-xl);
+    transform: translateX(101%); visibility: hidden; box-shadow: none;
+    transition: transform .45s var(--ease), visibility .45s;
+  }
+  .sidebar.open { transform: none; visibility: visible; box-shadow: -30px 0 70px -30px rgba(2, 8, 12, .85); }
+  .sb-collapse { display: none; }
+  .sb-close { display: grid; width: 44px; height: 44px; }
+  .sb-nav .sb-item { min-height: 48px; font-size: .95rem; }
+  .sb-cta { padding: 0; border: 0; background: none; overflow: visible; }
+  .sb-cta b, .sb-cta p, .sb-cta::after { display: none; }
+  .sb-cta button { min-height: 44px; }
+  .sidebar .icon-btn { width: 44px; height: 44px; }
+  .main { margin-inline-start: 0; padding-inline: 16px; }
+  .topbar .menu-btn { display: grid; }
+  .g-half { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ============ موبایل ============ */
+@media screen and (max-width: 720px) {
+  :root { --sb-gap: 8px; --gap: 12px; --topbar-h: 62px; }
+  .main { padding-inline: 12px; padding-bottom: 90px; }
+  .page { padding-top: 16px; }
+
+  /* اندازه لمسی ۴۴ پیکسل */
+  .btn, .btn-sm, .chip, .seg button, .input, .select, .tc-next { min-height: 44px; }
+  .icon-btn, .pager .icon-btn, .mini-btn { width: 44px; height: 44px; }
+  .msg-dots { width: 38px; height: 38px; margin: -5px 0 0 -6px; }
+  .switch::before { content: ""; position: absolute; inset: -9px -4px; }
+  /* متن کمتر از ۱۶ پیکسل در فیلدها باعث بزرگ‌نمایی خودکار صفحه در آیفون می‌شود */
+  .input, .select, .textarea, .msg-edit, .st-select select, .cmdk-head input { font-size: 16px; }
+
+  /* نوار بالا: عنوان همه فضای باقی‌مانده را می‌گیرد؛ تم و ظاهر در منوی حساب هستند */
+  .topbar { gap: 8px; padding-inline: 8px; }
+  .crumb { flex: 1; }
+  .crumb h1 { font-size: 1rem; }
+  .topbar-spacer, .topbar .look-btn, .topbar .theme-btn { display: none; }
+  .search-trigger { width: 44px; height: 44px; flex: none; justify-content: center; padding: 0; }
+  .search-trigger span, .search-trigger kbd { display: none; }
+  .dd-wrap { position: static; }
+  .topbar .dd, #userDD { inset-inline: 0; width: auto; top: calc(100% + 8px); }
+  .dd-list { max-height: 60vh; }
+
+  /* سرتیترها */
+  .page-head { gap: 12px; margin-bottom: 16px; }
+  .page-head .ph-txt { flex: 1 1 0; min-width: 0; }
+  .page-head h2 { font-size: 1.3rem; }
+  .page-head p { font-size: .85rem; }
+  .page-head > .btn, .page-head > .seg, .sec-head > .seg { flex: 1 1 100%; }
+  .page-head > .seg button, .sec-head > .seg button { flex: 1; }
+  .ph-icon { width: 46px; height: 46px; }
+  .sec-head .ph-txt { min-width: 150px; }
+  .sec-nav { width: 100%; top: calc(var(--topbar-h) + var(--sb-gap) + 8px); }
+  .sec-nav a { flex: 1; padding: 8px 4px; text-align: center; }
+
+  /* فیلترها */
+  .toolbar { gap: 8px; }
+  .toolbar > * { flex: 1 1 100%; min-width: 0; }
+  .toolbar > .grow { display: none; }
+  .toolbar > .select { flex: 1 1 calc(50% - 4px); }
+  .toolbar > .chips { flex-wrap: nowrap; overflow-x: auto; padding-block: 3px; scrollbar-width: none; }
+  .toolbar > .chips .chip { flex: none; }
+
+  /* هیرو و کارت‌ها */
+  .hero { padding: 20px 16px 16px; }
+  .hero-title { font-size: 1.5rem; }
+  .hero-actions .btn { flex: 1 1 auto; }
+  .today-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .today-stats > div:nth-child(2) { grid-column: 1 / -1; grid-row: 1; }
+  .hours { min-height: 110px; }
+  .hours-row, .hours-x { gap: 2px; }
+  .att-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .att-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .card-h { padding: 14px 14px 0; }
+  .card-b { padding: 14px; }
+  .kpi { --kp: 13px; }
+  .kpi-val { font-size: 1.2rem; }
+  .kpi-ico { width: 38px; height: 38px; }
+  .kpi-spark { height: 42px; }
+  .kpi.stat-mini, .stat-tile { flex-direction: column; align-items: flex-start; gap: 8px; padding: 14px; }
+  .stat-tile b { font-size: 1.08rem; }
+
+  /* نمودارها */
+  .chart-box { height: 230px; }
+  .fill-card .chart-box { min-height: 240px; }
+  .chart-stats { gap: 8px; }
+  .chart-stats b { font-size: .9rem; }
+  .chart-stats small { display: block; margin: 0; }
+  .bars-row, .bars-x { gap: 4px; }
+  .bar-fill:not(.hot) b { display: none; }
+
+  /* جدول‌ها: هر ردیف یک کارت */
+  .tbl-wrap { max-height: none; }
+  .tbl { display: block; min-width: 0; }
+  .tbl thead { display: none; }
+  .tbl tbody, .tbl tr, .tbl td { display: block; width: 100%; }
+  .tbl tr { padding: 10px 4px; border-bottom: 1px solid var(--border); }
+  .tbl td { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 10px; border: 0; }
+  .tbl td[colspan] { display: block; }
+  .tbl td[data-label]::before { content: attr(data-label); flex: none; font-size: .78rem; font-weight: 700; color: var(--text-3); }
+  .tbl tbody tr:hover td:first-child { box-shadow: none; }
+  .tbl .ck { width: 24px; height: 24px; }
+  .cell-main b, .cell-main small { max-width: 56vw; }
+  .row-actions { margin-inline-start: auto; }
+
+  /* کانبان، محصول، کوپن، رسانه */
+  .board { grid-auto-columns: min(78vw, 290px); scroll-snap-type: x proximity; }
+  .lane { scroll-snap-align: center; }
+  .pgrid, .mgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pc-art { height: 100px; }
+  .pc-body { padding: 10px 12px 12px; }
+  .pc-row { flex-wrap: wrap; }
+  .pc-actions .btn-sm { flex: 1 1 auto; padding-inline: 8px; }
+  .m-art { height: 110px; }
+  .cgrid { grid-template-columns: minmax(0, 1fr); }
+  .tk-side { width: 96px; padding: 10px; }
+
+  /* پیام‌ها: اول فهرست، بعد گفتگو با دکمه بازگشت */
+  .chat { grid-template-columns: minmax(0, 1fr); height: 68vh; height: calc(100dvh - 262px); min-height: 430px; }
+  .chat-side { border: 0; }
+  .thread.on { background: none; box-shadow: none; }
+  .chat-main { display: none; }
+  .chat.show-chat .chat-side { display: none; }
+  .chat.show-chat .chat-main { display: flex; }
+  .chat-head { padding: 10px 12px; }
+  .chat-head .chat-back { display: grid; }
+  .chat-body { padding: 14px 12px; }
+  .bubble { max-width: 88%; }
+
+  /* تقویم و پروفایل */
+  .month, .month-head { gap: 3px; }
+  .month-head span { font-size: 0; }
+  .month-head span::after { content: attr(data-short); font-size: .8rem; }
+  .day { min-height: 56px; padding: 4px; }
+  .ev { height: 5px; padding: 0; border: 0; font-size: 0; background: var(--k); }
+  .pf-hero { padding: 20px 16px; justify-content: center; text-align: center; }
+  .pf-id { flex-basis: 100%; }
+  .pf-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: 100%; }
+  .pf-stats > div { min-width: 0; padding: 10px 6px; }
+  .pf-stats b { font-size: 1.15rem; }
+  .av-grid { grid-template-columns: repeat(auto-fill, minmax(68px, 1fr)); gap: 10px; }
+  .up-act, .up-act .btn { flex: 1 1 100%; }
+
+  /* کشو، فرم و جستجو */
+  .drawer { inset: 0; width: 100%; border: 0; border-radius: 0; transform: translateX(-101%); }
+  .drawer-head, .drawer-body, .drawer-foot { padding-inline: 16px; }
+  .drawer-foot .btn { flex: 1 1 auto; }
+  .drawer-foot > span:empty { display: none; }
+  .field-row { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .accent-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cmdk { padding-top: 12px; }
+  .cmdk-box { max-height: 80vh; }
+
+  /* نوار پایین و عناصر شناور */
+  .toast { bottom: 96px; }
+  .fab-stack { bottom: 92px; inset-inline-end: 12px; }
+  .fab { width: 46px; height: 46px; }
+  .tabbar {
+    position: fixed; inset-inline: 8px; bottom: 8px; z-index: 50; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 6px;
+    border-radius: var(--r-xl); border: 1px solid var(--border); background: color-mix(in srgb, var(--surface) 90%, transparent);
+    -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); box-shadow: var(--shadow-2);
+  }
+  .tabbar > * { display: grid; justify-items: center; gap: 1px; padding: 5px 0; border-radius: var(--r-md); font-size: .74rem; font-weight: 800; white-space: nowrap; color: var(--text-3); transition: color .25s, background-color .25s; }
+  .tabbar .on { color: var(--brand-text); background: var(--brand-soft); }
+}
+
+/* ============ گوشی افقی ============ */
+@media screen and (max-height: 500px) and (max-width: 1024px) and (orientation: landscape) {
+  .tabbar, .fab-stack, .sb-cta { display: none; }
+  .main { padding-bottom: 0; }
+  .toast { bottom: 12px; }
+  .topbar { position: relative; top: 0; }
+  .sec-nav { position: static; }
+}
+
+/* ============ دستگاه لمسی: چیزی پشت hover پنهان نمی‌ماند ============ */
+@media (hover: none) {
+  .row-actions, .mcard > .mini-btn { opacity: 1; }
+  .msg-dots { opacity: .9; }
+  .card::after, .cmdk-foot { display: none; }
+}

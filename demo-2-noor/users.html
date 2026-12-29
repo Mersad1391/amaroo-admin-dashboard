@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light" data-accent="blue" data-skin="noor">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>کاربران — نور | داشبورد مدیریت سایت</title>
+  <meta name="description" content="مدیریت کاربران سایت: افزودن و ویرایش کاربر، تغییر نقش، تعلیق و فعال‌سازی و حذف با امکان بازگردانی" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8fafc" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0f17" />
+  <link rel="canonical" href="users.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="نور" />
+  <meta property="og:locale" content="fa_IR" />
+  <meta property="og:title" content="کاربران — نور | داشبورد مدیریت سایت" />
+  <meta property="og:description" content="مدیریت اعضا، نقش‌ها و سطح دسترسی در داشبورد نور" />
+  <meta property="og:image" content="assets/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="کاربران — نور" />
+  <meta name="twitter:description" content="مدیریت کاربران سایت در داشبورد نور" />
+  <meta name="twitter:image" content="assets/og-cover.png" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b7f83'/%3E%3Cpath d='M16 40l10-11 8 8 14-16' fill='none' stroke='white' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="js/boot.js"></script>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/extras.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/skin.css" />
+</head>
+<body data-page="users">
+  <section class="page" id="page-users">
+    <div class="page-head">
+      <div class="ph-txt">
+        <h2>کاربران</h2>
+        <p>اعضای سایت و سطح دسترسی آن‌ها</p>
+      </div>
+      <button type="button" class="btn btn-primary" id="usersNewBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg>
+        کاربر جدید
+      </button>
+    </div>
+    <div class="toolbar">
+      <div class="search-box">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+        <input id="usersSearch" class="input" type="text" placeholder="نام یا ایمیل…" aria-label="جستجوی کاربر" />
+      </div>
+      <select id="usersRole" class="select" aria-label="فیلتر نقش">
+        <option value="all">همه نقش‌ها</option>
+        <option value="admin">مدیر</option>
+        <option value="editor">نویسنده</option>
+        <option value="customer">مشتری</option>
+      </select>
+      <span class="grow"></span>
+      <span id="usersCount" style="font-size:.82rem;color:var(--text-2)"></span>
+    </div>
+    <div class="card">
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead>
+            <tr><th>کاربر</th><th>نقش</th><th>سفارش‌ها</th><th>تاریخ عضویت</th><th>وضعیت</th><th style="width:110px"></th></tr>
+          </thead>
+          <tbody id="usersBody"></tbody>
+        </table>
+      </div>
+      <div class="pager">
+        <span id="usersInfo"></span>
+        <span class="grow"></span>
+        <button type="button" class="icon-btn" id="usersPrev" aria-label="صفحه قبل"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6" /></svg></button>
+        <span id="usersPageNum" class="num"></span>
+        <button type="button" class="icon-btn" id="usersNext" aria-label="صفحه بعد"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6" /></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <noscript><p style="padding:24px;text-align:center">برای نمایش داشبورد باید جاوااسکریپت مرورگر فعال باشد.</p></noscript>
+
+  <script src="js/core.js"></script>
+  <script src="js/avatar.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/pages.js"></script>
+  <script src="js/fx.js"></script>
+  <script src="js/motion.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
