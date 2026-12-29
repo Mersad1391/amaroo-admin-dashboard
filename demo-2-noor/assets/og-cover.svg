@@ -1,59 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="آمارو، داشبورد مدیریت سایت">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0d2a32"/>
-      <stop offset="1" stop-color="#081114"/>
+      <stop offset="0" stop-color="#0a1122"/><stop offset="0.55" stop-color="#12204a"/><stop offset="1" stop-color="#4338ca"/>
     </linearGradient>
-    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#2fd0cf"/>
-      <stop offset="1" stop-color="#1fb2bb"/>
-    </linearGradient>
-    <linearGradient id="bar" x1="0" y1="1" x2="0" y2="0">
-      <stop offset="0" stop-color="#fbbf24"/>
-      <stop offset="1" stop-color="#fbbf24" stop-opacity=".35"/>
-    </linearGradient>
+    <radialGradient id="cyan" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.55"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="violet" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#a78bfa" stop-opacity="0.5"/><stop offset="1" stop-color="#a78bfa" stop-opacity="0"/>
+    </radialGradient>
   </defs>
-
   <rect width="1200" height="630" fill="url(#bg)"/>
-  <g opacity=".14" stroke="#ffffff" stroke-width="1">
-    <path d="M0 105h1200M0 210h1200M0 315h1200M0 420h1200M0 525h1200"/>
-    <path d="M150 0v630M300 0v630M450 0v630M600 0v630M750 0v630M900 0v630M1050 0v630"/>
+  <circle cx="980" cy="40" r="420" fill="url(#cyan)"/>
+  <circle cx="120" cy="600" r="380" fill="url(#violet)"/>
+  <rect x="72" y="76" width="80" height="80" rx="24" fill="#93c5fd"/>
+  <path d="M97 132l18-20 16 11 22-26" fill="none" stroke="#0a1122" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="72" y="300" font-family="Vazirmatn, 'DejaVu Sans', sans-serif" font-size="116" font-weight="900" fill="#ffffff">NOOR</text>
+  <text x="76" y="360" font-family="Vazirmatn, 'DejaVu Sans', sans-serif" font-size="34" fill="#c7d2fe">Admin Dashboard · Aurora Glass</text>
+  <text x="76" y="410" font-family="Vazirmatn, 'DejaVu Sans', sans-serif" font-size="25" fill="#a5b4fc">Top navigation · Bento grid · Glass &amp; motion · 14 pages</text>
+  <g fill="none" stroke="#ffffff" stroke-opacity="0.35">
+    <rect x="76" y="498" width="96" height="56" rx="28"/>
+    <rect x="188" y="498" width="164" height="56" rx="28"/>
+    <rect x="368" y="498" width="172" height="56" rx="28"/>
+    <rect x="556" y="498" width="164" height="56" rx="28"/>
   </g>
-  <circle cx="1050" cy="90" r="260" fill="#2fd0cf" opacity=".14"/>
-  <circle cx="150" cy="600" r="220" fill="#fbbf24" opacity=".1"/>
-
-  <!-- کارت نمودار -->
-  <g transform="translate(700 150)">
-    <rect width="400" height="330" rx="26" fill="#0f1c21" stroke="#1e343b"/>
-    <g fill="url(#brand)">
-      <rect x="40" y="150" width="46" height="120" rx="10"/>
-      <rect x="108" y="110" width="46" height="160" rx="10"/>
-      <rect x="176" y="70" width="46" height="200" rx="10"/>
-    </g>
-    <rect x="244" y="100" width="46" height="170" rx="10" fill="url(#bar)"/>
-    <path d="M40 60C110 30 200 24 330 46" fill="none" stroke="#2fd0cf" stroke-width="5" stroke-linecap="round" opacity=".8"/>
-    <circle cx="330" cy="46" r="9" fill="#2fd0cf"/>
-    <circle cx="330" cy="46" r="18" fill="none" stroke="#2fd0cf" stroke-width="3" opacity=".5"/>
+  <g font-family="Vazirmatn, 'DejaVu Sans', sans-serif" font-size="25" fill="#e2e8ff">
+    <text x="98" y="535">RTL</text><text x="210" y="535">Vanilla JS</text><text x="390" y="535">Dark / Light</text><text x="578" y="535">6 accents</text>
   </g>
-
-  <!-- برند -->
-  <g transform="translate(90 150)">
-    <rect width="76" height="76" rx="22" fill="url(#brand)"/>
-    <path d="M20 52l14-18 11 10 19-24" fill="none" stroke="#081114" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="96" y="50" font-family="Tahoma, sans-serif" font-size="40" font-weight="bold" fill="#ffffff">آمارو</text>
-  </g>
-
-  <text x="90" y="310" font-family="Tahoma, sans-serif" font-size="64" font-weight="bold" fill="#ffffff">داشبورد مدیریت سایت</text>
-  <text x="90" y="375" font-family="Tahoma, sans-serif" font-size="30" fill="#b1c4c9">فارسی و راست‌چین · ۱۴ صفحه · نمودارهای تعاملی</text>
-
-  <g font-family="Tahoma, sans-serif" font-size="24" fill="#e7f2f2">
-    <rect x="90" y="430" width="230" height="52" rx="16" fill="#0f1c21" stroke="#1e343b"/>
-    <text x="205" y="464" text-anchor="middle">بدون فریم‌ورک</text>
-    <rect x="336" y="430" width="200" height="52" rx="16" fill="#0f1c21" stroke="#1e343b"/>
-    <text x="436" y="464" text-anchor="middle">۶ تم رنگی</text>
-    <rect x="552" y="430" width="228" height="52" rx="16" fill="#0f1c21" stroke="#1e343b"/>
-    <text x="666" y="464" text-anchor="middle">واکنش‌گرا و موبایل</text>
-  </g>
-
-  <text x="90" y="560" font-family="Tahoma, sans-serif" font-size="24" fill="#8399a0">ساخته‌شده با HTML، CSS و JavaScript خالص</text>
 </svg>
