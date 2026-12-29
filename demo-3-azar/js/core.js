@@ -402,7 +402,7 @@ const SHELL = `
 <aside class="sidebar" id="sidebar" aria-label="ناوبری اصلی">
   <div class="sb-brand">
     <div class="sb-logo" aria-hidden="true">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l5-6 4 3.5L19 7" /><path d="M15 7h4v4" /></svg>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter"><path d="M12 2.5 21 14.5H13.5l-2 7H4.5l3.5-9H3L12 2.5Z" /><path d="M12 21V12.5" stroke-width="2.2"/></svg>
     </div>
     <div class="sb-brand-txt">
       <b>آذر</b>
