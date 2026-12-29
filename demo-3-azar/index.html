@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl" data-theme="light" data-accent="purple" data-skin="azar">
+<html lang="fa" dir="rtl" data-theme="dark" data-accent="gold" data-skin="azar">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>نمای کلی — آذر | داشبورد مدیریت سایت</title>
   <meta name="description" content="نمای کلی داشبورد مدیریت سایت: آمار، بازدید، فروش، سفارش‌ها و سلامت سایت" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
-  <meta name="color-scheme" content="light dark" />
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f6fa" />
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#10131c" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f1e8" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#11141a" />
   <link rel="canonical" href="index.html" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="آذر" />
@@ -23,11 +23,10 @@
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"SoftwareApplication","name":"آذر","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":"fa","description":"داشبورد مدیریت سایت فارسی و راست‌چین؛ آمار، فروش، سفارش‌ها، محتوا و کاربران با HTML، CSS و JavaScript خالص","featureList":["۱۴ صفحه مدیریتی","نمودارهای تعاملی","برد کانبان سفارش‌ها","۶ تم رنگی","جستجوی Ctrl + /","واکنش‌گرا و موبایل"]}
   </script>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%236356e8'/%3E%3Cpath d='M40 12 26 34h12L28 52l20-26H37L40 12Z' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23e2b15e'/%3E%3Cpath d='M40 12 26 34h12L28 52l20-26H37L40 12Z' fill='%23221604'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <!-- پوسته ذخیره‌شده پیش از رندر اعمال می‌شود تا صفحه پرش رنگ نداشته باشد -->
   <script src="js/boot.js"></script>
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/extras.css" />
@@ -41,84 +40,63 @@
     <!-- ردیف خوش‌آمد -->
     <div class="welcome-row">
       <div class="welcome-txt">
-        <h2>خوش آمدید، <span id="welcomeName">سارا</span>!</h2>
-        <p>خلاصه وضعیت امروز فروشگاه «نوین‌شاپ»</p>
+        <h2>خوش آمدید، <span id="welcomeName">سارا</span> <span class="waving" aria-hidden="true">👋</span></h2>
+        <p>به داشبورد مدیریت خوش آمدید — امروز را با عددهای زنده مرور کنید</p>
       </div>
       <div class="welcome-actions">
-        <a class="dark-pill" href="analytics.html">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18" /><path d="m7 14 4-4 3 3 5-6" /></svg>
-          مشاهده گزارش
-        </a>
         <button type="button" class="light-pill" id="weekRange" aria-label="تغییر بازه زمانی نمودار">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3" /><path d="M3 10h18M8 3v4M16 3v4" /></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3" /><path d="M3 10h18M8 3v4M16 3v4" /></svg>
           <span id="weekRangeLabel">آخرین ۳۰ روز</span>
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
         </button>
+        <a class="dark-pill" href="analytics.html">
+          مشاهده گزارش
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9" /></svg>
+        </a>
       </div>
     </div>
 
-    <!-- کارت‌های شاخص -->
-    <div class="grid g-kpi kpi-row" id="kpiGrid"></div>
-
-    <!-- نمودار اصلی -->
-    <div class="card chart-card">
-      <div class="chart-head">
-        <div class="chart-head-r">
-          <h3 id="trafficTitle">فروش کلی</h3>
-          <p id="trafficRange"></p>
-        </div>
-        <div class="legend" id="trafficLegend"></div>
-        <div class="seg" id="ovPeriod" role="group" aria-label="بازه زمانی">
-          <button type="button" data-days="7">۷ روز</button>
-          <button type="button" data-days="30" aria-pressed="true">۳۰ روز</button>
-          <button type="button" data-days="90">۹۰ روز</button>
+    <!-- هیرو: فروش کل -->
+    <div class="dash-hero" id="heroCard">
+      <div class="dash-hero-l">
+        <span class="dash-hero-ico" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="14" rx="3" /><path d="M2 10h20" /><path d="M16 15h2" /></svg>
+        </span>
+        <div class="dash-hero-txt">
+          <span class="dash-hero-label">فروش کل</span>
+          <h1 class="dash-hero-val num" id="heroRevenue">—</h1>
+          <span class="dash-hero-delta" id="heroDelta">—</span>
         </div>
       </div>
-      <div class="card-b chart-card-body">
-        <div class="chart-box big" id="trafficBox">
-          <canvas id="trafficChart"></canvas>
-          <div class="chart-tip" id="trafficTip"></div>
-        </div>
-        <div class="chart-stats" id="trafficStats"></div>
-      </div>
+      <div class="dash-hero-chart" id="heroChart" aria-hidden="true"></div>
+      <span class="dash-hero-pill" id="heroPill">—</span>
     </div>
 
-    <!-- میانه: جدول سفارشات + محصولات -->
+    <!-- شش کارت شاخص -->
+    <div class="grid kpi-row" id="kpiGrid"></div>
+
+    <!-- دو ستون: نمودار + دایره -->
     <div class="mid-grid">
-      <div class="card">
-        <div class="card-h">
-          <h3>سفارشات اخیر</h3><span class="sub">به‌روزرسانی بلادرنگ</span>
-          <span class="grow"></span>
-          <a class="btn btn-ghost btn-sm" href="orders.html">همه سفارش‌ها</a>
+      <div class="card chart-card">
+        <div class="chart-head">
+          <div class="chart-head-r">
+            <h3 id="trafficTitle">فروش کلی</h3>
+            <p id="trafficRange"></p>
+          </div>
+          <div class="legend" id="trafficLegend"></div>
+          <div class="seg" id="ovPeriod" role="group" aria-label="بازه زمانی">
+            <button type="button" data-days="7">۷ روز</button>
+            <button type="button" data-days="30" aria-pressed="true">۳۰ روز</button>
+            <button type="button" data-days="90">۹۰ روز</button>
+          </div>
         </div>
-        <div class="tbl-wrap">
-          <table class="tbl">
-            <thead><tr><th>شناسه</th><th>مشتری</th><th>محصول</th><th>مبلغ</th><th>وضعیت</th></tr></thead>
-            <tbody id="recentOrdersBody"></tbody>
-          </table>
+        <div class="card-b chart-card-body">
+          <div class="chart-box big" id="trafficBox">
+            <canvas id="trafficChart"></canvas>
+            <div class="chart-tip" id="trafficTip"></div>
+          </div>
+          <div class="chart-stats" id="trafficStats"></div>
         </div>
-      </div>
-      <div class="card">
-        <div class="card-h">
-          <h3>پرفروش‌ترین محصولات</h3><span class="sub">بر اساس ارزش فروش</span>
-        </div>
-        <div class="card-b" id="topProducts"></div>
-      </div>
-    </div>
-
-    <!-- پایین: مشتریان + محتوا + رویدادها -->
-    <div class="bottom-grid">
-      <div class="card cust-card">
-        <div class="card-h"><h3>مشتریان سایت</h3><span class="sub">به‌روزرسانی زنده</span></div>
-        <div class="card-b">
-          <div class="cust-num"><b class="num" id="custTotal">۰</b><small>مشتری فعال</small></div>
-          <div class="cust-bar" aria-hidden="true"><i id="custBar"></i></div>
-          <p class="cust-note" id="custNote"></p>
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-h"><h3>پربازدیدترین نوشته‌ها</h3><span class="sub">بازدید شش ماه</span><span class="grow"></span><a class="btn btn-ghost btn-sm" href="posts.html">همه</a></div>
-        <div class="card-b" id="topPosts"></div>
       </div>
       <div class="card">
         <div class="card-h"><h3>منابع ترافیک</h3><span class="sub">ورود به سایت</span></div>
@@ -131,9 +109,38 @@
           </div>
         </div>
       </div>
+    </div>
+
+    <!-- دو ستون: سفارشات + رویدادها -->
+    <div class="mid-grid">
+      <div class="card">
+        <div class="card-h">
+          <h3>سفارشات اخیر</h3><span class="sub">به‌روزرسانی لحظه‌ای</span>
+          <span class="grow"></span>
+          <a class="btn btn-ghost btn-sm" href="orders.html">همه سفارش‌ها</a>
+        </div>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead><tr><th>شناسه</th><th>مشتری</th><th>محصول</th><th>مبلغ</th><th>وضعیت</th></tr></thead>
+            <tbody id="recentOrdersBody"></tbody>
+          </table>
+        </div>
+      </div>
       <div class="card">
         <div class="card-h"><h3>رویدادهای اخیر</h3><span class="sub">فعالیت‌های سایت</span></div>
         <div class="card-b feed-card"><div class="feed" id="activityFeed"></div></div>
+      </div>
+    </div>
+
+    <!-- بنر تبریک -->
+    <div class="celebrate" id="celebrate" role="status">
+      <span class="celebrate-ico" aria-hidden="true">🏆</span>
+      <div class="celebrate-txt">
+        <b id="celebrateTitle">تبریک!</b>
+        <p id="celebrateText">…</p>
+      </div>
+      <div class="celebrate-bars" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i>
       </div>
     </div>
   </section>

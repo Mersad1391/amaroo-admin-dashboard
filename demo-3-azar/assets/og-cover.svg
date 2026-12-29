@@ -1,46 +1,49 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="آذر، داشبورد مدیریت سایت">
   <defs>
-    <linearGradient id="hero" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#6356e8"/><stop offset="1" stop-color="#7c3aed"/>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f0cf8b"/><stop offset="1" stop-color="#d99b33"/>
     </linearGradient>
     <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#6356e8" stop-opacity=".35"/><stop offset="1" stop-color="#6356e8" stop-opacity="0"/>
+      <stop offset="0" stop-color="#e2b15e" stop-opacity=".38"/><stop offset="1" stop-color="#e2b15e" stop-opacity="0"/>
     </linearGradient>
+    <radialGradient id="glow" cx="0.22" cy="0" r="1.15">
+      <stop offset="0" stop-color="#e2b15e" stop-opacity=".18"/><stop offset=".55" stop-color="#e2b15e" stop-opacity="0"/>
+    </radialGradient>
   </defs>
-  <rect width="1200" height="630" fill="#f5f6fa"/>
-  <rect x="0" y="0" width="92" height="630" fill="#0f1115"/>
-  <circle cx="46" cy="70" r="30" fill="url(#hero)"/>
-  <path d="M46 52 L46 84 M34 66 L46 84 L58 66" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  <rect x="0" y="140" width="92" height="16" fill="#6356e8" opacity=".9"/>
-  <circle cx="46" cy="215" r="3" fill="#6356e8"/>
-  <circle cx="46" cy="245" r="3" fill="#6356e8" opacity=".55"/>
-  <circle cx="46" cy="275" r="3" fill="#6356e8" opacity=".25"/>
-  <text x="150" y="95" font-family="Vazirmatn, Tahoma, sans-serif" font-size="24" font-weight="700" letter-spacing="2" fill="#8b93a7">مدیریت سایت نوین‌شاپ</text>
-  <text x="150" y="185" font-family="Vazirmatn, Tahoma, sans-serif" font-size="88" font-weight="900" letter-spacing="-2" fill="#131a2a">آذر</text>
-  <rect x="150" y="225" width="150" height="8" rx="4" fill="#6356e8"/>
-  <text x="150" y="282" font-family="Vazirmatn, Tahoma, sans-serif" font-size="30" font-weight="700" fill="#475067">داشبورد مدیریت سایت</text>
-  <text x="150" y="320" font-family="Vazirmatn, Tahoma, sans-serif" font-size="18" fill="#8b93a7">۱۴ صفحه مدیریتی · نمودارهای تعاملی · ۶ تم رنگی</text>
-  <rect x="150" y="355" width="330" height="64" rx="14" fill="#111827"/>
-  <path d="M175 398 h20 l8 -16 l10 22 l8 -14 h12" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="240" y="405" font-family="Vazirmatn, Tahoma, sans-serif" font-size="20" font-weight="700" fill="#ffffff">مشاهده گزارش</text>
-  <rect x="150" y="435" width="46" height="64" rx="12" fill="#fff" stroke="#e9ebf2"/>
-  <rect x="180" y="455" width="14" height="24" rx="4" fill="#c7d2fe"/>
-  <rect x="220" y="448" width="14" height="31" rx="4" fill="#c7d2fe" opacity=".7"/>
-  <rect x="260" y="472" width="14" height="16" rx="4" fill="#c7d2fe" opacity=".45"/>
-  <g transform="translate(510 150)">
-    <rect x="0" y="0" width="500" height="380" rx="20" fill="#ffffff" stroke="#e9ebf2"/>
-    <text x="26" y="48" font-family="Vazirmatn, Tahoma, sans-serif" font-size="22" font-weight="800" fill="#131a2a">فروش کلی</text>
-    <text x="26" y="74" font-family="Vazirmatn, Tahoma, sans-serif" font-size="14" fill="#8b93a7">آخرین ۳۰ روز</text>
-    <path d="M26 250 C 140 250, 190 160, 320 120 C 400 92, 430 70, 474 58 L 474 290 L 26 290 Z" fill="url(#area)"/>
-    <path d="M26 250 C 140 250, 190 160, 320 120 C 400 92, 430 70, 474 58" fill="none" stroke="#6356e8" stroke-width="4" stroke-linecap="round"/>
-    <rect x="70" y="238" width="16" height="52" rx="7" fill="#c7d2fe"/>
-    <rect x="150" y="222" width="16" height="68" rx="7" fill="#c7d2fe"/>
-    <rect x="230" y="252" width="16" height="38" rx="7" fill="#c7d2fe" opacity=".75"/>
-    <rect x="310" y="232" width="16" height="58" rx="7" fill="#c7d2fe"/>
-    <rect x="390" y="272" width="16" height="18" rx="7" fill="#c7d2fe" opacity=".75"/>
-    <circle cx="474" cy="58" r="7" fill="#6356e8"/>
-    <circle cx="474" cy="58" r="13" fill="none" stroke="#6356e8" stroke-opacity=".25" stroke-width="3"/>
-    <line x1="26" y1="330" x2="474" y2="330" stroke="#e9ebf2"/>
-  </g>
-  <text x="150" y="592" font-family="Vazirmatn, Tahoma, sans-serif" font-size="16" fill="#8b93a7">HTML · CSS · JavaScript</text>
+  <rect width="1200" height="630" fill="#11141a"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <!-- سایدبار باریک در راست -->
+  <rect x="1120" y="0" width="80" height="630" fill="#14161c"/>
+  <rect x="1120" y="0" width="80" height="630" fill="none" stroke="#ffffff" stroke-opacity=".06"/>
+  <circle cx="1160" cy="64" r="26" fill="url(#gold)"/>
+  <path d="M1160 48 L1160 80 M1146 66 L1160 80 L1174 66" stroke="#221604" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="1132" y="140" width="56" height="10" rx="5" fill="#e2b15e"/>
+  <circle cx="1160" cy="212" r="3" fill="#e2b15e" opacity=".55"/>
+  <circle cx="1160" cy="242" r="3" fill="#e2b15e" opacity=".3"/>
+  <circle cx="1160" cy="272" r="3" fill="#e2b15e" opacity=".15"/>
+  <!-- کادر اصلی -->
+  <text x="152" y="100" font-family="Vazirmatn, Tahoma, sans-serif" font-size="22" font-weight="700" letter-spacing="1" fill="#e2b15e">مدیریت سایت نوین‌شاپ</text>
+  <text x="150" y="198" font-family="Vazirmatn, Tahoma, sans-serif" font-size="92" font-weight="900" fill="#f5f1e8">آذر</text>
+  <rect x="152" y="230" width="150" height="8" rx="4" fill="url(#gold)"/>
+  <text x="152" y="292" font-family="Vazirmatn, Tahoma, sans-serif" font-size="30" font-weight="700" fill="#cfc9bb">داشبورد مدیریت سایت</text>
+  <text x="152" y="330" font-family="Vazirmatn, Tahoma, sans-serif" font-size="19" font-weight="500" fill="#8a8577">۱۴ صفحه مدیریتی · نمودارهای تعاملی · ۶ تم رنگی</text>
+  <rect x="152" y="370" width="208" height="60" rx="30" fill="url(#gold)"/>
+  <text x="256" y="399" font-family="Vazirmatn, Tahoma, sans-serif" font-size="21" font-weight="800" fill="#221604" text-anchor="middle" dominant-baseline="middle">مشاهده گزارش</text>
+  <!-- کارت نمودار -->
+  <rect x="640" y="86" width="466" height="470" rx="22" fill="#1d212b" stroke="#e2b15e" stroke-opacity=".22"/>
+  <text x="688" y="146" font-family="Vazirmatn, Tahoma, sans-serif" font-size="25" font-weight="800" fill="#f5f1e8">فروش کلی</text>
+  <text x="688" y="178" font-family="Vazirmatn, Tahoma, sans-serif" font-size="16" fill="#8a8577">آخرین ۳۰ روز</text>
+  <rect x="880" y="122" width="146" height="38" rx="19" fill="#e2b15e" fill-opacity=".16"/>
+  <text x="953" y="145" font-family="Vazirmatn, Tahoma, sans-serif" font-size="17" font-weight="800" fill="#f0cf8b" text-anchor="middle">+۳٫۱٪ دوره قبل</text>
+  <line x1="680" y1="240" x2="1062" y2="240" stroke="#2a2e38"/>
+  <line x1="680" y1="310" x2="1062" y2="310" stroke="#2a2e38"/>
+  <line x1="680" y1="380" x2="1062" y2="380" stroke="#2a2e38"/>
+  <line x1="680" y1="450" x2="1062" y2="450" stroke="#2a2e38"/>
+  <path d="M678 420 C 800 415, 850 380, 910 335 C 960 296, 1010 240, 1058 178 L 1058 460 L 678 460 Z" fill="url(#area)"/>
+  <path d="M678 420 C 800 415, 850 380, 910 335 C 960 296, 1010 240, 1058 178" fill="none" stroke="#e2b15e" stroke-width="4.5" stroke-linecap="round"/>
+  <circle cx="1058" cy="178" r="7" fill="#f0cf8b"/>
+  <circle cx="1058" cy="178" r="13" fill="none" stroke="#e2b15e" stroke-opacity=".3" stroke-width="3"/>
+  <!-- پایه -->
+  <text x="152" y="596" font-family="Vazirmatn, Tahoma, sans-serif" font-size="17" font-weight="600" fill="#6e6b63">HTML · CSS · JavaScript</text>
+  <text x="1064" y="596" font-family="Vazirmatn, Tahoma, sans-serif" font-size="17" font-weight="600" fill="#6e6b63" text-anchor="end">آذر</text>
 </svg>

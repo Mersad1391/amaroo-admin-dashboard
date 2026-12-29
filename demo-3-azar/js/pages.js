@@ -63,7 +63,7 @@ function renderTraffic() {
   mainChart.setData(cur.map((d) => fmtDate(d.date)), [
     { key: 'cur', label: m.label, colorVar: m.colorVar, data: vals },
     { key: 'prev', label: 'دوره قبل', colorVar: '--c8', data: prev.map(m.get), dashed: true },
-  ], { fullLabels: cur.map((d) => fmtDateFull(d.date)), fmt: m.fmt, axisFmt: m.axis, bands: fridays(cur), bars: vals });
+  ], { fullLabels: cur.map((d) => fmtDateFull(d.date)), fmt: m.fmt, axisFmt: m.axis, bands: fridays(cur) });
   // عنوان و دامنه را renderChartHeader می‌کند؛ اینجا فقط aria-pressed را ثابت می‌کنیم
   $$('#kpiGrid [data-metric]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.metric === state.metric)));
   const hi = vals.indexOf(Math.max(...vals)), lo = vals.indexOf(Math.min(...vals));
@@ -82,7 +82,7 @@ const kpiCard = ({ key, icon, label, value, fmt, delta }) => {
   lastKpi[key] = value;
   const up = delta >= 0;
   const card = el('button', {
-    type: 'button', class: 'card kpi', 'data-metric': key, style: '--k:var(' + METRICS[key].colorVar + ')',
+    type: 'button', class: 'card kpi', 'data-metric': key, style: '--k:var(--brand-text)',
     'aria-pressed': String(state.metric === key), title: 'نمایش ' + label + ' در نمودار',
     'aria-label': label + '، ' + fmt(value) + '، ' + (up ? 'بیشتر' : 'کمتر') + ' ' + fmtPct(Math.abs(delta), 1) + ' نسبت به دوره قبل',
     onclick: () => { state.metric = key; renderTraffic(); },
@@ -107,14 +107,56 @@ function renderChartHeader() {
   $('trafficRange').textContent = fmtDate(cur[0].date) + ' تا ' + fmtDate(cur[cur.length - 1].date);
 }
 
-/* ---------- کارت مشتریان سایت ---------- */
-const renderCustomers = () => {
-  const total = DB.users.filter((u) => u.active).length;
-  $('custTotal').textContent = toFa(total);
-  const recent = DB.users.filter((u) => Date.now() - new Date(u.joined).getTime() < 30 * 86400e3).length;
-  const share = recent / Math.max(1, total);
-  $('custBar').style.width = Math.max(8, share * 100).toFixed(0) + '%';
-  $('custNote').innerHTML = '<b>' + toFa(recent) + '</b> کاربر تازه‌عضو در ۳۰ روز اخیر';
+/* ---------- کارت סטاتیک (بدون صداقتِ کلیک) ---------- */
+const statCard = ({ icon, label, value, fmt, note }) => {
+  return el('div', { class: 'card kpi static', style: '--k:var(--c1)', title: label, 'aria-label': label + ': ' + fmt(value) },
+    el('span', { class: 'kpi-ico', html: svg(icon, 19) }),
+    el('span', { class: 'kpi-label' }, label),
+    el('span', { class: 'kpi-val num' }, fmt(value)),
+    el('span', { class: 'kpi-foot' }, el('small', {}, note))
+  );
+};
+
+/* ---------- هیرو: فروش کل + نمودار طلایی ---------- */
+const dashHeroSpark = (cur) => {
+  const box = $('heroChart');
+  if (!box) return;
+  const vals = cur.map((d) => d.revenue);
+  if (vals.length < 2) { box.innerHTML = ''; return; }
+  const max = Math.max(...vals), min = Math.min(...vals);
+  const n = vals.length, W = 320, H = 92, pad = 3;
+  const pts = vals.map((v, i) => [pad + (i / (n - 1)) * (W - pad * 2), H - 10 - ((v - min) / Math.max(1, max - min)) * (H - 30)]);
+  const line = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
+  const area = line + ' L' + (W - pad).toFixed(1) + ' ' + (H - 2).toFixed(1) + ' L' + pad.toFixed(1) + ' ' + (H - 2).toFixed(1) + ' Z';
+  box.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true">'
+    + '<defs><linearGradient id="dashHeroFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" class="dash-hero-stop-1"/><stop offset="100%" class="dash-hero-stop-2"/></linearGradient></defs>'
+    + '<path class="dash-hero-area" d="' + area + '"/>'
+    + '<path class="dash-hero-line" d="' + line + '"/>'
+    + '<circle class="dash-hero-dot" cx="' + pts[pts.length - 1][0].toFixed(1) + '" cy="' + pts[pts.length - 1][1].toFixed(1) + '" r="4.5"/>'
+    + '</svg>';
+};
+
+const renderHero = (revenue, prevRevenue, cur) => {
+  const delta = pctChange(revenue, prevRevenue);
+  const up = delta >= 0;
+  $('heroRevenue').textContent = money(revenue);
+  $('heroDelta').innerHTML = up ? '▲ ' + fmtPct(Math.abs(delta), 1) + ' نسبت به دوره قبل' : '▼ ' + fmtPct(Math.abs(delta), 1) + ' نسبت به دوره قبل';
+  $('heroDelta').classList.toggle('down', !up);
+  $('heroPill').textContent = (up ? '+' : '−') + moneyShort(Math.abs(revenue - prevRevenue));
+  dashHeroSpark(cur);
+};
+
+const renderCelebrate = (cur) => {
+  const box = $('celebrate');
+  if (!box) return;
+  const revenue = sum(cur, 'revenue');
+  const prevRev = sum(prevSlice(state.ovDays), 'revenue');
+  const d = pctChange(revenue, prevRev);
+  const up = d >= 0;
+  $('celebrateTitle').textContent = up ? 'تبریک!' : 'هنوز در مسیرِ رفتن هستیم';
+  $('celebrateText').textContent = up
+    ? 'فروش ' + moneyShort(revenue) + ' در ' + toFa(state.ovDays) + ' روز — ' + fmtPct(Math.abs(d), 1) + ' بهتر از دوره‌ی قبل. با همین روند، هدف ماه کامل می‌شود.'
+    : 'فروش ' + moneyShort(revenue) + ' در ' + toFa(state.ovDays) + ' روز — ' + fmtPct(Math.abs(d), 1) + ' کمتر از دوره‌ی قبل. کمی فشار بیشتر بدهیم تا رشد را برگردانیم.';
 };
 
 renderers.overview = () => {
@@ -129,15 +171,19 @@ renderers.overview = () => {
   const card = (key, icon, label, value, delta) => kpiCard({
     key, icon, label, value, delta, fmt: METRICS[key].fmt,
   });
+  const activeUsers = DB.users.filter((u) => u.active).length;
   $('kpiGrid').replaceChildren(
     card('visits', 'eye', 'بازدید سایت', visits, trendOf(cur, prev, 'visits')),
     card('revenue', 'wallet', 'فروش کل', revenue, trendOf(cur, prev, 'revenue')),
     card('orders', 'cart', 'سفارش‌ها', orders, trendOf(cur, prev, 'orders')),
-    card('conv', 'percent', 'نرخ تبدیل', convOf(cur), pctChange(convOf(cur), convOf(prev)))
+    card('conv', 'percent', 'نرخ تبدیل', convOf(cur), pctChange(convOf(cur), convOf(prev))),
+    statCard({ icon: 'clock', label: 'میانگین سفارش', value: revenue / Math.max(1, orders), fmt: moneyShort, note: 'ارزش متوسط هر سفارش' }),
+    statCard({ icon: 'users', label: 'کاربران فعال', value: activeUsers, fmt: fmtN, note: 'از ' + toFa(DB.users.length) + ' عضو کل' })
   );
+  renderHero(revenue, sum(prev, 'revenue'), cur);
+  renderCelebrate(cur);
   renderChartHeader();
   renderTraffic();
-  renderCustomers();
   // نمودار دایره‌ای منابع ترافیک
   {
     const visitTotal = sum(cur, 'visits');

@@ -555,12 +555,12 @@ const refreshPage = () => {
 
 /* ---------- تم‌های رنگی قالب ---------- */
 const ACCENTS = [
+  { id: 'gold', label: 'طلایی', mode: 'dark', d1: '#e2b15e', d2: '#d99b33' },
   { id: 'teal', label: 'فیروزه‌ای', mode: 'light', d1: '#0e9aa0', d2: '#0b7f83' },
   { id: 'orange', label: 'نارنجی', mode: 'dark', d1: '#ff6a00', d2: '#ea580c' },
-  { id: 'purple', label: 'بنفش', mode: 'dark', d1: '#a78bfa', d2: '#6d28d9' },
-  { id: 'blue', label: 'آبی', mode: 'light', d1: '#60a5fa', d2: '#1d4ed8' },
   { id: 'green', label: 'سبز', mode: 'light', d1: '#4ade80', d2: '#15803d' },
   { id: 'rose', label: 'سرخ', mode: 'dark', d1: '#fb7185', d2: '#be123c' },
+  { id: 'purple', label: 'بنفش', mode: 'dark', d1: '#a78bfa', d2: '#6d28d9' },
 ];
 const currentAccent = () => ACCENTS.find((a) => a.id === UI.accent) || ACCENTS.find((a) => a.id === document.documentElement.getAttribute('data-accent')) || ACCENTS[0];
 

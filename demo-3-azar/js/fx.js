@@ -52,7 +52,7 @@ const openCustomizer = () => {
   ], [
     el('button', {
       type: 'button', class: 'btn btn-ghost',
-      onclick: () => { Object.keys(LOOKS).forEach((k) => delete UI[k]); saveUI(); applyLooks(); applyAccent('teal'); openCustomizer(); },
+      onclick: () => { Object.keys(LOOKS).forEach((k) => delete UI[k]); saveUI(); applyLooks(); applyAccent('gold'); openCustomizer(); },
     }, 'بازنشانی'),
     el('button', { type: 'button', class: 'btn btn-primary', onclick: closeDrawer }, 'تمام'),
   ]);
