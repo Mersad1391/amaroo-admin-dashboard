@@ -13,7 +13,7 @@ const splash = () => {
   try { var sk = 'amaroo.splash.' + (document.documentElement.dataset.skin || 'core'); seen = sessionStorage.getItem(sk) === '1'; sessionStorage.setItem(sk, '1'); } catch (e) {}
   if (seen || reduced()) return;
   const node = el('div', { class: 'splash', 'aria-hidden': 'true' },
-    el('div', { class: 'sp-logo', html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path class="sp-line" d="M4 17l5-6 4 3.5L19 7"/><path class="sp-line b" d="M15 7h4v4"/></svg>' }),
+    el('div', { class: 'sp-logo', html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7l8.2 4.7v9.2L12 21.3l-8.2-4.7V7.4L12 2.7Z"/><path class="sp-line" d="M7.6 14.6l2.6-3.8 2.3 2 3.2-4"/></svg>' }),
     el('b', {}, 'نور'), el('span', { class: 'sp-bar' }, el('i')));
   document.body.append(node);
   setTimeout(() => node.classList.add('out'), 1000);
@@ -66,24 +66,6 @@ const particles = (host) => {
   resize();
   raf = requestAnimationFrame(tick);
   document.addEventListener('visibilitychange', () => { if (!document.hidden && !raf) raf = requestAnimationFrame(tick); });
-};
-
-/* ---------- هاله‌ای که نرم دنبال نشانگر می‌آید ---------- */
-const cursorGlow = () => {
-  if (reduced() || !matchMedia('(pointer: fine)').matches) return;
-  const glow = el('div', { class: 'cursor-glow', 'aria-hidden': 'true' });
-  document.body.append(glow);
-  let x = -500, y = -500, tx = x, ty = y, running = false;
-  const move = () => {
-    x += (tx - x) * .12; y += (ty - y) * .12;
-    glow.style.transform = 'translate(' + x + 'px,' + y + 'px)';
-    if (Math.abs(tx - x) + Math.abs(ty - y) > .5) requestAnimationFrame(move);
-    else running = false;
-  };
-  addEventListener('pointermove', (e) => {
-    tx = e.clientX; ty = e.clientY;
-    if (!running) { running = true; requestAnimationFrame(move); }
-  }, { passive: true });
 };
 
 /* ---------- دکمه‌های اصلی کمی به سمت نشانگر کشیده می‌شوند ---------- */
@@ -173,12 +155,10 @@ const parallax = () => {
 
 function initMotion() {
   splash();
-  cursorGlow();
   magnetic();
   initUserMenu();
   animateNav();
   parallax();
-  particles(document.querySelector('.hero'));
   particles(document.querySelector('.pf-hero'));
   typeLines($('heroType'), ['امروز سایت شما این‌طور پیش می‌رود', 'فروش، بازدید و سفارش‌ها در یک نگاه']
     .concat(matchMedia('(pointer: fine)').matches ? ['با Ctrl + K هر جا بخواهید بروید'] : []));

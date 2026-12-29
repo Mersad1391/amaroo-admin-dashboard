@@ -250,10 +250,6 @@ const initShellExtras = () => {
     tab('overview', 'خانه'), tab('analytics', 'آمار'), tab('orders', 'سفارش‌ها'), tab('posts', 'نوشته‌ها'),
     el('button', { type: 'button', onclick: () => $('menuBtn').click() }, el('span', { html: svg('menu', 21) }), el('span', {}, 'منو'))));
 
-  document.querySelector('.sb-foot').before(el('div', { class: 'sb-cta' },
-    el('b', {}, 'نور، برای سایت شما'),
-    el('p', {}, 'همه صفحه‌ها، تم‌ها و نمودارها'),
-    el('button', { type: 'button', onclick: () => { closeMobileNav(); openOffer(); } }, 'امکانات و خرید قالب')));
   $('searchTrigger').addEventListener('click', openPalette);
 
   const bar = el('div', { class: 'scroll-progress', 'aria-hidden': 'true' });
@@ -492,6 +488,7 @@ const initBoard = () => {
 /* ---------- هیرو و ناوبری بخش‌های صفحه اصلی ---------- */
 const initHero = () => {
   const title = $('todayHello');
+  if (!title || !document.querySelector('.hero')) return;
   // فقط کلمه‌ها جدا می‌شوند تا اتصال حروف فارسی حفظ شود
   title.replaceChildren(...title.textContent.trim().split(/\s+/).flatMap((word, i) => [el('span', { class: 'w', style: '--i:' + i }, word), ' ']));
 

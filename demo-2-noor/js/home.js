@@ -13,59 +13,6 @@ const deltaTag = (v) => el('span', {
 const dayOf = (d) => new Date(d.date + 'T12:00');
 const soldOrders = () => DB.orders.filter((o) => o.status !== 'cancelled');
 
-/* ---------- امروز تا این ساعت ---------- */
-const HOUR_W = [18, 11, 7, 5, 4, 6, 12, 24, 42, 60, 72, 78, 80, 74, 62, 58, 64, 74, 86, 96, 100, 92, 68, 38];
-const renderToday = () => {
-  const now = new Date(), h = now.getHours();
-  const all = HOUR_W.reduce((s, v) => s + v, 0);
-  const share = (HOUR_W.slice(0, h).reduce((s, v) => s + v, 0) + HOUR_W[h] * now.getMinutes() / 60) / all;
-  const today = TRAFFIC[TRAFFIC.length - 1], lastWeek = TRAFFIC[TRAFFIC.length - 8];
-
-  $('todayHello').textContent = (h < 5 ? 'شب بخیر' : h < 12 ? 'صبح بخیر' : h < 16 ? 'ظهر بخیر' : h < 20 ? 'عصر بخیر' : 'شب بخیر') + '، ' + firstName();
-  $('todayDate').textContent = jFmt(now, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-
-  const stat = (label, key, fmt) => {
-    const num = el('b', { class: 'num' }, fmt(0));
-    requestAnimationFrame(() => countUp(num, today[key] * share, fmt));
-    return el('div', {}, el('span', {}, label), num, deltaTag(pctChange(today[key], lastWeek[key])));
-  };
-  $('todayStats').replaceChildren(
-    stat('بازدید', 'visits', fmtN), stat('فروش', 'revenue', moneyShort), stat('سفارش', 'orders', fmtN));
-
-  const row = $('todayHours');
-  row.replaceChildren(...HOUR_W.map((w, i) => {
-    const visits = today.visits * w / all;
-    return el('i', {
-      class: i === h ? 'now' : i > h ? 'later' : '',
-      style: '--bh:' + w + '%;--d:' + i * 22 + 'ms',
-      onmousemove: (e) => floatTip(e, 'ساعت ' + toFa(i) + ': <b>' + fmtN(visits) + '</b> بازدید' + (i > h ? ' (پیش‌بینی)' : '')),
-      onmouseleave: hideFloatTip,
-    });
-  }));
-  $('todayHoursX').replaceChildren(...HOUR_W.map((_, i) => el('span', {}, i % 4 === 0 ? toFa(i) : '')));
-  onView(row, () => row.classList.add('in'));
-  $('todayForecast').textContent = 'پیش‌بینی پایان روز: ' + fmtN(today.visits) + ' بازدید و ' + moneyShort(today.revenue) + ' فروش';
-};
-
-/* ---------- کارهای در انتظار ---------- */
-const renderAttention = () => {
-  const count = (list, status) => list.filter((x) => x.status === status).length;
-  const items = [
-    { n: count(DB.comments, 'pending'), icon: 'msg', c: 'var(--c4)', t: 'دیدگاه بررسی‌نشده', s: 'تأیید یا انتقال به اسپم', href: 'comments.html?status=pending' },
-    { n: count(DB.orders, 'processing'), icon: 'boxIn', c: 'var(--c1)', t: 'سفارش آماده ارسال', s: 'پرداخت شده و منتظر ارسال', href: 'orders.html?status=processing' },
-    { n: count(DB.orders, 'pending'), icon: 'wallet', c: 'var(--c2)', t: 'سفارش پرداخت‌نشده', s: 'پیگیری با مشتری', href: 'orders.html?status=pending' },
-    { n: count(DB.posts, 'review'), icon: 'eye', c: 'var(--c6)', t: 'نوشته منتظر تأیید', s: 'پیش از انتشار بخوانید', href: 'posts.html?status=review' },
-    { n: count(DB.posts, 'draft'), icon: 'edit', c: 'var(--c3)', t: 'پیش‌نویس نیمه‌کاره', s: 'تکمیل و انتشار', href: 'posts.html?status=draft' },
-  ].filter((x) => x.n > 0);
-  $('attTotal').textContent = toFa(items.reduce((s, x) => s + x.n, 0)) + ' مورد';
-  $('attList').replaceChildren(...(items.length ? items.map((x) =>
-    el('a', { class: 'att-item', href: x.href, style: '--fc:' + x.c },
-      el('span', { class: 'feed-ico', html: svg(x.icon, 17) }),
-      el('span', { class: 'txt' }, el('b', {}, x.t), el('small', {}, x.s)),
-      el('strong', { class: 'num' }, toFa(x.n)))
-  ) : [emptyBox('همه‌چیز رسیدگی شده', 'کار بازمانده‌ای ندارید')]));
-};
-
 /* ---------- قیف فروش (تابع بازه انتخابی بالای صفحه) ---------- */
 function renderFunnel(cur) {
   const visits = sum(cur, 'visits'), conv = convOf(cur);
@@ -210,7 +157,7 @@ const renderHomeComments = () => {
   }) : [emptyBox('دیدگاه تازه‌ای نیست', 'همه دیدگاه‌ها بررسی شده‌اند')]));
 };
 function moderate(c, status) {
-  const refresh = () => { saveDB(); renderHomeComments(); renderAttention(); renderNav(); };
+  const refresh = () => { saveDB(); renderHomeComments(); renderNav(); };
   c.status = status;
   refresh();
   undoToast(status === 'approved' ? 'دیدگاه تأیید شد' : 'دیدگاه به اسپم رفت', () => { c.status = 'pending'; refresh(); });
@@ -248,8 +195,6 @@ const renderHealth = () => {
 
 /* ---------- ساخت همه بخش‌ها ---------- */
 function renderHome() {
-  renderToday();
-  renderAttention();
   renderCalendar();
   renderOrderMix();
   renderCities();
