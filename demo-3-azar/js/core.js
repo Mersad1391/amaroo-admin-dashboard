@@ -306,7 +306,7 @@ const state = {
   orders: { q: '', status: 'all', sort: 'newest', dir: 1, page: 1, per: 8 },
   comments: { q: '', status: 'all' },
   users: { q: '', role: 'all', page: 1, per: 8 },
-  metric: 'visits',
+  metric: 'revenue',
   live: 64,
   liveHist: [],
 };

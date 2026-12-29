@@ -138,6 +138,13 @@ renderers.overview = () => {
   renderChartHeader();
   renderTraffic();
   renderCustomers();
+  // نمودار دایره‌ای منابع ترافیک
+  {
+    const visitTotal = sum(cur, 'visits');
+    renderDonut(SOURCES.map((s) => ({ label: s.label, value: Math.round(visitTotal * s.share / 100), colorVar: s.c })), 'بازدید', {
+      holder: 'srcDonut', legend: 'srcDonutLegend', val: 'srcDonutVal', lbl: 'srcDonutLbl',
+    });
+  }
 
   const recent = DB.orders.slice().sort((a, b) => b.date.localeCompare(a.date)).slice(0, 6);
   $('recentOrdersBody').replaceChildren(...recent.map((o) => {

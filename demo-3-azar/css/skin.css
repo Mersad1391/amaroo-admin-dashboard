@@ -114,8 +114,8 @@ html[data-skin="azar"] .sidebar {
 }
 html[data-skin="azar"] .sidebar::before { display: none; }
 html[data-skin="azar"] .sb-brand {
-  display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 13px 10px 11px;
-  border-bottom: 1px solid var(--sb-line);
+  display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 14px 10px 11px;
+  border-bottom: 1px solid var(--sb-line); min-height: 68px;
 }
 html[data-skin="azar"] .sb-logo {
   width: 34px; height: 34px; flex: none; display: grid; place-items: center;
@@ -166,10 +166,16 @@ html[data-skin="azar"] .sb-item {
 html[data-skin="azar"] .sb-item span:first-of-type { width: 20px; flex: none; display: grid; place-items: center; }
 html[data-skin="azar"] .sb-item svg { width: 18px; height: 18px; }
 html[data-skin="azar"] .sb-item:hover { background: var(--sb-hover); color: var(--sb-text-strong); }
+html[data-skin="azar"] .sb-item:hover > span:first-of-type { color: var(--sb-acc); }
 html[data-skin="azar"] .sb-item.active {
-  background: rgba(167, 139, 250, .16); color: #e0d8ff; font-weight: 800;
+  background: linear-gradient(180deg, rgba(167, 139, 250, .20), rgba(167, 139, 250, .12));
+  color: #e9e3ff; font-weight: 800; box-shadow: inset 0 0 0 1px rgba(167, 139, 250, .22);
 }
 html[data-skin="azar"] .sb-item.active > span:first-of-type { color: #c4b5fd; }
+html[data-skin="azar"] .sb-item.active::before {
+  content: ""; position: absolute; top: 50%; inset-inline-start: -3px; width: 3px; height: 18px; border-radius: 99px;
+  background: #a78bfa; transform: translateY(-50%); box-shadow: 0 0 10px rgba(167, 139, 250, .8);
+}
 html[data-skin="azar"] .sb-pill { display: none; }
 html[data-skin="azar"] .sb-label { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 html[data-skin="azar"] .sb-badge {
@@ -192,15 +198,18 @@ html[data-skin="azar"] .sidebar .icon-btn:hover { color: #fff; background: rgba(
 html[data-skin="azar"] .sb-cta { display: none; }
 /* کارت فروشگاه در کف سایدبار */
 html[data-skin="azar"] .sb-store {
-  display: flex; align-items: center; gap: 8px; padding: 8px 9px; border-radius: 12px;
-  background: rgba(255, 255, 255, .045); border: 1px solid var(--sb-line); margin-bottom: 8px;
+  display: flex; align-items: center; gap: 8px; padding: 9px 9px; border-radius: 12px;
+  background: rgba(255, 255, 255, .05); border: 1px solid var(--sb-line); margin-bottom: 8px;
+  transition: border-color .2s, background-color .2s;
 }
+html[data-skin="azar"] .sb-store:hover { border-color: rgba(167, 139, 250, .3); background: rgba(255, 255, 255, .08); }
 html[data-skin="azar"] .sb-store .st-ico {
   width: 28px; height: 28px; flex: none; display: grid; place-items: center; border-radius: 8px;
   background: #6356e8; color: #fff;
 }
 html[data-skin="azar"] .sb-store b { display: block; font-size: .68rem; color: #fff; white-space: nowrap; }
-html[data-skin="azar"] .sb-store small { display: block; font-size: .56rem; color: var(--sb-text); margin-top: 1px; }
+html[data-skin="azar"] .sb-store small { display: block; font-size: .56rem; color: var(--sb-text); margin-top: 1px; display: flex; align-items: center; gap: 4px; }
+html[data-skin="azar"] .sb-store small::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #34d399; box-shadow: 0 0 0 2px rgba(52, 211, 153, .2); flex: none; }
 html[data-skin="azar"] .sb-logout {
   width: 100%; display: flex; align-items: center; justify-content: center; gap: 6px;
   min-height: 34px; border-radius: 10px; border: 1px solid var(--sb-line);
@@ -412,6 +421,10 @@ html[data-skin="azar"] .sb-nav { scrollbar-width: thin; scrollbar-color: rgba(25
 /* (حداکثر عرض مناسب) */
 @media (min-width: 1600px) {
   html[data-skin="azar"] .page { max-width: 1440px; }
+  html[data-skin="azar"] { --sb-w: 132px; }
+}
+@media (min-width: 2200px) {
+  html[data-skin="azar"] { --sb-w: 142px; }
 }
 
 /* ---------- ۲۱) ردیف خوش‌آمد (خانه) ---------- */
@@ -457,7 +470,7 @@ html[data-skin="azar"] .chart-box.big { min-height: 320px; }
 
 /* ---------- ۲۳) چیدمان میانه و پایین ---------- */
 html[data-skin="azar"] .mid-grid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 14px; margin-top: 14px; }
-html[data-skin="azar"] .bottom-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-top: 14px; }
+html[data-skin="azar"] .bottom-grid { display: grid; grid-template-columns: 1.15fr 1.15fr 1fr 1.2fr; gap: 14px; margin-top: 14px; }
 html[data-skin="azar"] .feed-card .feed { max-height: 320px; overflow-y: auto; }
 html[data-skin="azar"] .feed-card .feed::-webkit-scrollbar { width: 5px; }
 html[data-skin="azar"] .feed-card .feed::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
@@ -481,6 +494,9 @@ html[data-skin="azar"] .cust-note b { color: var(--brand-text); font-weight: 800
 @media (max-width: 1240px) {
   html[data-skin="azar"] .mid-grid { grid-template-columns: 1fr; }
   html[data-skin="azar"] .bottom-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  html[data-skin="azar"] .bottom-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 760px) {
   html[data-skin="azar"] .bottom-grid { grid-template-columns: 1fr; }
@@ -520,3 +536,23 @@ html[data-skin="azar"] .pf-cam:hover { transform: none; }
 html[data-skin="azar"] .up-prev { box-shadow: none; }
 /* ripple نرم */
 html[data-skin="azar"] .ripple { display: none; }
+
+/* ---------- ۲۷) نمودار دایره‌ی منابع ترافیک (خانه) ---------- */
+html[data-skin="azar"] .donut-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+html[data-skin="azar"] .donut { position: relative; width: 152px; height: 152px; flex: none; margin-inline: auto; }
+html[data-skin="azar"] .donut svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+html[data-skin="azar"] .donut circle { fill: none; stroke-width: 12; stroke-linecap: round; cursor: pointer; transition: stroke-dasharray 1.2s var(--ease) var(--d, 0ms), stroke-width .25s, opacity .25s; }
+html[data-skin="azar"] .donut circle:hover { stroke-width: 16; }
+html[data-skin="azar"] .donut circle.dim { opacity: .25; }
+html[data-skin="azar"] .donut-center { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; pointer-events: none; gap: 2px; }
+html[data-skin="azar"] .donut-center b { font-size: 1.5rem; font-weight: 900; line-height: 1.3; color: var(--text); }
+html[data-skin="azar"] .donut-center span { font-size: .72rem; color: var(--text-3); font-weight: 600; }
+html[data-skin="azar"] .donut-legend { display: grid; gap: 4px; flex: 1; min-width: 0; }
+html[data-skin="azar"] .donut-legend button {
+  display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 9px; text-align: right;
+  border: 1px solid transparent; background: transparent; color: var(--text-2);
+  font-size: .8rem; font-weight: 600; cursor: pointer; transition: background .15s, border-color .15s, color .15s;
+}
+html[data-skin="azar"] .donut-legend button:hover, html[data-skin="azar"] .donut-legend button.hot { background: var(--surface-2); border-color: var(--border); color: var(--text); }
+html[data-skin="azar"] .donut-legend button .dot { width: 9px; height: 9px; border-radius: 3px; flex: none; }
+html[data-skin="azar"] .donut-legend button b { margin-inline-start: auto; font-weight: 800; color: var(--text); }

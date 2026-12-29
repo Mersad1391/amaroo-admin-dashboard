@@ -471,9 +471,12 @@ const renderGoal = () => {
 };
 
 /* ---------- دونات ---------- */
-const renderDonut = (items, totalLabel) => {
-  const holder = $('deviceDonut');
+const renderDonut = (items, totalLabel, ids) => {
+  const holder = $(ids && ids.holder ? ids.holder : 'deviceDonut');
   if (!holder) return;
+  const legendEl = $(ids && ids.legend ? ids.legend : 'deviceLegend');
+  const valEl = $(ids && ids.val ? ids.val : 'donutVal');
+  const lblEl = $(ids && ids.lbl ? ids.lbl : 'donutLbl');
   holder.querySelectorAll('svg').forEach((s) => s.remove());
   const total = items.reduce((s, x) => s + x.value, 0);
   const R = 51, C = 2 * Math.PI * R;
@@ -496,9 +499,9 @@ const renderDonut = (items, totalLabel) => {
     return c;
   });
   holder.prepend(svgEl);
-  const setCenter = (val, lbl) => { $('donutVal').textContent = val; $('donutLbl').textContent = lbl; };
+  const setCenter = (val, lbl) => { if (valEl) valEl.textContent = val; if (lblEl) lblEl.textContent = lbl; };
   setCenter(compactFmt.format(total), totalLabel);
-  const legend = $('deviceLegend');
+  const legend = legendEl;
   const highlight = (idx) => {
     circles.forEach((c, i) => c.classList.toggle('dim', idx !== null && i !== idx));
     legend.querySelectorAll('button').forEach((b, i) => b.classList.toggle('hot', i === idx));
