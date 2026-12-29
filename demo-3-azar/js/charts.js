@@ -72,6 +72,7 @@ class AreaChart {
     this.fmt = opts.fmt || ((v) => fmtN(v));
     this.axisFmt = opts.axisFmt || ((v) => compactFmt.format(v));
     this.hover = -1; this.tip.classList.remove('show');
+    this.bars = opts.bars && opts.bars.length === series[0].data.length ? opts.bars : null;
     this.series = series.map((s) => {
       const o = old[s.key];
       return { ...s, rgb: cssVar(s.colorVar, this.box), cur: o && o.cur ? resample(o.cur, s.data.length) : null, alpha: o ? o.alpha : 0 };
@@ -110,8 +111,19 @@ class AreaChart {
     };
     step(t0);
   }
+  roundRect(ctx, x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2);
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.arcTo(x + w, y, x + w, y + r, r);
+    ctx.lineTo(x + w, y + h);
+    ctx.lineTo(x, y + h);
+    ctx.lineTo(x, y + r);
+    ctx.arcTo(x, y, x + r, y, r);
+    ctx.closePath();
+  }
   geom() {
-    const l = 66, t = 38, r = 26, b = 28;
+    const l = 62, t = 38, r = 16, b = 28;
     return { l, t, iw: this.w - l - r, ih: this.h - t - b };
   }
   renderLegend() {
@@ -178,6 +190,22 @@ class AreaChart {
     ctx.beginPath();
     ctx.rect(0, 0, this.reveal >= 1 ? this.w : l + iw * this.reveal, this.h);
     ctx.clip();
+    // میله‌های عمودی ظریف پشت خط (اختیاری، برای الگوهای داشبورد SaaS)
+    if (this.bars) {
+      // میله‌ی هفتگی پشت خط (یک میله هر k روز) به سبک الگوهای SaaS
+      const every = Math.max(1, Math.round(n / 7));
+      const bw = Math.min(24, Math.max(10, (iw / Math.max(1, n - 1)) * .52));
+      ctx.fillStyle = cssVar('--bars', this.box) || '#c7d2fe';
+      ctx.globalAlpha = .85;
+      for (let i = 0; i < n; i += every) {
+        const x = X(i);
+        const h = Math.max(3, (this.bars[i] / this.maxY) * ih);
+        ctx.beginPath();
+        this.roundRect(ctx, x - bw / 2, base - h, bw, h, Math.min(8, bw / 2));
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
     this.series.filter((s) => s.alpha > .01).sort((a, b) => Number(!!b.dashed) - Number(!!a.dashed)).forEach((s) => {
       const pts = this.pts(s);
       ctx.save();

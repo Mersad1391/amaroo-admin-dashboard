@@ -402,7 +402,7 @@ const SHELL = `
 <aside class="sidebar" id="sidebar" aria-label="ناوبری اصلی">
   <div class="sb-brand">
     <div class="sb-logo" aria-hidden="true">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter"><path d="M12 2.5 21 14.5H13.5l-2 7H4.5l3.5-9H3L12 2.5Z" /><path d="M12 21V12.5" stroke-width="2.2"/></svg>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16l-1.2 4.6a2.4 2.4 0 0 1-2.35 1.9h-8.9a2.4 2.4 0 0 1-2.35-1.9L4 6Z"/><path d="M6 11.2 4.6 19a1.4 1.4 0 0 0 1.4 1.6h11.8a1.4 1.4 0 0 0 1.4-1.6L18 11.2"/><path d="M9 6a3 3 0 0 1 6 0"/></svg>
     </div>
     <div class="sb-brand-txt">
       <b>آذر</b>
@@ -417,18 +417,16 @@ const SHELL = `
   </div>
   <nav class="sb-nav" id="sideNav" aria-label="صفحه‌ها"></nav>
   <div class="sb-foot">
-    <div class="sb-user">
-      <a class="sb-me" href="profile.html" aria-label="پروفایل من">
-        <span class="avatar" data-avatar></span>
-        <span class="sb-user-txt">
-          <b data-me-name>سارا محمدی</b>
-          <span data-me-role>مدیر کل سایت</span>
-        </span>
-      </a>
-      <button type="button" class="icon-btn" aria-label="خروج از حساب" title="خروج (نمایشی)" data-action="logout">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><path d="m16 17 5-5-5-5" /><path d="M21 12H9" /></svg>
-      </button>
+    <div class="sb-store">
+      <span class="st-ico" aria-hidden="true">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16l-1.2 4.6a2.4 2.4 0 0 1-2.35 1.9h-8.9a2.4 2.4 0 0 1-2.35-1.9L4 6Z"/><path d="M6 11.2 4.6 19a1.4 1.4 0 0 0 1.4 1.6h11.8a1.4 1.4 0 0 0 1.4-1.6L18 11.2"/><path d="M9 6a3 3 0 0 1 6 0"/></svg>
+      </span>
+      <span><b>فروشگاه آذر</b><small>azar.com</small></span>
     </div>
+    <button type="button" class="sb-logout" data-action="logout">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><path d="m16 17 5-5-5-5" /><path d="M21 12H9" /></svg>
+      خروج
+    </button>
   </div>
 </aside>
 <div class="scrim" id="scrim"></div>
@@ -437,16 +435,12 @@ const SHELL = `
     <button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="باز کردن منو" aria-controls="sidebar" aria-expanded="false">
       <i></i><i></i><i></i>
     </button>
-    <div class="crumb">
-      <h1 id="crumbTitle">نمای کلی</h1>
-      <p id="crumbSub"></p>
-    </div>
-    <div class="topbar-spacer"></div>
     <button type="button" class="search-trigger" id="searchTrigger" aria-label="جستجو و دستورها" aria-keyshortcuts="Control+K">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
-      <span>جستجو یا اجرای دستور…</span>
-      <kbd>Ctrl K</kbd>
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+      <span>جستجو در سایت، صفحات و وظایف…</span>
+      <kbd>/</kbd>
     </button>
+    <div class="topbar-spacer"></div>
     <div class="dd-wrap">
       <button type="button" class="icon-btn" id="bellBtn" aria-label="اعلان‌ها">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8" /><path d="M10.3 21a2 2 0 0 0 3.4 0" /></svg>
@@ -693,9 +687,7 @@ function initChrome() {
 const applySiteName = () => {
   const brand = document.querySelector('.sb-brand-txt span');
   if (brand) brand.textContent = 'مدیریت سایت ' + DB.settings.siteName;
-  const sub = $('crumbSub');
-  const r = ROUTES.find((x) => x.id === state.route) || ROUTES[0];
-  if (sub) sub.textContent = DB.settings.siteName + ' · ' + r.sub;
+  // عنوان نوار بالا دیگر استفاده نمی‌شود؛ نام در بخش هدر صفحه نمایش داده می‌شود
 };
 
 /* ---------- راه‌اندازی پوسته ---------- */

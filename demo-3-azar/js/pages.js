@@ -37,11 +37,6 @@ const emptyBox = (title, sub) => el('div', { class: 'empty' },
 /* =====================================================
    نمای کلی — index.html
    ===================================================== */
-const DEVICES = [
-  { label: 'موبایل', share: .62, colorVar: '--c1', icon: 'phone' },
-  { label: 'دسکتاپ', share: .31, colorVar: '--c2', icon: 'monitor' },
-  { label: 'تبلت', share: .07, colorVar: '--c4', icon: 'tablet' },
-];
 const SOURCES = [
   { label: 'جستجوی گوگل', share: 44, icon: 'globe', c: 'var(--c1)' },
   { label: 'ورود مستقیم', share: 27, icon: 'zap', c: 'var(--c2)' },
@@ -49,42 +44,6 @@ const SOURCES = [
   { label: 'ایمیل', share: 8, icon: 'mail', c: 'var(--c4)' },
   { label: 'سایت‌های ارجاع‌دهنده', share: 5, icon: 'boxIn', c: 'var(--c3)' },
 ];
-const LIVE_PAGES = [
-  { path: '/products/airpro-headphone', share: .34 },
-  { path: '/blog/seo-guide-1404', share: .22 },
-  { path: '/category/accessories', share: .15 },
-];
-
-// tick یعنی فقط یک نمونه جدید رسیده و نوار باید یک خانه جلو برود
-const renderLive = (tick) => {
-  rollTo($('liveNow'), state.live);
-  const strip = $('liveBars'), size = state.liveHist.length;
-  const bar = (v) => el('i', { style: 'height:' + Math.round(v / 140 * 100) + '%' });
-  if (!tick || strip.childElementCount !== size) strip.replaceChildren(...state.liveHist.map(bar));
-  else {
-    const b = bar(state.live);
-    strip.firstChild.remove();
-    strip.append(b);
-    if (!reduced()) {
-      strip.animate([{ transform: 'translateX(' + strip.clientWidth / size + 'px)' }, { transform: 'none' }], { duration: 700, easing: EASE });
-      b.animate([{ transform: 'scaleY(0)' }, { transform: 'none' }], { duration: 700, easing: EASE });
-    }
-  }
-  const holder = $('livePages');
-  if (!holder.childElementCount) {
-    holder.replaceChildren(...LIVE_PAGES.map((p) => el('div', { class: 'live-page' },
-      el('span', { style: 'direction:ltr;font-size:.72rem;width:46%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap', title: p.path }, p.path),
-      el('span', { class: 'meter', style: '--sc:var(--c1)' }, el('i')),
-      el('b', { class: 'num' }))));
-    void holder.offsetWidth;
-  }
-  LIVE_PAGES.forEach((p, i) => {
-    const cnt = Math.max(1, Math.round(state.live * p.share * (0.85 + Math.random() * 0.3)));
-    holder.children[i].querySelector('i').style.width = Math.min(100, cnt / 45 * 100) + '%';
-    holder.children[i].querySelector('b').textContent = toFa(cnt);
-  });
-};
-
 /* ---------- نمودار اصلی؛ شاخص آن از کارت‌های بالا انتخاب می‌شود ---------- */
 const METRICS = {
   visits: { label: 'بازدید', colorVar: '--c1', get: (d) => d.visits, fmt: fmtN },
@@ -104,9 +63,8 @@ function renderTraffic() {
   mainChart.setData(cur.map((d) => fmtDate(d.date)), [
     { key: 'cur', label: m.label, colorVar: m.colorVar, data: vals },
     { key: 'prev', label: 'دوره قبل', colorVar: '--c8', data: prev.map(m.get), dashed: true },
-  ], { fullLabels: cur.map((d) => fmtDateFull(d.date)), fmt: m.fmt, axisFmt: m.axis, bands: fridays(cur) });
-  $('trafficTitle').textContent = 'روند ' + m.label;
-  $('trafficRange').textContent = fmtDate(cur[0].date) + ' تا ' + fmtDate(cur[cur.length - 1].date);
+  ], { fullLabels: cur.map((d) => fmtDateFull(d.date)), fmt: m.fmt, axisFmt: m.axis, bands: fridays(cur), bars: vals });
+  // عنوان و دامنه را renderChartHeader می‌کند؛ اینجا فقط aria-pressed را ثابت می‌کنیم
   $$('#kpiGrid [data-metric]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.metric === state.metric)));
   const hi = vals.indexOf(Math.max(...vals)), lo = vals.indexOf(Math.min(...vals));
   const stat = (label, v, note) => el('div', {}, el('span', {}, label), el('b', { class: 'num' }, m.fmt(v)), note ? el('small', {}, note) : null);
@@ -116,30 +74,47 @@ function renderTraffic() {
     stat('ضعیف‌ترین روز', vals[lo], fmtDate(cur[lo].date)));
 }
 
-/* ---------- کارت KPI ---------- */
+/* ---------- کارت KPI (پاستلی، مطابق عکس مرجع) ---------- */
 const lastKpi = {}; // مقدار قبلی هر شاخص تا شمارنده از همان‌جا ادامه دهد
-const kpiCard = ({ key, icon, label, value, fmt, delta, colorVar, spark }) => {
+const kpiCard = ({ key, icon, label, value, fmt, delta }) => {
   const valNode = el('span', { class: 'kpi-val num' }, fmt(lastKpi[key] || 0));
   valNode._cur = lastKpi[key] || 0;
   lastKpi[key] = value;
   const up = delta >= 0;
   const card = el('button', {
-    type: 'button', class: 'card kpi', style: '--k:var(' + colorVar + ')', 'data-metric': key,
+    type: 'button', class: 'card kpi', 'data-metric': key, style: '--k:var(' + METRICS[key].colorVar + ')',
     'aria-pressed': String(state.metric === key), title: 'نمایش ' + label + ' در نمودار',
     'aria-label': label + '، ' + fmt(value) + '، ' + (up ? 'بیشتر' : 'کمتر') + ' ' + fmtPct(Math.abs(delta), 1) + ' نسبت به دوره قبل',
     onclick: () => { state.metric = key; renderTraffic(); },
   },
-    el('span', { class: 'kpi-top' },
-      el('span', { class: 'kpi-ico', html: svg(icon, 21) }),
-      el('span', {}, label)),
+    el('span', { class: 'kpi-ico', html: svg(icon, 19) }),
+    el('span', { class: 'kpi-label' }, label),
     valNode,
     el('span', { class: 'kpi-foot' },
-      el('span', { class: 'delta ' + (up ? 'up' : 'down'), html: svg(up ? 'arrowUp' : 'arrowDown', 12, 2.6) + fmtPct(Math.abs(delta), 1) }),
-      el('small', {}, 'نسبت به دوره قبل')),
-    el('span', { class: 'kpi-spark', html: sparkSVG(spark, colorVar) })
+      el('span', { class: 'delta ' + (up ? 'up' : 'down'), html: svg(up ? 'arrowUp' : 'arrowDown', 12, 2.8) + fmtPct(Math.abs(delta), 1) }),
+      el('small', {}, 'نسبت به دوره قبل'))
   );
   requestAnimationFrame(() => countUp(valNode, value, fmt));
   return card;
+};
+
+/* ---------- نمودار: عنوان و دامنه‌ی نمایش ---------- */
+function renderChartHeader() {
+  const m = METRICS[state.metric];
+  $('trafficTitle').textContent = state.metric === 'revenue' ? 'فروش کلی' : 'روند ' + m.label;
+  const days = state.ovDays;
+  const cur = periodSlice(days);
+  $('trafficRange').textContent = fmtDate(cur[0].date) + ' تا ' + fmtDate(cur[cur.length - 1].date);
+}
+
+/* ---------- کارت مشتریان سایت ---------- */
+const renderCustomers = () => {
+  const total = DB.users.filter((u) => u.active).length;
+  $('custTotal').textContent = toFa(total);
+  const recent = DB.users.filter((u) => Date.now() - new Date(u.joined).getTime() < 30 * 86400e3).length;
+  const share = recent / Math.max(1, total);
+  $('custBar').style.width = Math.max(8, share * 100).toFixed(0) + '%';
+  $('custNote').innerHTML = '<b>' + toFa(recent) + '</b> کاربر تازه‌عضو در ۳۰ روز اخیر';
 };
 
 renderers.overview = () => {
@@ -149,9 +124,10 @@ renderers.overview = () => {
   const revenue = sum(cur, 'revenue');
   const orders = sum(cur, 'orders');
   $$('#ovPeriod [data-days]').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.days === days)));
+  $('weekRangeLabel').textContent = 'آخرین ' + toFa(days) + ' روز';
 
   const card = (key, icon, label, value, delta) => kpiCard({
-    key, icon, label, value, delta, fmt: METRICS[key].fmt, colorVar: METRICS[key].colorVar, spark: cur.map(METRICS[key].get),
+    key, icon, label, value, delta, fmt: METRICS[key].fmt,
   });
   $('kpiGrid').replaceChildren(
     card('visits', 'eye', 'بازدید سایت', visits, trendOf(cur, prev, 'visits')),
@@ -159,44 +135,23 @@ renderers.overview = () => {
     card('orders', 'cart', 'سفارش‌ها', orders, trendOf(cur, prev, 'orders')),
     card('conv', 'percent', 'نرخ تبدیل', convOf(cur), pctChange(convOf(cur), convOf(prev)))
   );
+  renderChartHeader();
   renderTraffic();
-  renderGoal();
-  renderFunnel(cur);
-
-  renderDonut(DEVICES.map((d) => ({ label: d.label, value: Math.round(visits * d.share), colorVar: d.colorVar })), 'کل بازدید');
-
-  const srcHolder = $('sourcesList');
-  srcHolder.replaceChildren(...SOURCES.map((s) => {
-    const meter = meterBar(s.share);
-    return el('div', { class: 'src-row', style: '--sc:' + s.c },
-      el('div', { class: 'src-top' },
-        el('span', { class: 'src-ico', html: svg(s.icon, 15) }),
-        el('span', {}, s.label),
-        el('b', { class: 'num' }, toFa(s.share) + '٪'),
-        el('small', { class: 'num' }, fmtN(visits * s.share / 100))),
-      meter);
-  }));
+  renderCustomers();
 
   const recent = DB.orders.slice().sort((a, b) => b.date.localeCompare(a.date)).slice(0, 6);
   $('recentOrdersBody').replaceChildren(...recent.map((o) => {
     const st = ORDER_STATUS[o.status];
+    const item = o.items.map((it) => it.name).join('، ');
     return el('tr', { style: 'cursor:pointer', onclick: () => navigateToOrder(o.id) },
       el('td', { class: 'num', style: 'font-weight:700;color:var(--brand-text)' }, '#' + toFa(o.id)),
       el('td', {}, el('div', { class: 'cell-main' },
         el('span', { class: 'avatar', style: '--h:' + o.h }, initials(o.customer)),
         el('div', { class: 'txt' }, el('b', {}, o.customer)))),
+      el('td', { style: 'max-width:180px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text-2)' }, item),
       el('td', { class: 'num', style: 'font-weight:600' }, money(o.total)),
-      el('td', {}, el('span', { class: 'st ' + st.cls }, st.label)),
-      el('td', { style: 'color:var(--text-3);font-size:.8rem' }, timeAgo(o.date)));
+      el('td', {}, el('span', { class: 'st ' + st.cls }, st.label)));
   }));
-
-  $('activityFeed').replaceChildren(...DB.activity.slice(0, 6).map((a) =>
-    el('div', { class: 'feed-item', style: '--fc:' + a.c },
-      el('span', { class: 'feed-ico', html: svg(a.icon, 16) }),
-      el('div', {}, el('p', { html: a.html }), el('small', {}, timeAgo(a.date))))
-  ));
-
-  renderLive();
 };
 
 // چون سفارش‌ها صفحه جدای خودشان را دارند، از نمای کلی به همان صفحه می‌رویم و کشوی آن سفارش باز می‌شود
@@ -205,13 +160,15 @@ const navigateToOrder = (id) => { location.href = 'orders.html?focus=view:' + id
 inits.overview = () => {
   renderHome(); // بخش‌های مستقل از بازه زمانی، در js/home.js
   $$('#ovPeriod [data-days]').forEach((b) => b.addEventListener('click', () => { state.ovDays = +b.dataset.days; renderers.overview(); }));
-  // بازدید زنده فقط در همین صفحه به‌روز می‌شود
-  setInterval(() => {
-    if (document.hidden) return;
-    state.live = nextLive();
-    state.liveHist.push(state.live); state.liveHist.shift();
-    renderLive(true);
-  }, 2200);
+  const w = $('weekRange');
+  if (w) w.addEventListener('click', () => {
+    const days = [7, 30, 90];
+    const i = (days.indexOf(state.ovDays) + 1) % days.length;
+    state.ovDays = days[i];
+    renderers.overview();
+  });
+  const nm = $('welcomeName');
+  if (nm) nm.textContent = firstName();
 };
 
 /* =====================================================

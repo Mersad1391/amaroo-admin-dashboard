@@ -12,7 +12,7 @@
   const route = ROUTES.find((r) => r.id === state.route);
 
   // عنوان و زیرعنوان نوار بالا
-  $('crumbTitle').textContent = route.label;
+  // عنوان نمایش‌شده در تب مرورگر همان نام صفحه است
   applySiteName();
   document.title = route.label + ' — آذر | داشبورد مدیریت سایت';
 

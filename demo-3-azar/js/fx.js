@@ -222,22 +222,7 @@ document.addEventListener('pointerdown', (e) => {
   target.append(dot);
   setTimeout(() => dot.remove(), 700);
 });
-document.addEventListener('pointermove', (e) => {
-  const card = e.target.closest && e.target.closest('.card');
-  if (!card) return;
-  const r = card.getBoundingClientRect();
-  const x = e.clientX - r.left, y = e.clientY - r.top;
-  card.style.setProperty('--mx', x + 'px');
-  card.style.setProperty('--my', y + 'px');
-  if (card.matches('button.kpi')) {
-    card.style.setProperty('--rx', ((.5 - y / r.height) * 10).toFixed(2) + 'deg');
-    card.style.setProperty('--ry', ((x / r.width - .5) * 10).toFixed(2) + 'deg');
-  }
-}, { passive: true });
-document.addEventListener('pointerout', (e) => {
-  const card = e.target.closest && e.target.closest('button.kpi');
-  if (card && !card.contains(e.relatedTarget)) { card.style.removeProperty('--rx'); card.style.removeProperty('--ry'); }
-});
+
 
 /* ---------- اجزای اضافه پوسته: منوی موبایل، دکمه خرید، دکمه‌های شناور ---------- */
 const initShellExtras = () => {
@@ -250,10 +235,6 @@ const initShellExtras = () => {
     tab('overview', 'خانه'), tab('analytics', 'آمار'), tab('orders', 'سفارش‌ها'), tab('posts', 'نوشته‌ها'),
     el('button', { type: 'button', onclick: () => $('menuBtn').click() }, el('span', { html: svg('menu', 21) }), el('span', {}, 'منو'))));
 
-  document.querySelector('.sb-foot').before(el('div', { class: 'sb-cta' },
-    el('b', {}, 'آذر، برای سایت شما'),
-    el('p', {}, 'همه صفحه‌ها، تم‌ها و نمودارها'),
-    el('button', { type: 'button', onclick: () => { closeMobileNav(); openOffer(); } }, 'امکانات و خرید قالب')));
   $('searchTrigger').addEventListener('click', openPalette);
 
   const bar = el('div', { class: 'scroll-progress', 'aria-hidden': 'true' });
@@ -489,72 +470,10 @@ const initBoard = () => {
   show(view);
 };
 
-/* ---------- هیرو و ناوبری بخش‌های صفحه اصلی ---------- */
-const initHero = () => {
-  const title = $('todayHello');
-  // فقط کلمه‌ها جدا می‌شوند تا اتصال حروف فارسی حفظ شود
-  title.replaceChildren(...title.textContent.trim().split(/\s+/).flatMap((word, i) => [el('span', { class: 'w', style: '--i:' + i }, word), ' ']));
-
-  // امتحان تم‌ها درست در اولین نگاه
-  document.querySelector('.hero-actions').after(el('div', { class: 'try-row' },
-    el('span', {}, 'رنگ داشبورد را امتحان کنید:'),
-    ACCENTS.map((a) => el('button', {
-      type: 'button', class: 'try-dot' + (currentAccent().id === a.id ? ' sel' : ''), 'data-accent-btn': a.id,
-      title: 'تم ' + a.label, 'aria-label': 'تم ' + a.label, style: '--d1:' + a.d1 + ';--d2:' + a.d2,
-      onclick: (e) => switchAccent(a.id, e.currentTarget),
-    }))));
-
-  const live = $('heroLive');
-  rollTo(live, state.live);
-  setInterval(() => rollTo(live, state.live), 2200);
-
-  // رویدادهای نمونه؛ در سایت واقعی با رویدادهای سرور جایگزین شود
-  const text = $('tickerText');
-  const cities = ['تهران', 'اصفهان', 'شیراز', 'مشهد', 'تبریز', 'کرج', 'رشت', 'اهواز'];
-  const names = DB.orders.flatMap((o) => o.items.map((it) => it.name));
-  const products = names.length ? names : ['هدفون بی‌سیم مدل AirPro'];
-  const pick = (list) => list[Math.floor(Math.random() * list.length)];
-  const templates = [
-    () => 'کاربری از ' + pick(cities) + '، «' + pick(products) + '» را به سبد خرید اضافه کرد',
-    () => 'بازدیدکننده‌ای از ' + pick(cities) + ' در حال دیدن «' + pick(products) + '» است',
-    () => 'عضو تازه‌ای از ' + pick(cities) + ' در خبرنامه ثبت‌نام کرد',
-  ];
-  const next = () => {
-    text.textContent = pick(templates)();
-    if (!reduced()) text.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 500, easing: EASE });
-  };
-  next();
-  setInterval(() => { if (!document.hidden) next(); }, 4000);
-};
-
-const initSecNav = () => {
-  const nav = $('secNav');
-  if (!nav) return;
-  const links = $$('a', nav), ind = nav.querySelector('.ind');
-  const sections = links.map((a) => document.querySelector(a.getAttribute('href')));
-  const spy = () => {
-    const line = innerHeight * .45;
-    let i = sections.reduce((best, s, k) => (s.getBoundingClientRect().top < line ? k : best), 0);
-    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) i = sections.length - 1;
-    ind.style.left = links[i].offsetLeft + 'px';
-    ind.style.width = links[i].offsetWidth + 'px';
-    links.forEach((l, k) => l.classList.toggle('on', k === i));
-  };
-  links.forEach((a, k) => a.addEventListener('click', (e) => {
-    e.preventDefault();
-    sections[k].scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' });
-  }));
-  addEventListener('scroll', spy, { passive: true });
-  addEventListener('resize', spy);
-  if (document.fonts) document.fonts.ready.then(spy);
-  spy();
-};
-
 /* ---------- راه‌اندازی ---------- */
 function initFx() {
   initShellExtras();
   initPageHead();
   initTableLabels();
   if (state.route === 'orders') initBoard();
-  if (state.route === 'overview') { initHero(); initSecNav(); }
 }
