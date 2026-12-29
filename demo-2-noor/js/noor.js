@@ -18,9 +18,6 @@
   const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   const clamp01 = (v) => Math.min(1, Math.max(0, v));
 
-  /* ---------- ۱) منوی بالا: حالت جمع‌شده‌ی نسخه‌ی قبلی نباید بماند ---------- */
-  D.classList.remove('sb-collapsed');
-
   /* ---------- ۲) جمع‌شدن نرم منو هنگام اسکرول ---------- */
   let raf = 0;
   const onScroll = () => {

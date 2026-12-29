@@ -16,7 +16,7 @@ P.palette = '<path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.64
 
 /* ---------- سفارشی‌سازی ظاهر ---------- */
 const LOOKS = {
-  sidebar: { title: 'سبک منوی بالا', def: 'dark', options: [['dark', 'تیره'], ['light', 'روشن'], ['brand', 'هم‌رنگ تم']] },
+  sidebar: { title: 'سبک منوی کناری', def: 'light', options: [['dark', 'تیره'], ['light', 'روشن'], ['brand', 'هم‌رنگ تم']] },
   radius: { title: 'گوشه‌ها', def: 'soft', options: [['sharp', 'تیز'], ['soft', 'نرم'], ['round', 'گرد']] },
   motion: { title: 'انیمیشن‌ها', def: 'on', options: [['on', 'فعال'], ['off', 'خاموش']] },
 };

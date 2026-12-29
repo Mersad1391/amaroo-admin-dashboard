@@ -2,8 +2,9 @@
 
 /* استایل خطوط نمودار بر اساس پوسته (همه‌ی پوسته‌ها همین کد را دارند) */
 const SKIN_ID = document.documentElement.dataset.skin || '';
-const LINE_W = SKIN_ID === 'noor' ? 3 : SKIN_ID === 'sepidar' ? 3.4 : 2.6;
-const NO_GLOW = SKIN_ID === 'noor' || SKIN_ID === 'azar';
+const NOOR = SKIN_ID === 'noor';
+const LINE_W = SKIN_ID === 'noor' ? 3.2 : SKIN_ID === 'sepidar' ? 3.4 : 2.6;
+const NO_GLOW = SKIN_ID === 'azar';
 const POINTS = SKIN_ID === 'noor' || SKIN_ID === 'sepidar';
 
 /* =========================================================
@@ -173,6 +174,19 @@ class AreaChart {
       const i = ticks > 1 ? Math.round((k / (ticks - 1)) * (n - 1)) : 0;
       ctx.fillText(this.labels[i], X(i), base + 10);
     }
+    // شبکه‌ی عمودی نقطه‌چین — فقط پوسته‌ی نور
+    if (NOOR) {
+      ctx.save();
+      ctx.strokeStyle = this.alpha(this.gridColor, .75);
+      ctx.lineWidth = 1; ctx.setLineDash([2, 7]);
+      for (let k = 0; k < ticks; k++) {
+        const i = ticks > 1 ? Math.round((k / (ticks - 1)) * (n - 1)) : 0;
+        const xx = X(i);
+        ctx.beginPath(); ctx.moveTo(xx, t); ctx.lineTo(xx, base); ctx.stroke();
+      }
+      ctx.restore();
+    }
+
     // سری‌ها (خط‌چین دوره قبل زیر خط اصلی می‌ماند)
     ctx.save();
     ctx.beginPath();
@@ -194,12 +208,24 @@ class AreaChart {
         ctx.shadowColor = NO_GLOW ? 'transparent' : this.alpha(s.rgb, .5); ctx.shadowBlur = NO_GLOW ? 0 : 14; ctx.shadowOffsetY = NO_GLOW ? 0 : 5;
       } else ctx.setLineDash([5, 6]);
       ctx.beginPath(); curve(ctx, pts);
-      ctx.strokeStyle = s.rgb; ctx.lineWidth = s.dashed ? 1.6 : LINE_W; ctx.stroke();
+      if (NOOR && !s.dashed) {
+        // خط از رنگ سری به رنگ مکمل می‌رود تا نمودار عمق بگیرد
+        const lg = ctx.createLinearGradient(l, 0, l + iw, 0);
+        lg.addColorStop(0, s.rgb);
+        lg.addColorStop(.55, s.rgb);
+        lg.addColorStop(1, this.alpha(cssVar('--c2', this.box) || s.rgb, .95));
+        ctx.strokeStyle = lg;
+      } else ctx.strokeStyle = s.rgb;
+      ctx.lineWidth = s.dashed ? 1.6 : LINE_W;
+      ctx.stroke();
       if (POINTS && !s.dashed) {
-        const rr = SKIN_ID === 'noor' ? 3.4 : 3.8;
-        ctx.fillStyle = SKIN_ID === 'noor' ? '#ffffff' : s.rgb;
+        const rr = NOOR ? 3 : 3.8;
+        ctx.fillStyle = NOOR ? '#ffffff' : s.rgb;
         pts.forEach((p) => { ctx.beginPath(); ctx.arc(p.x, p.y, rr, 0, 6.2832); ctx.fill(); });
-        if (SKIN_ID === 'noor') { ctx.lineWidth = 1.8; for (const p of pts) { ctx.beginPath(); ctx.arc(p.x, p.y, rr, 0, 6.2832); ctx.stroke(); } }
+        if (NOOR) {
+          ctx.strokeStyle = s.rgb; ctx.lineWidth = 1.7;
+          for (const p of pts) { ctx.beginPath(); ctx.arc(p.x, p.y, rr, 0, 6.2832); ctx.stroke(); }
+        }
       }
       ctx.restore();
     });
@@ -307,7 +333,8 @@ const sparkSVG = (values, colorVarName) => {
     '<defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1">' +
     '<stop offset="0" stop-color="' + c + '" stop-opacity=".3"/><stop offset="1" stop-color="' + c + '" stop-opacity="0"/></linearGradient></defs>' +
     '<path d="' + d + ' L100 40 L0 40 Z" fill="url(#' + id + ')"/>' +
-    '<path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>';
+    '<path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="' + (NOOR ? 2.4 : 2) + '"' +
+    ' stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>';
 };
 
 /* ---------- شمارنده متحرک ---------- */
