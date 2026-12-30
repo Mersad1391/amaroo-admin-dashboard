@@ -492,6 +492,7 @@ const initBoard = () => {
 /* ---------- هیرو و ناوبری بخش‌های صفحه اصلی ---------- */
 const initHero = () => {
   const title = $('todayHello');
+  if (!title) return;
   // فقط کلمه‌ها جدا می‌شوند تا اتصال حروف فارسی حفظ شود
   title.replaceChildren(...title.textContent.trim().split(/\s+/).flatMap((word, i) => [el('span', { class: 'w', style: '--i:' + i }, word), ' ']));
 

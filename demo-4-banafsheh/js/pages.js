@@ -154,14 +154,12 @@ renderers.overview = () => {
     key, icon, label, value, delta, fmt: METRICS[key].fmt, colorVar: METRICS[key].colorVar, spark: cur.map(METRICS[key].get),
   });
   $('kpiGrid').replaceChildren(
+    card('revenue', 'wallet', 'درآمد کل', revenue, trendOf(cur, prev, 'revenue')),
     card('visits', 'eye', 'بازدید سایت', visits, trendOf(cur, prev, 'visits')),
-    card('revenue', 'wallet', 'فروش کل', revenue, trendOf(cur, prev, 'revenue')),
     card('orders', 'cart', 'سفارش‌ها', orders, trendOf(cur, prev, 'orders')),
     card('conv', 'percent', 'نرخ تبدیل', convOf(cur), pctChange(convOf(cur), convOf(prev)))
   );
   renderTraffic();
-  renderGoal();
-  renderFunnel(cur);
 
   renderDonut(DEVICES.map((d) => ({ label: d.label, value: Math.round(visits * d.share), colorVar: d.colorVar })), 'کل بازدید');
 
@@ -190,13 +188,6 @@ renderers.overview = () => {
       el('td', { style: 'color:var(--text-3);font-size:.8rem' }, timeAgo(o.date)));
   }));
 
-  $('activityFeed').replaceChildren(...DB.activity.slice(0, 6).map((a) =>
-    el('div', { class: 'feed-item', style: '--fc:' + a.c },
-      el('span', { class: 'feed-ico', html: svg(a.icon, 16) }),
-      el('div', {}, el('p', { html: a.html }), el('small', {}, timeAgo(a.date))))
-  ));
-
-  renderLive();
 };
 
 // چون سفارش‌ها صفحه جدای خودشان را دارند، از نمای کلی به همان صفحه می‌رویم و کشوی آن سفارش باز می‌شود
@@ -205,13 +196,6 @@ const navigateToOrder = (id) => { location.href = 'orders.html?focus=view:' + id
 inits.overview = () => {
   renderHome(); // بخش‌های مستقل از بازه زمانی، در js/home.js
   $$('#ovPeriod [data-days]').forEach((b) => b.addEventListener('click', () => { state.ovDays = +b.dataset.days; renderers.overview(); }));
-  // بازدید زنده فقط در همین صفحه به‌روز می‌شود
-  setInterval(() => {
-    if (document.hidden) return;
-    state.live = nextLive();
-    state.liveHist.push(state.live); state.liveHist.shift();
-    renderLive(true);
-  }, 2200);
 };
 
 /* =====================================================

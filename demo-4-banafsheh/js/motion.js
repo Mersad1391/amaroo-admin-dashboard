@@ -178,8 +178,5 @@ function initMotion() {
   initUserMenu();
   animateNav();
   parallax();
-  particles(document.querySelector('.hero'));
   particles(document.querySelector('.pf-hero'));
-  typeLines($('heroType'), ['امروز سایت شما این‌طور پیش می‌رود', 'فروش، بازدید و سفارش‌ها در یک نگاه']
-    .concat(matchMedia('(pointer: fine)').matches ? ['با Ctrl + K هر جا بخواهید بروید'] : []));
 }

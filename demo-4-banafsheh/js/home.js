@@ -248,13 +248,7 @@ const renderHealth = () => {
 
 /* ---------- ساخت همه بخش‌ها ---------- */
 function renderHome() {
-  renderToday();
   renderAttention();
-  renderCalendar();
   renderOrderMix();
-  renderCities();
   renderProducts();
-  renderTopPosts();
-  renderHomeComments();
-  renderHealth();
 }
