@@ -46,10 +46,10 @@ const SOURCES = [
 ];
 /* ---------- نمودار اصلی؛ شاخص آن از کارت‌های بالا انتخاب می‌شود ---------- */
 const METRICS = {
-  visits: { label: 'بازدید', colorVar: '--c1', get: (d) => d.visits, fmt: fmtN },
-  revenue: { label: 'فروش', colorVar: '--c2', get: (d) => d.revenue, fmt: moneyShort, axis: (v) => compactFmt.format(v * curFactor()) },
-  orders: { label: 'سفارش', colorVar: '--c6', get: (d) => d.orders, fmt: fmtN },
-  conv: { label: 'نرخ تبدیل', colorVar: '--c3', get: (d) => d.orders / d.visits * 100, fmt: (v) => fmtPct(v), axis: (v) => fmtPct(v, 1) },
+  visits: { label: 'بازدید', colorVar: '--brand', get: (d) => d.visits, fmt: fmtN },
+  revenue: { label: 'فروش', colorVar: '--brand', get: (d) => d.revenue, fmt: moneyShort, axis: (v) => compactFmt.format(v * curFactor()) },
+  orders: { label: 'سفارش', colorVar: '--brand', get: (d) => d.orders, fmt: fmtN },
+  conv: { label: 'نرخ تبدیل', colorVar: '--brand', get: (d) => d.orders / d.visits * 100, fmt: (v) => fmtPct(v), axis: (v) => fmtPct(v, 1) },
 };
 let mainChart = null;
 const fridays = (list) => (list.length > 30 ? [] : list.flatMap((d, i) => (new Date(d.date + 'T12:00').getDay() === 5 ? [i] : [])));
@@ -109,7 +109,7 @@ function renderChartHeader() {
 
 /* ---------- کارت סטاتیک (بدون صداقتِ کلیک) ---------- */
 const statCard = ({ icon, label, value, fmt, note }) => {
-  return el('div', { class: 'card kpi static', style: '--k:var(--c1)', title: label, 'aria-label': label + ': ' + fmt(value) },
+  return el('div', { class: 'card kpi static', style: '--k:var(--brand-text)', title: label, 'aria-label': label + ': ' + fmt(value) },
     el('span', { class: 'kpi-ico', html: svg(icon, 19) }),
     el('span', { class: 'kpi-label' }, label),
     el('span', { class: 'kpi-val num' }, fmt(value)),
@@ -199,7 +199,7 @@ renderers.overview = () => {
   // نمودار دایره‌ای منابع ترافیک
   {
     const visitTotal = sum(cur, 'visits');
-    renderDonut(SOURCES.map((s) => ({ label: s.label, value: Math.round(visitTotal * s.share / 100), colorVar: s.c })), 'بازدید', {
+    renderDonut(SOURCES.map((s, i) => ({ label: s.label, value: Math.round(visitTotal * s.share / 100), colorVar: '--brand', alpha: [1, .84, .66, .48, .32][i] || .8 })), 'بازدید', {
       holder: 'srcDonut', legend: 'srcDonutLegend', val: 'srcDonutVal', lbl: 'srcDonutLbl',
     });
   }
@@ -249,9 +249,9 @@ const TOP_PAGES = [
 ];
 // سهم هر منبع ورود از هر صفحه فرود (درصد از کل بازدید؛ جمع هر ردیف با SOURCES یکی است)
 const FLOW_PAGES = [
-  { label: 'صفحه محصول', c: 'var(--c1)' },
-  { label: 'وبلاگ', c: 'var(--c6)' },
-  { label: 'صفحه اصلی', c: 'var(--c3)' },
+  { label: 'صفحه محصول', c: 'var(--brand-text)' },
+  { label: 'وبلاگ', c: 'var(--brand-text)' },
+  { label: 'صفحه اصلی', c: 'var(--brand-text)' },
 ];
 const FLOW_MATRIX = [[18, 20, 6], [10, 3, 14], [9, 4, 3], [6, 1, 1], [3, 1, 1]];
 const flowData = (visits, conv) => {
@@ -267,7 +267,7 @@ const flowData = (visits, conv) => {
     cols: [
       SOURCES.map((s) => ({ label: s.label, v: s.share, c: s.c })),
       FLOW_PAGES.map((p, j) => ({ ...p, v: landing[j] })),
-      [{ label: 'خرید', v: conv, c: 'var(--c2)' }, { label: 'سبد رهاشده', v: total(cart), c: 'var(--c4)' }, { label: 'خروج بدون خرید', v: total(leave), c: 'var(--c8)' }],
+      [{ label: 'خرید', v: conv, c: 'var(--brand)' }, { label: 'سبد رهاشده', v: total(cart), c: 'var(--c2)' }, { label: 'خروج بدون خرید', v: total(leave), c: 'var(--c4)' }],
     ],
   };
 };
@@ -280,10 +280,10 @@ renderers.analytics = () => {
   const visits = sum(cur, 'visits'), views = sum(cur, 'views');
   const rnd = mulberry(days);
   const statData = [
-    { icon: 'eye', c: '--c1', label: 'میانگین بازدید روزانه', val: fmtN(visits / days) },
-    { icon: 'clock', c: '--c2', label: 'میانگین زمان حضور', val: toFa('2:' + pad(38 + Math.round(rnd() * 16))) },
-    { icon: 'down', c: '--c5', label: 'نرخ پرش', val: toFa((36 + rnd() * 5).toFixed(1).replace('.', '٫')) + '٪' },
-    { icon: 'file', c: '--c4', label: 'صفحه در هر بازدید', val: toFa((views / visits).toFixed(2).replace('.', '٫')) },
+    { icon: 'eye', c: '--brand-text', label: 'میانگین بازدید روزانه', val: fmtN(visits / days) },
+    { icon: 'clock', c: '--brand-text', label: 'میانگین زمان حضور', val: toFa('2:' + pad(38 + Math.round(rnd() * 16))) },
+    { icon: 'down', c: '--brand-text', label: 'نرخ پرش', val: toFa((36 + rnd() * 5).toFixed(1).replace('.', '٫')) + '٪' },
+    { icon: 'file', c: '--brand-text', label: 'صفحه در هر بازدید', val: toFa((views / visits).toFixed(2).replace('.', '٫')) },
   ];
   $('anStats').replaceChildren(...statData.map((s) =>
     el('div', { class: 'card kpi stat-mini', style: '--k:var(' + s.c + ')' },
@@ -296,8 +296,8 @@ renderers.analytics = () => {
     trackChart(viewsChart);
   }
   viewsChart.setData(cur.map((d) => fmtDate(d.date)), [
-    { key: 'views', label: 'بازدید صفحه', colorVar: '--c6', data: cur.map((d) => d.views) },
-    { key: 'visitors', label: 'بازدیدکننده یکتا', colorVar: '--c2', data: cur.map((d) => d.visitors) },
+    { key: 'views', label: 'بازدید صفحه', colorVar: '--brand', data: cur.map((d) => d.views) },
+    { key: 'visitors', label: 'بازدیدکننده یکتا', colorVar: '--brand', data: cur.map((d) => d.visitors), dashed: true },
   ], { fullLabels: cur.map((d) => fmtDateFull(d.date)), bands: fridays(cur) });
 
   if (!flowChart || flowChart.dead) { flowChart = new FlowChart($('flowChart')); trackChart(flowChart); }
@@ -315,7 +315,7 @@ renderers.analytics = () => {
   $('topPagesList').replaceChildren(...TOP_PAGES.map((p, i) => {
     const v = Math.round(views * p.share);
     const meter = meterBar(p.share / TOP_PAGES[0].share * 100);
-    return el('div', { class: 'src-row', style: '--sc:' + ['var(--c1)', 'var(--c2)', 'var(--c6)', 'var(--c3)', 'var(--c4)', 'var(--c7)'][i] },
+    return el('div', { class: 'src-row', style: '--sc:var(--brand-text)' },
       el('div', { class: 'src-top' },
         el('span', { style: 'font-weight:600' }, p.title),
         el('small', { style: 'direction:ltr' }, p.path),
@@ -489,7 +489,7 @@ const openPostEditor = (id) => {
     const firstPublish = data.status === 'published' && (!p || p.status !== 'published');
     if (p) {
       Object.assign(p, data);
-      logActivity('edit', 'var(--c1)', 'نوشته <b>«' + esc(p.title.slice(0, 30)) + '»</b> ویرایش شد');
+      logActivity('edit', 'var(--brand-text)', 'نوشته <b>«' + esc(p.title.slice(0, 30)) + '»</b> ویرایش شد');
       toast('تغییرات نوشته ذخیره شد');
     } else {
       DB.posts.unshift({ id: uid(), ...data, author: profile().name, views: 0, date: new Date().toISOString() });

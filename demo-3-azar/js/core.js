@@ -266,11 +266,11 @@ const seedData = () => {
     { id: 'n5', type: 'zap', title: 'رکورد بازدید روزانه شکسته شد', sub: 'بیش از ۱٬۹۰۰ بازدید در یک روز', date: ago(2, 21), read: true, route: 'analytics' },
   ];
   const activity = [
-    { icon: 'cart', c: 'var(--c2)', html: 'سفارش <b>#۱۰۵۱</b> به وضعیت «در حال پردازش» رفت', date: ago(0, 9) },
-    { icon: 'msg', c: 'var(--c4)', html: '<b>رضا قاسمی</b> دیدگاه جدیدی ثبت کرد', date: ago(0, 10) },
-    { icon: 'file', c: 'var(--c1)', html: '<b>سارا محمدی</b> پیش‌نویس «گزارش نیمه اول» را فرستاد', date: ago(1, 10) },
-    { icon: 'users', c: 'var(--c3)', html: '<b>فاطمه رستمی</b> پنجمین خرید خود را انجام داد', date: ago(1, 16) },
-    { icon: 'zap', c: 'var(--c6)', html: 'کمپین «تخفیف آخر هفته» فعال شد', date: ago(2, 8) },
+    { icon: 'cart', c: 'var(--brand-text)', html: 'سفارش <b>#۱۰۵۱</b> به وضعیت «در حال پردازش» رفت', date: ago(0, 9) },
+    { icon: 'msg', c: 'var(--brand-text)', html: '<b>رضا قاسمی</b> دیدگاه جدیدی ثبت کرد', date: ago(0, 10) },
+    { icon: 'file', c: 'var(--brand-text)', html: '<b>سارا محمدی</b> پیش‌نویس «گزارش نیمه اول» را فرستاد', date: ago(1, 10) },
+    { icon: 'users', c: 'var(--brand-text)', html: '<b>فاطمه رستمی</b> پنجمین خرید خود را انجام داد', date: ago(1, 16) },
+    { icon: 'zap', c: 'var(--brand-text)', html: 'کمپین «تخفیف آخر هفته» فعال شد', date: ago(2, 8) },
   ];
   return {
     seeded: true, posts, users, orders, comments, notifications, activity,
@@ -608,7 +608,7 @@ const applyTheme = (t) => {
 const switchTheme = (t, node) => { if (t !== UI.theme) circleReveal(node, () => applyTheme(t)); };
 
 /* ---------- اعلان‌ها ---------- */
-const NOTIF_TONE = { cart: 'var(--c2)', msg: 'var(--c4)', file: 'var(--c1)', users: 'var(--c3)', zap: 'var(--c6)' };
+const NOTIF_TONE = { cart: 'var(--brand-text)', msg: 'var(--brand-text)', file: 'var(--brand-text)', users: 'var(--brand-text)', zap: 'var(--brand-text)' };
 const renderBell = () => {
   const badge = $('bellBadge');
   if (!badge) return;

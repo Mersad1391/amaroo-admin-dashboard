@@ -27,7 +27,7 @@ html[data-skin="azar"][data-theme="light"] {
   --border: #e9e2d3; --border-strong: #d9d0bf;
   --text: #241f16; --text-2: #6f6450; --text-3: #a0967d;
   --brand: #c08a31; --brand-2: #e2b15e; --brand-soft: #f8ecd8; --brand-text: #a87424; --on-brand: #241604;
-  --c1: #c08a31; --c2: #e2b15e; --c3: #0f9d63; --c4: #e08b2c; --c5: #dc3f5e; --c6: #b3392c; --c7: #0891b2; --c8: #a79f8d;
+  --c1: #c08a31; --c2: #e2b15e; --c3: #9a6d24; --c4: #d9a75b; --c5: #7a5a1f; --c6: #c9973f; --c7: #e2b15e; --c8: #a79f8d;
   --ok: #0f9d63; --ok-soft: #dff5e7; --warn: #b45309; --warn-soft: #fdf0d5;
   --danger: #dc3f5e; --danger-soft: #ffe2e7; --info: #1d4ed8; --info-soft: #dbeafe;
   --violet: #c08a31; --violet-soft: #f8ecd8;
@@ -48,7 +48,7 @@ html[data-skin="azar"][data-theme="dark"] {
   --border: rgba(255, 255, 255, .07); --border-strong: rgba(255, 255, 255, .13);
   --text: #f5f1e8; --text-2: #a9a49a; --text-3: #6e6b63;
   --brand: #e2b15e; --brand-2: #f0cf8b; --brand-soft: rgba(226, 177, 94, .13); --brand-text: #f0cf8b; --on-brand: #221604;
-  --c1: #e2b15e; --c2: #f0cf8b; --c3: #4ade80; --c4: #f4b860; --c5: #fb7185; --c6: #f0a05e; --c7: #38bdf8; --c8: #7c8598;
+  --c1: #e2b15e; --c2: #f0cf8b; --c3: #d2a341; --c4: #ffd98a; --c5: #c99335; --c6: #e8c267; --c7: #f0cf8b; --c8: #7c8598;
   --ok: #4ade80; --ok-soft: rgba(74, 222, 128, .13); --warn: #fbbf24; --warn-soft: rgba(251, 191, 36, .13);
   --danger: #fb7185; --danger-soft: rgba(251, 113, 133, .14); --info: #60a5fa; --info-soft: rgba(96, 165, 250, .13);
   --violet: #f0cf8b; --violet-soft: rgba(240, 207, 139, .12);
@@ -64,23 +64,23 @@ html[data-skin="azar"][data-theme="dark"] {
 
 /* ---------- ۳) شش تم رنگی ---------- */
 /* طلایی (پیش‌فرض) */
-html[data-skin="azar"][data-accent="gold"] { --brand: #e2b15e; --brand-2: #f0cf8b; --brand-soft: rgba(226, 177, 94, .13); --brand-text: #f0cf8b; --c1: #e2b15e; --c2: #f0cf8b; --sb-acc: #e2b15e; }
-html[data-skin="azar"][data-theme="light"][data-accent="gold"] { --brand: #c08a31; --brand-2: #e2b15e; --brand-soft: #f8ecd8; --brand-text: #a87424; --c1: #c08a31; --c2: #e2b15e; --sb-acc: #c08a31; }
+html[data-skin="azar"][data-accent="gold"] { --brand: #e2b15e; --brand-2: #f0cf8b; --brand-soft: rgba(226, 177, 94, .13); --brand-text: #f0cf8b; --c1: #e2b15e; --c2: #f0cf8b; --c3: #d2a341; --c4: #ffd98a; --c5: #c99335; --c6: #e8c267; --c7: #f0cf8b; --sb-acc: #e2b15e; }
+html[data-skin="azar"][data-theme="light"][data-accent="gold"] { --brand: #c08a31; --brand-2: #e2b15e; --brand-soft: #f8ecd8; --brand-text: #a87424; --c1: #c08a31; --c2: #e2b15e; --c3: #9a6d24; --c4: #d9a75b; --c5: #7a5a1f; --c6: #c9973f; --c7: #e2b15e; --sb-acc: #c08a31; }
 /* فیروزه‌ای */
-html[data-skin="azar"][data-accent="teal"] { --brand: #2dd4bf; --brand-2: #38bdf8; --brand-soft: rgba(45, 212, 191, .16); --brand-text: #2dd4bf; --c1: #2dd4bf; --c2: #38bdf8; --sb-acc: #2dd4bf; }
-html[data-skin="azar"][data-theme="light"][data-accent="teal"] { --brand: #0e9488; --brand-2: #2dd4bf; --brand-soft: #d2f3ee; --brand-text: #0c7783; --c1: #0e9488; --c2: #2dd4bf; --sb-acc: #0e9488; }
+html[data-skin="azar"][data-accent="teal"] { --brand: #2dd4bf; --brand-2: #38bdf8; --brand-soft: rgba(45, 212, 191, .16); --brand-text: #2dd4bf; --c1: #2dd4bf; --c2: #5eead4; --c3: #0ea5a9; --c4: #99f6e4; --c5: #0d9488; --c6: #34d399; --c7: #2dd4bf; --sb-acc: #2dd4bf; }
+html[data-skin="azar"][data-theme="light"][data-accent="teal"] { --brand: #0e9488; --brand-2: #2dd4bf; --brand-soft: #d2f3ee; --brand-text: #0c7783; --c1: #0e9488; --c2: #2dd4bf; --c3: #0b6e6d; --c4: #5eead4; --c5: #083f40; --c6: #0e9488; --c7: #2dd4bf; --sb-acc: #0e9488; }
 /* نارنجی */
-html[data-skin="azar"][data-accent="orange"] { --brand: #fb923c; --brand-2: #f97316; --brand-soft: rgba(251, 146, 60, .16); --brand-text: #fb923c; --c1: #fb923c; --c2: #38bdf8; --sb-acc: #fb923c; }
-html[data-skin="azar"][data-theme="light"][data-accent="orange"] { --brand: #ea580c; --brand-2: #fb923c; --brand-soft: #fdebd3; --brand-text: #c2410c; --c1: #ea580c; --c2: #38bdf8; --sb-acc: #ea580c; }
+html[data-skin="azar"][data-accent="orange"] { --brand: #fb923c; --brand-2: #f97316; --brand-soft: rgba(251, 146, 60, .16); --brand-text: #fb923c; --c1: #fb923c; --c2: #fbbf24; --c3: #f97316; --c4: #fdba74; --c5: #ea580c; --c6: #fde68a; --c7: #fb923c; --sb-acc: #fb923c; }
+html[data-skin="azar"][data-theme="light"][data-accent="orange"] { --brand: #ea580c; --brand-2: #fb923c; --brand-soft: #fdebd3; --brand-text: #c2410c; --c1: #ea580c; --c2: #fb923c; --c3: #c2410c; --c4: #fdba74; --c5: #9a3412; --c6: #ea580c; --c7: #fb923c; --sb-acc: #ea580c; }
 /* سبز */
-html[data-skin="azar"][data-accent="green"] { --brand: #34d399; --brand-2: #2dd4bf; --brand-soft: rgba(52, 211, 153, .16); --brand-text: #34d399; --c1: #34d399; --c2: #2dd4bf; --sb-acc: #34d399; }
-html[data-skin="azar"][data-theme="light"][data-accent="green"] { --brand: #16a34a; --brand-2: #4ade80; --brand-soft: #ddf7e3; --brand-text: #15803d; --c1: #16a34a; --c2: #2dd4bf; --sb-acc: #16a34a; }
+html[data-skin="azar"][data-accent="green"] { --brand: #34d399; --brand-2: #2dd4bf; --brand-soft: rgba(52, 211, 153, .16); --brand-text: #34d399; --c1: #34d399; --c2: #6ee7b7; --c3: #15803d; --c4: #a7f3d0; --c5: #065f46; --c6: #4ade80; --c7: #34d399; --sb-acc: #34d399; }
+html[data-skin="azar"][data-theme="light"][data-accent="green"] { --brand: #16a34a; --brand-2: #4ade80; --brand-soft: #ddf7e3; --brand-text: #15803d; --c1: #16a34a; --c2: #4ade80; --c3: #14532d; --c4: #86efac; --c5: #052e16; --c6: #15803d; --c7: #4ade80; --sb-acc: #16a34a; }
 /* سرخ */
-html[data-skin="azar"][data-accent="rose"] { --brand: #fb7185; --brand-2: #f43f5e; --brand-soft: rgba(251, 113, 133, .16); --brand-text: #fb7185; --c1: #fb7185; --c2: #38bdf8; --sb-acc: #fb7185; }
-html[data-skin="azar"][data-theme="light"][data-accent="rose"] { --brand: #e11d48; --brand-2: #fb7185; --brand-soft: #fde3ea; --brand-text: #be123c; --c1: #e11d48; --c2: #38bdf8; --sb-acc: #e11d48; }
+html[data-skin="azar"][data-accent="rose"] { --brand: #fb7185; --brand-2: #f43f5e; --brand-soft: rgba(251, 113, 133, .16); --brand-text: #fb7185; --c1: #fb7185; --c2: #fda4af; --c3: #be123c; --c4: #fecdd3; --c5: #881337; --c6: #f43f5e; --c7: #fb7185; --sb-acc: #fb7185; }
+html[data-skin="azar"][data-theme="light"][data-accent="rose"] { --brand: #e11d48; --brand-2: #fb7185; --brand-soft: #fde3ea; --brand-text: #be123c; --c1: #e11d48; --c2: #fb7185; --c3: #9f1239; --c4: #fda4af; --c5: #4c0519; --c6: #e11d48; --c7: #fb7185; --sb-acc: #e11d48; }
 /* بنفش */
-html[data-skin="azar"][data-accent="purple"] { --brand: #a78bfa; --brand-2: #c084fc; --brand-soft: rgba(167, 139, 250, .17); --brand-text: #a78bfa; --c1: #a78bfa; --c2: #38bdf8; --sb-acc: #a78bfa; }
-html[data-skin="azar"][data-theme="light"][data-accent="purple"] { --brand: #7c3aed; --brand-2: #a78bfa; --brand-soft: #ede9fe; --brand-text: #6d28d9; --c1: #7c3aed; --c2: #38bdf8; --sb-acc: #7c3aed; }
+html[data-skin="azar"][data-accent="purple"] { --brand: #a78bfa; --brand-2: #c084fc; --brand-soft: rgba(167, 139, 250, .17); --brand-text: #a78bfa; --c1: #a78bfa; --c2: #c4b5fd; --c3: #7c3aed; --c4: #ddd6fe; --c5: #6d28d9; --c6: #c084fc; --c7: #a78bfa; --sb-acc: #a78bfa; }
+html[data-skin="azar"][data-theme="light"][data-accent="purple"] { --brand: #7c3aed; --brand-2: #a78bfa; --brand-soft: #ede9fe; --brand-text: #6d28d9; --c1: #7c3aed; --c2: #a78bfa; --c3: #5b21b6; --c4: #c4b5fd; --c5: #3b0764; --c6: #7c3aed; --c7: #a78bfa; --sb-acc: #7c3aed; }
 
 
 /* ---------- ۴) گوشه‌ها: نرم / تیز / گرد ---------- */

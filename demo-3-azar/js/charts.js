@@ -471,6 +471,18 @@ const renderGoal = () => {
 };
 
 /* ---------- دونات ---------- */
+// تبدیل رنگ (hex یا rgb) با شدّت شفافیت بالا
+const hexA = (color, alpha) => {
+  const c = String(color || '').trim();
+  if (c.startsWith('#')) {
+    const hex = c.slice(1);
+    const f = hex.length === 3 ? hex.split('').map((x) => x + x).join('') : hex;
+    const r = parseInt(f.slice(0, 2), 16), g = parseInt(f.slice(2, 4), 16), b = parseInt(f.slice(4, 6), 16);
+    return 'rgba(' + r + ',' + g + ',' + b + ',' + alpha + ')';
+  }
+  return c;
+};
+
 const renderDonut = (items, totalLabel, ids) => {
   const holder = $(ids && ids.holder ? ids.holder : 'deviceDonut');
   if (!holder) return;
@@ -495,7 +507,7 @@ const renderDonut = (items, totalLabel, ids) => {
     const len = Math.max(.5, frac * C - 16); // ۱۲ برای سر گرد خط و ۴ برای فاصله بین قطعه‌ها
     const c = document.createElementNS(NS, 'circle');
     c.setAttribute('cx', '60'); c.setAttribute('cy', '60'); c.setAttribute('r', String(R));
-    c.setAttribute('stroke', cssVar(it.colorVar));
+    c.setAttribute('stroke', it.alpha ? hexA(cssVar(it.colorVar), it.alpha) : cssVar(it.colorVar));
     c.style.setProperty('--d', i * 140 + 'ms');
     c.style.strokeDasharray = '0.01 ' + C;
     c.style.strokeDashoffset = String(-(acc * C + 8));
@@ -520,7 +532,7 @@ const renderDonut = (items, totalLabel, ids) => {
       onmouseenter: () => highlight(i), onmouseleave: () => highlight(null),
       onfocus: () => highlight(i), onblur: () => highlight(null),
     },
-      el('span', { class: 'dot', style: 'background:' + cssVar(it.colorVar) }),
+      el('span', { class: 'dot', style: 'background:' + (it.alpha ? hexA(cssVar(it.colorVar), it.alpha) : cssVar(it.colorVar)) }),
       el('span', {}, it.label),
       el('b', { class: 'num' }, toFa(Math.round(it.value / total * 100)) + '٪'))
   ));

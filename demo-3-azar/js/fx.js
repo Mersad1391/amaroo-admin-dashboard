@@ -184,7 +184,7 @@ const confetti = () => {
   document.body.append(cv);
   const ctx = cv.getContext('2d');
   cv.width = innerWidth; cv.height = innerHeight;
-  const colors = ['--brand', '--c2', '--c3', '--c5', '--c6'].map((v) => cssVar(v));
+  const colors = ['--brand', '--brand-2', '--sb-acc', '--brand', '--brand-2'].map((v) => cssVar(v));
   const parts = Array.from({ length: 170 }, (_, i) => {
     const fromRight = i % 2 === 1;
     return {
@@ -265,10 +265,10 @@ const PAGE_STATS = {
       const open = DB.orders.filter((o) => o.status === 'pending' || o.status === 'processing').length;
       const total = sum(sold, 'total');
       return [
-        { icon: 'wallet', c: '--c1', label: 'فروش (بدون لغوشده)', value: total, fmt: moneyShort, note: toFa(sold.length) + ' سفارش', p: share(sold.length, DB.orders.length) },
-        { icon: 'cart', c: '--c6', label: 'میانگین سبد خرید', value: sold.length ? total / sold.length : 0, fmt: moneyShort, note: 'برای هر سفارش', p: null },
-        { icon: 'clock', c: '--c2', label: 'در انتظار اقدام', value: open, fmt: fmtN, note: 'پرداخت یا ارسال', p: share(open, DB.orders.length) },
-        { icon: 'check', c: '--c3', label: 'نرخ تحویل', value: share(done, DB.orders.length), fmt: (v) => fmtPct(v, 0), note: toFa(done) + ' تحویل‌شده', p: share(done, DB.orders.length) },
+        { icon: 'wallet', c: '--brand-text', label: 'فروش (بدون لغوشده)', value: total, fmt: moneyShort, note: toFa(sold.length) + ' سفارش', p: share(sold.length, DB.orders.length) },
+        { icon: 'cart', c: '--brand-text', label: 'میانگین سبد خرید', value: sold.length ? total / sold.length : 0, fmt: moneyShort, note: 'برای هر سفارش', p: null },
+        { icon: 'clock', c: '--brand-text', label: 'در انتظار اقدام', value: open, fmt: fmtN, note: 'پرداخت یا ارسال', p: share(open, DB.orders.length) },
+        { icon: 'check', c: '--brand-text', label: 'نرخ تحویل', value: share(done, DB.orders.length), fmt: (v) => fmtPct(v, 0), note: toFa(done) + ' تحویل‌شده', p: share(done, DB.orders.length) },
       ];
     },
   },
@@ -279,10 +279,10 @@ const PAGE_STATS = {
       const count = (s) => DB.posts.filter((p) => p.status === s).length;
       const views = sum(DB.posts, 'views'), live = count('published');
       return [
-        { icon: 'file', c: '--c6', label: 'کل نوشته‌ها', value: all, fmt: fmtN, note: 'در همه دسته‌ها', p: null },
-        { icon: 'eye', c: '--c1', label: 'مجموع بازدید', value: views, fmt: fmtN, note: 'میانگین ' + fmtN(live ? views / live : 0) + ' برای هر نوشته', p: null },
-        { icon: 'check', c: '--c3', label: 'منتشرشده', value: live, fmt: fmtN, note: fmtPct(share(live, all), 0) + ' از کل', p: share(live, all) },
-        { icon: 'edit', c: '--c2', label: 'پیش‌نویس و بررسی', value: count('draft') + count('review'), fmt: fmtN, note: toFa(count('review')) + ' منتظر تأیید', p: share(count('draft') + count('review'), all) },
+        { icon: 'file', c: '--brand-text', label: 'کل نوشته‌ها', value: all, fmt: fmtN, note: 'در همه دسته‌ها', p: null },
+        { icon: 'eye', c: '--brand-text', label: 'مجموع بازدید', value: views, fmt: fmtN, note: 'میانگین ' + fmtN(live ? views / live : 0) + ' برای هر نوشته', p: null },
+        { icon: 'check', c: '--brand-text', label: 'منتشرشده', value: live, fmt: fmtN, note: fmtPct(share(live, all), 0) + ' از کل', p: share(live, all) },
+        { icon: 'edit', c: '--brand-text', label: 'پیش‌نویس و بررسی', value: count('draft') + count('review'), fmt: fmtN, note: toFa(count('review')) + ' منتظر تأیید', p: share(count('draft') + count('review'), all) },
       ];
     },
   },
@@ -292,10 +292,10 @@ const PAGE_STATS = {
       const all = DB.comments.length;
       const count = (s) => DB.comments.filter((c) => c.status === s).length;
       return [
-        { icon: 'msg', c: '--c6', label: 'کل دیدگاه‌ها', value: all, fmt: fmtN, note: 'روی همه نوشته‌ها', p: null },
-        { icon: 'clock', c: '--c2', label: 'در انتظار بررسی', value: count('pending'), fmt: fmtN, note: 'منتظر اقدام شما', p: share(count('pending'), all) },
-        { icon: 'check', c: '--c3', label: 'تأییدشده', value: count('approved'), fmt: fmtN, note: fmtPct(share(count('approved'), all), 0) + ' از کل', p: share(count('approved'), all) },
-        { icon: 'ban', c: '--c5', label: 'اسپم', value: count('spam'), fmt: fmtN, note: fmtPct(share(count('spam'), all), 0) + ' از کل', p: share(count('spam'), all) },
+        { icon: 'msg', c: '--brand-text', label: 'کل دیدگاه‌ها', value: all, fmt: fmtN, note: 'روی همه نوشته‌ها', p: null },
+        { icon: 'clock', c: '--brand-text', label: 'در انتظار بررسی', value: count('pending'), fmt: fmtN, note: 'منتظر اقدام شما', p: share(count('pending'), all) },
+        { icon: 'check', c: '--brand-text', label: 'تأییدشده', value: count('approved'), fmt: fmtN, note: fmtPct(share(count('approved'), all), 0) + ' از کل', p: share(count('approved'), all) },
+        { icon: 'ban', c: '--brand-text', label: 'اسپم', value: count('spam'), fmt: fmtN, note: fmtPct(share(count('spam'), all), 0) + ' از کل', p: share(count('spam'), all) },
       ];
     },
   },
@@ -307,10 +307,10 @@ const PAGE_STATS = {
       const fresh = DB.users.filter((u) => Date.now() - new Date(u.joined).getTime() < 30 * 864e5).length;
       const team = DB.users.filter((u) => u.role !== 'customer').length;
       return [
-        { icon: 'users', c: '--c6', label: 'کل کاربران', value: all, fmt: fmtN, note: 'ثبت‌نام‌شده', p: null },
-        { icon: 'check', c: '--c3', label: 'فعال', value: active, fmt: fmtN, note: fmtPct(share(active, all), 0) + ' از کل', p: share(active, all) },
-        { icon: 'zap', c: '--c2', label: 'عضو تازه', value: fresh, fmt: fmtN, note: 'در ۳۰ روز اخیر', p: share(fresh, all) },
-        { icon: 'star', c: '--c1', label: 'تیم سایت', value: team, fmt: fmtN, note: 'مدیر و نویسنده', p: share(team, all) },
+        { icon: 'users', c: '--brand-text', label: 'کل کاربران', value: all, fmt: fmtN, note: 'ثبت‌نام‌شده', p: null },
+        { icon: 'check', c: '--brand-text', label: 'فعال', value: active, fmt: fmtN, note: fmtPct(share(active, all), 0) + ' از کل', p: share(active, all) },
+        { icon: 'zap', c: '--brand-text', label: 'عضو تازه', value: fresh, fmt: fmtN, note: 'در ۳۰ روز اخیر', p: share(fresh, all) },
+        { icon: 'star', c: '--brand-text', label: 'تیم سایت', value: team, fmt: fmtN, note: 'مدیر و نویسنده', p: share(team, all) },
       ];
     },
   },
