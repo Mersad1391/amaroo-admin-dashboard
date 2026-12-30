@@ -3,7 +3,7 @@
 /* استایل خطوط نمودار بر اساس پوسته (همه‌ی پوسته‌ها همین کد را دارند) */
 const SKIN_ID = document.documentElement.dataset.skin || '';
 const LINE_W = SKIN_ID === 'noor' ? 3 : SKIN_ID === 'sepidar' ? 3.4 : 2.6;
-const NO_GLOW = SKIN_ID === 'noor' || SKIN_ID === 'azar';
+const NO_GLOW = SKIN_ID === 'noor';
 const POINTS = SKIN_ID === 'noor' || SKIN_ID === 'sepidar';
 
 /* =========================================================
@@ -213,13 +213,13 @@ class AreaChart {
       ctx.lineJoin = 'round'; ctx.lineCap = 'round';
       if (!s.dashed) {
         const grad = ctx.createLinearGradient(0, t, 0, base);
-        grad.addColorStop(0, this.alpha(s.rgb, .34));
-        grad.addColorStop(.6, this.alpha(s.rgb, .08));
+        grad.addColorStop(0, this.alpha(s.rgb, .42));
+        grad.addColorStop(.55, this.alpha(s.rgb, .11));
         grad.addColorStop(1, this.alpha(s.rgb, 0));
         ctx.beginPath(); curve(ctx, pts);
         ctx.lineTo(pts[pts.length - 1].x, base); ctx.lineTo(pts[0].x, base); ctx.closePath();
         ctx.fillStyle = grad; ctx.fill();
-        ctx.shadowColor = NO_GLOW ? 'transparent' : this.alpha(s.rgb, .5); ctx.shadowBlur = NO_GLOW ? 0 : 14; ctx.shadowOffsetY = NO_GLOW ? 0 : 5;
+        ctx.shadowColor = NO_GLOW ? 'transparent' : this.alpha(s.rgb, .42); ctx.shadowBlur = NO_GLOW ? 0 : 16; ctx.shadowOffsetY = NO_GLOW ? 0 : 6;
       } else ctx.setLineDash([5, 6]);
       ctx.beginPath(); curve(ctx, pts);
       ctx.strokeStyle = s.rgb; ctx.lineWidth = s.dashed ? 1.6 : LINE_W; ctx.stroke();
@@ -484,6 +484,12 @@ const renderDonut = (items, totalLabel, ids) => {
   const svgEl = document.createElementNS(NS, 'svg');
   svgEl.setAttribute('viewBox', '0 0 120 120');
   let acc = 0;
+  // حلقه‌ی پس‌زمینه‌ی دونات (مرئی ولی خیلی کم‌رنگ)
+  const track = document.createElementNS(NS, 'circle');
+  track.setAttribute('cx', '60'); track.setAttribute('cy', '60'); track.setAttribute('r', String(R));
+  track.style.fill = 'none'; track.style.stroke = cssVar('--surface-3', holder); track.style.strokeWidth = '13';
+  track.style.opacity = '.85';
+  svgEl.append(track);
   const circles = items.map((it, i) => {
     const frac = it.value / total;
     const len = Math.max(.5, frac * C - 16); // ۱۲ برای سر گرد خط و ۴ برای فاصله بین قطعه‌ها

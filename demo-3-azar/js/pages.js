@@ -118,21 +118,33 @@ const statCard = ({ icon, label, value, fmt, note }) => {
 };
 
 /* ---------- هیرو: فروش کل + نمودار طلایی ---------- */
+const smoothPath = (pts) => {
+  let d = 'M' + pts[0][0].toFixed(1) + ' ' + pts[0][1].toFixed(1);
+  for (let i = 1; i < pts.length; i++) {
+    const mx = ((pts[i - 1][0] + pts[i][0]) / 2).toFixed(1);
+    d += ' C' + mx + ' ' + pts[i - 1][1].toFixed(1) + ' ' + mx + ' ' + pts[i][1].toFixed(1) + ' ' + pts[i][0].toFixed(1) + ' ' + pts[i][1].toFixed(1);
+  }
+  return d;
+};
+
 const dashHeroSpark = (cur) => {
   const box = $('heroChart');
   if (!box) return;
   const vals = cur.map((d) => d.revenue);
   if (vals.length < 2) { box.innerHTML = ''; return; }
   const max = Math.max(...vals), min = Math.min(...vals);
-  const n = vals.length, W = 320, H = 92, pad = 3;
-  const pts = vals.map((v, i) => [pad + (i / (n - 1)) * (W - pad * 2), H - 10 - ((v - min) / Math.max(1, max - min)) * (H - 30)]);
-  const line = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
+  const n = vals.length, W = 320, H = 100, pad = 4;
+  const pts = vals.map((v, i) => [pad + (i / (n - 1)) * (W - pad * 2), H - 12 - ((v - min) / Math.max(1, max - min)) * (H - 34)]);
+  const line = smoothPath(pts);
   const area = line + ' L' + (W - pad).toFixed(1) + ' ' + (H - 2).toFixed(1) + ' L' + pad.toFixed(1) + ' ' + (H - 2).toFixed(1) + ' Z';
+  const last = pts[pts.length - 1];
   box.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true">'
-    + '<defs><linearGradient id="dashHeroFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" class="dash-hero-stop-1"/><stop offset="100%" class="dash-hero-stop-2"/></linearGradient></defs>'
+    + '<defs><linearGradient id="dashHeroFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" class="dash-hero-stop-1"/><stop offset="55%" class="dash-hero-stop-mid"/><stop offset="100%" class="dash-hero-stop-2"/></linearGradient></defs>'
+    + '<line class="dash-hero-base" x1="' + pad + '" y1="' + (H - 2) + '" x2="' + (W - pad) + '" y2="' + (H - 2) + '"/>'
     + '<path class="dash-hero-area" d="' + area + '"/>'
     + '<path class="dash-hero-line" d="' + line + '"/>'
-    + '<circle class="dash-hero-dot" cx="' + pts[pts.length - 1][0].toFixed(1) + '" cy="' + pts[pts.length - 1][1].toFixed(1) + '" r="4.5"/>'
+    + '<circle class="dash-hero-halo" cx="' + last[0].toFixed(1) + '" cy="' + last[1].toFixed(1) + '" r="10"/>'
+    + '<circle class="dash-hero-dot" cx="' + last[0].toFixed(1) + '" cy="' + last[1].toFixed(1) + '" r="4.5"/>'
     + '</svg>';
 };
 
