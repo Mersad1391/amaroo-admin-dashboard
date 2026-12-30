@@ -168,8 +168,8 @@ html[data-skin="banafsheh"] .dot-badge { box-shadow: 0 0 0 2px #fff; }
 html[data-skin="banafsheh"] body[data-page="overview"] {
   color-scheme: dark;
   --bg: #0d1526; --surface: #16203a; --surface-2: #1c2947; --surface-3: #243454;
-  --border: #223152; --border-strong: #2e3e63;
-  --text: #edf1f9; --text-2: #b9c4da; --text-3: #7f8db0;
+  --border: #2b3d61; --border-strong: #38527f;
+  --text: #f2f5fb; --text-2: #c3cddd; --text-3: #90a1c4;
   --brand: #2dd4bf; --brand-2: #14b8a6; --brand-soft: rgba(45, 212, 191, .16); --brand-text: #5eead4; --on-brand: #032621;
   --c1: #2dd4bf; --c2: #fbbf24; --c3: #38bdf8; --c4: #fb923c; --c5: #fb7185; --c6: #a78bfa; --c7: #fde047; --c8: #64748b;
   --ok: #34d399; --ok-soft: rgba(52, 211, 153, .15); --warn: #fbbf24; --warn-soft: rgba(251, 191, 36, .15);
@@ -382,3 +382,35 @@ html[data-skin="banafsheh"] body[data-page="overview"]::before {
   html[data-skin="banafsheh"] body[data-page="overview"] .fin-period button { flex: 1; padding: 7px 8px; }
   html[data-skin="banafsheh"] body[data-page="overview"] .btn-teal { order: 1; width: 100%; justify-content: center; }
 }
+
+/* ---------- تقویت کنتراست سایدبار و نمودارها (صفحه «نمای کلی») ---------- */
+html[data-skin="banafsheh"] body[data-page="overview"] .sb-brand { border-bottom: 1px solid rgba(255,255,255,.12); }
+html[data-skin="banafsheh"] body[data-page="overview"] .sb-brand-txt b { color: #ffffff; font-size: 1.16rem; text-shadow: 0 2px 14px rgba(45,212,191,.35); }
+html[data-skin="banafsheh"] body[data-page="overview"] .sb-brand-txt span { color: #8fd9ce; opacity: 1; font-weight: 700; }
+html[data-skin="banafsheh"] body[data-page="overview"] .sb-group { color: rgba(190, 214, 236, .62); font-size: .66rem; letter-spacing: .2em; }
+html[data-skin="banafsheh"] body[data-page="overview"] .sb-item { min-height: 48px; color: #c6cee1; background: rgba(255,255,255,.035); }
+html[data-skin="banafsheh"] body[data-page="overview"] .sb-item:hover { background: rgba(255,255,255,.1); color: #ffffff; }
+html[data-skin="banafsheh"] body[data-page="overview"] .sb-item.active {
+  background: linear-gradient(180deg, rgba(45,212,191,.22), rgba(45,212,191,.1));
+  box-shadow: inset 0 0 0 1px rgba(94,234,212,.45), inset 0 1px 0 rgba(255,255,255,.12); color: #ffffff; border-radius: 16px;
+}
+html[data-skin="banafsheh"] body[data-page="overview"] .sb-item.active::before {
+  content: ""; position: absolute; inset-inline-start: 0; top: 9px; bottom: 9px; width: 4px; border-radius: 4px;
+  background: linear-gradient(180deg, #5eead4, #2dd4bf); box-shadow: 0 0 12px rgba(45,212,191,.8);
+}
+html[data-skin="banafsheh"] body[data-page="overview"] .sb-item.active > span:first-of-type { color: #5eead4; opacity: 1; }
+html[data-skin="banafsheh"] body[data-page="overview"] .sb-user .avatar-img { box-shadow: 0 0 0 2px rgba(94,234,212,.5); }
+html[data-skin="banafsheh"] body[data-page="overview"] .sb-user { background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.14); }
+html[data-skin="banafsheh"] body[data-page="overview"] .sb-user-txt b { color: #ffffff; font-size: .92rem; }
+html[data-skin="banafsheh"] body[data-page="overview"] .sb-user-txt span { color: #b6c4dc; opacity: 1; }
+html[data-skin="banafsheh"] body[data-page="overview"] .sb-cta { border-color: rgba(94,234,212,.45); }
+html[data-skin="banafsheh"] body[data-page="overview"] .sb-cta b { color: #eafffa; }
+html[data-skin="banafsheh"] body[data-page="overview"] .fin-chart-card .chart-box { min-height: 240px; }
+html[data-skin="banafsheh"] body[data-page="overview"] .chart-stats > div { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 9px 11px; }
+html[data-skin="banafsheh"] body[data-page="overview"] .chart-stats b { color: var(--text); font-size: 1.12rem; }
+html[data-skin="banafsheh"] body[data-page="overview"] .donut { width: 196px; height: 196px; }
+html[data-skin="banafsheh"] body[data-page="overview"] .d-legend { gap: 10px; }
+html[data-skin="banafsheh"] body[data-page="overview"] .d-legend button { background: var(--surface-2); border: 1px solid var(--border); border-radius: 13px; padding: 9px 11px; font-weight: 700; }
+html[data-skin="banafsheh"] body[data-page="overview"] .d-legend button:hover,
+html[data-skin="banafsheh"] body[data-page="overview"] .d-legend button.hot { border-color: var(--border-strong); background: var(--surface-3); }
+html[data-skin="banafsheh"] body[data-page="overview"] .donut-center b { font-size: 1.5rem; }
