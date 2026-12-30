@@ -39,12 +39,35 @@
   <section class="page" id="page-overview">
 
     <!-- ===== هیرو: امروز در یک نگاه ===== -->
-    <div class="hero ink">
+    <div class="hero">
       <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+      <svg class="hero-decor" viewBox="0 0 800 240" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <g fill="none" stroke="#ffffff" stroke-opacity=".16" stroke-width="1.4">
+          <path d="M32 74 150 36 268 96 396 44 528 104 656 52 792 112"/>
+          <path d="M24 172 148 202 292 158 428 208 560 162 700 214"/>
+          <path d="M150 36 148 202M396 44 428 208M656 52 700 214"/>
+        </g>
+        <g fill="#ffffff" fill-opacity=".55">
+          <circle cx="32" cy="74" r="3"/><circle cx="150" cy="36" r="2.6"/><circle cx="268" cy="96" r="2.4"/>
+          <circle cx="528" cy="104" r="2.6"/><circle cx="656" cy="52" r="2.6"/><circle cx="292" cy="158" r="2.4"/>
+          <circle cx="560" cy="162" r="2.6"/><circle cx="24" cy="172" r="2.4"/><circle cx="148" cy="202" r="2.4"/>
+        </g>
+        <g fill="#d8b4fe" fill-opacity=".9">
+          <circle cx="396" cy="44" r="3.6"/><circle cx="428" cy="208" r="3.2"/><circle cx="700" cy="214" r="3.2"/>
+          <circle cx="792" cy="112" r="3"/>
+        </g>
+      </svg>
+      <div class="hero-top">
+        <span class="hero-date" id="todayDate"></span>
+        <div class="hero-live">
+          <span class="pulse" aria-hidden="true"></span>
+          <span class="odo" id="heroLive" role="img"></span>
+          <span>نفر همین حالا در سایت‌اند</span>
+        </div>
+      </div>
       <div class="hero-grid">
-        <div>
-          <p class="hero-date" id="todayDate"></p>
-          <h2 class="hero-title" id="todayHello">سلام، سارا</h2>
+        <div class="hero-intro">
+          <h2 class="hero-title" id="todayHello">شب بخیر، سارا</h2>
           <p class="hero-sub" id="heroType">امروز سایت شما این‌طور پیش می‌رود</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="posts.html?focus=new">
@@ -57,15 +80,10 @@
           <div class="today-stats" id="todayStats"></div>
         </div>
         <div class="hero-chart">
-          <div class="hero-live">
-            <span class="pulse" aria-hidden="true"></span>
-            <span class="odo" id="heroLive" role="img"></span>
-            <span>نفر همین حالا در سایت‌اند</span>
-          </div>
           <div class="hours"><div class="hours-row" id="todayHours"></div></div>
           <div class="hours-x" id="todayHoursX" aria-hidden="true"></div>
           <p class="today-foot" id="todayForecast"></p>
-          <p class="today-foot">عددها تا این ساعت‌اند و با همین روز در هفته قبل مقایسه می‌شوند.</p>
+          <p class="today-foot dim">عددها تا این ساعت‌اند و با همین روز هفته‌ی قبل مقایسه می‌شوند.</p>
         </div>
       </div>
       <div class="ticker">
