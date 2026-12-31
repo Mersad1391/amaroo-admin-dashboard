@@ -295,7 +295,7 @@ const saveDB = () => {
 };
 saveDB();
 
-const UI = Object.assign({ theme: document.documentElement.getAttribute('data-theme') || 'light', collapsed: false }, storage.get(KEYS.ui, {}));
+const UI = Object.assign({ theme: document.documentElement.getAttribute('data-theme') || 'dark', collapsed: false }, storage.get(KEYS.ui, {}));
 const saveUI = () => storage.set(KEYS.ui, UI);
 
 /* ---------- وضعیت هر صفحه ---------- */
@@ -560,13 +560,15 @@ const refreshPage = () => {
 };
 
 /* ---------- تم‌های رنگی قالب ---------- */
+/* سپیدار تیره‌محور است: هر شش رنگ نسخه‌ی تیره‌ی کامل دارند و انتخاب رنگ
+   پوسته‌ی روشن/تیره‌ی جاری را تغییر نمی‌دهد (با دکمه‌ی پوسته عوض می‌شود) */
 const ACCENTS = [
-  { id: 'teal', label: 'فیروزه‌ای', mode: 'light', d1: '#0e9aa0', d2: '#0b7f83' },
-  { id: 'orange', label: 'نارنجی', mode: 'dark', d1: '#fb923c', d2: '#c2410c' },
-  { id: 'purple', label: 'بنفش', mode: 'dark', d1: '#a78bfa', d2: '#6d28d9' },
-  { id: 'blue', label: 'آبی', mode: 'light', d1: '#60a5fa', d2: '#1d4ed8' },
-  { id: 'green', label: 'سبز', mode: 'dark', d1: '#e3b23c', d2: '#b8862b' },
-  { id: 'rose', label: 'سرخ', mode: 'dark', d1: '#fb7185', d2: '#be123c' },
+  { id: 'teal', label: 'فیروزه‌ای', mode: 'dark', d1: '#2dd4bf', d2: '#0d9488' },
+  { id: 'orange', label: 'نارنجی', mode: 'dark', d1: '#fb923c', d2: '#ea580c' },
+  { id: 'purple', label: 'بنفش', mode: 'dark', d1: '#a78bfa', d2: '#7c3aed' },
+  { id: 'blue', label: 'آبی', mode: 'dark', d1: '#60a5fa', d2: '#2563eb' },
+  { id: 'green', label: 'سبز و طلایی', mode: 'dark', d1: '#e3b23c', d2: '#b8862b' },
+  { id: 'rose', label: 'سرخ', mode: 'dark', d1: '#fb7185', d2: '#e11d48' },
 ];
 const currentAccent = () => ACCENTS.find((a) => a.id === UI.accent) || ACCENTS.find((a) => a.id === document.documentElement.getAttribute('data-accent')) || ACCENTS[0];
 
@@ -593,12 +595,11 @@ const circleReveal = (node, change) => {
   vt.finished.finally(() => root.classList.remove('vt-off'));
 };
 
-// اعمال تم رنگی؛ هر تم پوسته روشن/تیره پیشنهادی خودش را هم دارد
+// اعمال تم رنگی؛ فقط رنگ عوض می‌شود و پوسته‌ی روشن/تیره‌ی جاری دست‌نخورده می‌ماند
 const applyAccent = (id) => {
-  const a = ACCENTS.find((x) => x.id === id) || ACCENTS[0];
-  UI.accent = a.id; UI.theme = a.mode; saveUI();
+  const a = ACCENTS.find((x) => x.id === id) || ACCENTS[4];
+  UI.accent = a.id; saveUI();
   document.documentElement.setAttribute('data-accent', a.id);
-  document.documentElement.setAttribute('data-theme', a.mode);
   markChoices();
   refreshPage();
 };

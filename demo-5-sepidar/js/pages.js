@@ -285,7 +285,7 @@ renderers.analytics = () => {
   const maxRev = Math.max(...week.map((d) => d.revenue));
   renderBars(week.map((d) => ({
     label: jFmt(new Date(d.date), { weekday: 'long', day: 'numeric', month: 'long' }),
-    short: jFmt(new Date(d.date), { weekday: 'short' }),
+    short: ['یک', 'دو', 'سه', 'چه', 'پن', 'جم', 'شن'][new Date(d.date + 'T12:00').getDay()],
     value: d.revenue, hot: d.revenue === maxRev,
   })));
 

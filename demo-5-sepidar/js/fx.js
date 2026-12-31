@@ -52,7 +52,7 @@ const openCustomizer = () => {
   ], [
     el('button', {
       type: 'button', class: 'btn btn-ghost',
-      onclick: () => { Object.keys(LOOKS).forEach((k) => delete UI[k]); saveUI(); applyLooks(); applyAccent('teal'); openCustomizer(); },
+      onclick: () => { Object.keys(LOOKS).forEach((k) => delete UI[k]); saveUI(); applyLooks(); applyAccent('green'); if (UI.theme !== 'dark') applyTheme('dark'); openCustomizer(); },
     }, 'بازنشانی'),
     el('button', { type: 'button', class: 'btn btn-primary', onclick: closeDrawer }, 'تمام'),
   ]);
@@ -99,7 +99,7 @@ const commands = () => [
   { group: 'اقدام‌ها', icon: 'palette', t: 'سفارشی‌سازی ظاهر', s: 'رنگ، منو و گوشه‌ها', run: openCustomizer },
   { group: 'اقدام‌ها', icon: 'eye', t: 'تغییر روشن یا تیره', s: 'پوسته داشبورد', run: () => switchTheme(UI.theme === 'dark' ? 'light' : 'dark', $('themeBtn')) },
   { group: 'اقدام‌ها', icon: 'star', t: 'امکانات و خرید قالب', s: 'آنچه در سپیدار هست', run: openOffer },
-  ...ACCENTS.map((a) => ({ group: 'رنگ قالب', icon: 'palette', t: 'تم ' + a.label, s: a.mode === 'dark' ? 'همراه با پوسته تیره' : 'همراه با پوسته روشن', run: () => switchAccent(a.id, $('themeBtn')) })),
+  ...ACCENTS.map((a) => ({ group: 'رنگ قالب', icon: 'palette', t: 'تم ' + a.label, s: 'رنگ برند با حفظ پوسته‌ی ' + (UI.theme === 'dark' ? 'تیره' : 'روشن'), run: () => switchAccent(a.id, $('themeBtn')) })),
 ];
 const dataItems = (q) => {
   const hit = (...texts) => texts.some((t) => norm(t).includes(q));

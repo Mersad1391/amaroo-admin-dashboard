@@ -1,59 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="آمارو، داشبورد مدیریت سایت">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="سپیدار، داشبورد مدیریت سایت">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0d2a32"/>
-      <stop offset="1" stop-color="#081114"/>
-    </linearGradient>
-    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#2fd0cf"/>
-      <stop offset="1" stop-color="#1fb2bb"/>
-    </linearGradient>
-    <linearGradient id="bar" x1="0" y1="1" x2="0" y2="0">
-      <stop offset="0" stop-color="#fbbf24"/>
-      <stop offset="1" stop-color="#fbbf24" stop-opacity=".35"/>
+      <stop offset="0" stop-color="#0f2a1e"/>
+      <stop offset="1" stop-color="#071510"/>
     </linearGradient>
   </defs>
-
   <rect width="1200" height="630" fill="url(#bg)"/>
-  <g opacity=".14" stroke="#ffffff" stroke-width="1">
-    <path d="M0 105h1200M0 210h1200M0 315h1200M0 420h1200M0 525h1200"/>
-    <path d="M150 0v630M300 0v630M450 0v630M600 0v630M750 0v630M900 0v630M1050 0v630"/>
-  </g>
-  <circle cx="1050" cy="90" r="260" fill="#2fd0cf" opacity=".14"/>
-  <circle cx="150" cy="600" r="220" fill="#fbbf24" opacity=".1"/>
-
-  <!-- کارت نمودار -->
-  <g transform="translate(700 150)">
-    <rect width="400" height="330" rx="26" fill="#0f1c21" stroke="#1e343b"/>
-    <g fill="url(#brand)">
-      <rect x="40" y="150" width="46" height="120" rx="10"/>
-      <rect x="108" y="110" width="46" height="160" rx="10"/>
-      <rect x="176" y="70" width="46" height="200" rx="10"/>
-    </g>
-    <rect x="244" y="100" width="46" height="170" rx="10" fill="url(#bar)"/>
-    <path d="M40 60C110 30 200 24 330 46" fill="none" stroke="#2fd0cf" stroke-width="5" stroke-linecap="round" opacity=".8"/>
-    <circle cx="330" cy="46" r="9" fill="#2fd0cf"/>
-    <circle cx="330" cy="46" r="18" fill="none" stroke="#2fd0cf" stroke-width="3" opacity=".5"/>
-  </g>
-
-  <!-- برند -->
-  <g transform="translate(90 150)">
-    <rect width="76" height="76" rx="22" fill="url(#brand)"/>
-    <path d="M20 52l14-18 11 10 19-24" fill="none" stroke="#081114" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="96" y="50" font-family="Tahoma, sans-serif" font-size="40" font-weight="bold" fill="#ffffff">آمارو</text>
-  </g>
-
-  <text x="90" y="310" font-family="Tahoma, sans-serif" font-size="64" font-weight="bold" fill="#ffffff">داشبورد مدیریت سایت</text>
-  <text x="90" y="375" font-family="Tahoma, sans-serif" font-size="30" fill="#b1c4c9">فارسی و راست‌چین · ۱۴ صفحه · نمودارهای تعاملی</text>
-
-  <g font-family="Tahoma, sans-serif" font-size="24" fill="#e7f2f2">
-    <rect x="90" y="430" width="230" height="52" rx="16" fill="#0f1c21" stroke="#1e343b"/>
-    <text x="205" y="464" text-anchor="middle">بدون فریم‌ورک</text>
-    <rect x="336" y="430" width="200" height="52" rx="16" fill="#0f1c21" stroke="#1e343b"/>
-    <text x="436" y="464" text-anchor="middle">۶ تم رنگی</text>
-    <rect x="552" y="430" width="228" height="52" rx="16" fill="#0f1c21" stroke="#1e343b"/>
-    <text x="666" y="464" text-anchor="middle">واکنش‌گرا و موبایل</text>
-  </g>
-
-  <text x="90" y="560" font-family="Tahoma, sans-serif" font-size="24" fill="#8399a0">ساخته‌شده با HTML، CSS و JavaScript خالص</text>
+  <rect x="70" y="120" width="1060" height="3" fill="#e3b23c"/>
+  <rect x="70" y="132" width="1060" height="1" fill="#e3b23c" opacity=".6"/>
+  <text x="600" y="330" text-anchor="middle" font-size="150" font-weight="900" fill="#f0c75e" font-family="Tahoma, Arial, sans-serif">سپیدار</text>
+  <text x="600" y="410" text-anchor="middle" font-size="44" fill="#f4ecd8" font-family="Tahoma, Arial, sans-serif">داشبورد مدیریت سایت</text>
+  <text x="600" y="490" text-anchor="middle" font-size="34" fill="#a7c1af" font-family="Tahoma, Arial, sans-serif">زمردی و طلایی، با نگاهی تحریریه‌ای</text>
+  <rect x="0" y="620" width="1200" height="10" fill="#e3b23c"/>
 </svg>

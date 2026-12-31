@@ -1,169 +1,358 @@
 /* =========================================================
-   سپیدار — پوسته‌ی تیره‌ی زمردی با طلایی برای هسته‌ی آمارو
-   باید بعد از style.css، extras.css و responsive.css بارگذار شود.
-   تفاوت ساختاری: نوار آمار یکپارچه با جداکننده، خط طلایی پیش از تیترها،
-   فونت لاله‌زار برای تیترها و اعداد، جدول‌های راه‌راه تیره.
+   سپیدار — «تحریریه‌ی زمردی»: زمردی عمیق با طلایی، کرم در پوسته‌ی روشن
+   هویت دمو: تیترها و اعداد با فونت لاله‌زار، گوشه‌های تیز و چاپی،
+   خط طلایی پیش از تیترها، نوار آمار یکپارچه، جدول‌های راه‌راه و
+   هیروی زمردی با شبکه‌ی طلایی. از نظر ساختار با بقیه دموها فرق دارد
+   (سربرگ روزنامه‌ای، کارت تخت با سایه‌ی سخت، دکمه‌های تیز) ولی
+   منطق و مارک‌آپ مشترک هسته دست‌نخورده می‌ماند.
+   هر شش رنگ در هر دو پوسته با انتخاب‌گر سه‌ویژگی تعریف شده‌اند
+   تا از بلاک‌های رنگی style.css (دو ویژگی) قوی‌تر باشند.
+   باید بعد از style.css، extras.css و responsive.css بارگذاری شود.
    ========================================================= */
+
+/* ---------- فونت‌های همراه دمو (وزیرمتن + لاله‌زار؛ بدون اینترنت) ---------- */
+@font-face {
+  font-family: 'Vazirmatn';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('../fonts/vazirmatn-arabic-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0, U+D, U+20, U+A0, U+60C-60D, U+610-612, U+615, U+61B, U+61F, U+621-63A, U+63D, U+640-658, U+65A-65B, U+660-671, U+674, U+679, U+67C, U+67E, U+681, U+685-686, U+688-689, U+691, U+693, U+695-696, U+698, U+69A, U+6A0-6A1, U+6A4, U+6A9-6AD, U+6AF, U+6B5, U+6BA, U+6BC-6BE, U+6C0-6C3, U+6C6-6D0, U+6D2-6D5, U+6DC-6DE, U+6E9, U+6F0-6F9, U+762-763, U+200C-200E, U+2010-2011, U+FB50-FB51, U+FB56-FB59, U+FB66-FB6D, U+FB7A-FB7D, U+FB88-FB95, U+FB9E-FB9F, U+FBA5, U+FBA7-FBB1, U+FBBF-FBC0, U+FBD3-FBDC, U+FBDE-FBDF, U+FBE2-FBE3, U+FBE8-FBE9, U+FBFC-FBFF, U+FD3E-FD3F, U+FDF2, U+FDFC, U+FE70-FE74, U+FE76-FEFC;
+}
+@font-face {
+  font-family: 'Vazirmatn';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('../fonts/vazirmatn-latin-ext-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0, U+D, U+20, U+A0, U+100-130, U+132-151, U+154-17F, U+18F, U+192, U+1A0-1A1, U+1AF-1B0, U+1F0, U+1FA-1FF, U+218-21B, U+237, U+259, U+2BC, U+2C7, U+2C9, U+2DD, U+2F3, U+300-301, U+303, U+309, U+323, U+2020, U+20A3-20A4, U+20A6-20AB, U+20B1, U+20B9-20BA, U+20BC-20BD, U+2113;
+}
+@font-face {
+  font-family: 'Vazirmatn';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('../fonts/vazirmatn-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0, U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+1FA-1FB, U+2BC, U+2C6, U+2DA, U+2DC, U+300-301, U+303, U+309, U+323, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+202F, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Lalezar';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('../fonts/lalezar-arabic-400-normal.woff2') format(woff2);
+  unicode-range: U+0, U+D, U+20, U+A0, U+601, U+603, U+60B-60C, U+615, U+61B, U+61F, U+621-63A, U+640-656, U+658, U+660-673, U+679, U+67E, U+686, U+688, U+691, U+698, U+6A1, U+6A4, U+6A9, U+6AF, U+6BA, U+6BE, U+6C0-6C3, U+6CC, U+6D2-6D4, U+6D6, U+6F0-6F9, U+FB51, U+FB57-FB59, U+FB67-FB69, U+FB6B-FB6D, U+FB7B-FB7D, U+FB89, U+FB8B, U+FB8D, U+FB8F-FB91, U+FB93-FB95, U+FB9F, U+FBA5, U+FBA7-FBA9, U+FBAB-FBAD, U+FBAF, U+FBB1-FBB9, U+FBBD-FBBE, U+FBF9-FBFA, U+FBFD-FBFF, U+FC02-FC04, U+FC08-FC0A, U+FC0E-FC10, U+FC12-FC14, U+FC1F, U+FC21, U+FC25, U+FC31-FC32, U+FC35-FC36, U+FC3D-FC3E, U+FC42-FC44, U+FC4E-FC50, U+FC58, U+FC64-FC6E, U+FC70-FC7C, U+FC7E, U+FC83-FC84, U+FC86-FC87, U+FC8A-FC8F, U+FC91-FC94, U+FC9A-FC9B, U+FC9F-FCA0, U+FCA4-FCA6, U+FCB0, U+FCB3, U+FCB7, U+FCCC, U+FCD5-FCD6, U+FCDD-FCEA, U+FCEE-FCF1, U+FCFB-FCFF, U+FD03, U+FD05-FD08, U+FD0C-FD10, U+FD17-FD1A, U+FD1F-FD20, U+FD22-FD24, U+FD28-FD2C, U+FD30-FD32, U+FD3E-FD3F, U+FDF2, U+FDFA, U+FDFC, U+FE82, U+FE84, U+FE86, U+FE88, U+FE8A-FE8C, U+FE8E, U+FE90-FE92, U+FE94, U+FE96-FE98, U+FE9A-FE9C, U+FE9E-FEA0, U+FEA2-FEA4, U+FEA6-FEA8, U+FEAA, U+FEAC, U+FEAE, U+FEB0, U+FEB2-FEB4, U+FEB6-FEB8, U+FEBA-FEBC, U+FEBE-FEC0, U+FEC2-FEC4, U+FEC6-FEC8, U+FECA-FECC, U+FECE-FED0, U+FED2-FED4, U+FED6-FED8, U+FEDA-FEDC, U+FEDE-FEE0, U+FEE2-FEE4, U+FEE6-FEE8, U+FEEA-FEEC, U+FEEE, U+FEF0, U+FEF2-FEFC;
+}
+@font-face {
+  font-family: 'Lalezar';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('../fonts/lalezar-latin-ext-400-normal.woff2') format(woff2);
+  unicode-range: U+0, U+D, U+20, U+A0, U+100-107, U+10A-113, U+116-11B, U+11E-123, U+126-12B, U+12E-130, U+136-137, U+139-13E, U+141-148, U+14A-14D, U+150-151, U+154-15B, U+15E-16B, U+16E-17E, U+189, U+1A0-1A1, U+1AF-1B0, U+1CD-1DC, U+1DE-1DF, U+1E6-1E7, U+1FE-1FF, U+218-21B, U+229-22B, U+243-244, U+24C, U+268, U+289, U+2C7, U+2DD, U+300-301, U+303-304, U+306-30C, U+31B, U+323, U+326-328, U+32D, U+1E04-1E05, U+1E0C-1E0F, U+1E12-1E13, U+1E24-1E25, U+1E2E-1E2F, U+1E36-1E37, U+1E3C-1E3F, U+1E44-1E47, U+1E4A-1E4D, U+1E50-1E53, U+1E62-1E63, U+1E6C-1E71, U+1E80-1E85, U+1E92-1E93, U+1EF2-1EF9, U+2020;
+}
+@font-face {
+  font-family: 'Lalezar';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('../fonts/lalezar-latin-400-normal.woff2') format(woff2);
+  unicode-range: U+0, U+D, U+20-7E, U+A0-A9, U+AB-AC, U+AE-B1, U+B4, U+B6-B8, U+BB, U+BF-FF, U+131, U+152-153, U+1D5-1D8, U+1DB-1DC, U+1DE-1DF, U+22A-22B, U+2C6, U+2DA, U+2DC, U+300-304, U+308-309, U+323, U+1E2E-1E2F, U+1E4C-1E4D, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2002, U+2009, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212;
+}
 
 /* ---------- توکن‌های مشترک ---------- */
 html[data-skin="sepidar"] {
   --display: 'Lalezar', 'Vazirmatn', system-ui, sans-serif;
-  --r-xl: 10px; --r-lg: 8px; --r-md: 7px; --r-sm: 6px; --sb-w: 252px;
-  --spring: cubic-bezier(.34, 1.45, .64, 1);
-  --scrim: rgba(2, 10, 7, .75);
+  --r-xl: 12px; --r-lg: 10px; --r-md: 8px; --r-sm: 6px; --sb-w: 256px;
+  --spring: cubic-bezier(.3, 1.3, .5, 1);
+  /* سایدبار در هر دو پوسته تیره می‌ماند؛ رنگش از --sb-bg* هر رنگ می‌آید */
+  --sb-text: #c3d8ca; --sb-text-strong: #f8f3e3;
+  --sb-hover: rgba(255, 255, 255, .07); --sb-line: rgba(255, 255, 255, .1);
+  --toast-bg: #0f2a1e; --toast-text: #f8f3e3;
+  --tip-bg: #0f2a1e; --tip-text: #f8f3e3;
+  scrollbar-color: var(--border-strong) transparent;
 }
-/* عرض ریل در حالت جمع‌شده (پس از توکن پوسته باید دوباره تعریف شود) */
-@media (min-width: 1025px) {
-  html[data-skin="sepidar"].sb-collapsed { --sb-w: 86px; }
-}
+/* شعاع گوشه از سفارشی‌سازی (با دو ویژگی تا توکن پوسته را ببرد) */
+html[data-skin="sepidar"][data-radius="sharp"] { --r-xl: 4px; --r-lg: 4px; --r-md: 3px; --r-sm: 2px; }
+html[data-skin="sepidar"][data-radius="round"] { --r-xl: 20px; --r-lg: 16px; --r-md: 12px; --r-sm: 9px; }
 
-/* ---------- پوسته‌ی تیره (هویت اصلی: زمردی عمیق با طلایی) ---------- */
+/* ---------- پوسته‌ی تیره: مشترک ---------- */
 html[data-skin="sepidar"][data-theme="dark"] {
   color-scheme: dark;
-  --bg: #08130e; --surface: #10231a; --surface-2: #173126; --surface-3: #214638;
-  --border: #1f3a2f; --border-strong: #2f5a48;
-  --text: #f4ecd8; --text-2: #cfc6ae; --text-3: #a39b85;
-  --c3: #5eead4; --c4: #f59e0b; --c5: #fb7185; --c6: #a78bfa; --c7: #e3b23c; --c8: #94a3b8;
+  --text: #f4ecd8; --text-2: #d6cdb6; --text-3: #aa9f88;
+  --c2: #7fd1a8; --c3: #38bdf8; --c4: #f59e0b; --c5: #fb7185; --c6: #a78bfa; --c7: #f0c75e; --c8: #94a3b8;
   --ok: #4ade80; --ok-soft: rgba(74, 222, 128, .14); --warn: #fbbf24; --warn-soft: rgba(251, 191, 36, .14);
   --danger: #fb7185; --danger-soft: rgba(251, 113, 133, .14); --info: #60a5fa; --info-soft: rgba(96, 165, 250, .14);
   --violet: #a78bfa; --violet-soft: rgba(167, 139, 250, .16);
-  --on-brand: #1d1406;
-  --sb-bg1: #0f2a1e; --sb-bg2: #071510; --sb-text: #b9d4c4; --sb-text-strong: #f4ecd8;
-  --sb-acc: #e3b23c; --sb-hover: rgba(227, 178, 60, .1); --sb-line: rgba(227, 178, 60, .12);
-  --shadow-1: 0 1px 2px rgba(0, 0, 0, .4), 0 16px 36px -22px rgba(0, 0, 0, .8); --shadow-2: 0 30px 70px -24px rgba(0, 0, 0, .9);
-  --toast-bg: #0f2a1e; --toast-text: #f4ecd8; --toast-acc: #e3b23c;
-  --tip-bg: #0f2a1e; --tip-text: #f4ecd8;
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, .45), 0 16px 36px -22px rgba(0, 0, 0, .8);
+  --shadow-2: 0 30px 70px -24px rgba(0, 0, 0, .9);
+  --scrim: rgba(2, 10, 7, .78);
 }
+html[data-skin="sepidar"][data-theme="dark"][data-accent="teal"] {
+  --bg: #071314; --surface: #0d1f1f; --surface-2: #14302e; --surface-3: #1e4541;
+  --border: #1f3d3a; --border-strong: #2f5f59;
+  --brand: #2dd4bf; --brand-2: #14b8a6; --brand-soft: rgba(45, 212, 191, .16); --brand-text: #5eead4; --on-brand: #032621;
+  --c1: #2dd4bf; --sb-bg1: #0b2a28; --sb-bg2: #051a18; --sb-acc: #5eead4;
+  --ink-bg: #0a2422; --ink-glow: #134e4a; --toast-acc: #2dd4bf;
+}
+html[data-skin="sepidar"][data-theme="dark"][data-accent="orange"] {
+  --bg: #130d07; --surface: #1f1610; --surface-2: #2b1f15; --surface-3: #3d2c1c;
+  --border: #42301f; --border-strong: #6b4c30;
+  --brand: #fb923c; --brand-2: #ea580c; --brand-soft: rgba(251, 146, 60, .16); --brand-text: #fdba74; --on-brand: #2a1204;
+  --c1: #fb923c; --sb-bg1: #2b1708; --sb-bg2: #180b03; --sb-acc: #fdba74;
+  --ink-bg: #1d1108; --ink-glow: #512a0d; --toast-acc: #fb923c;
+}
+html[data-skin="sepidar"][data-theme="dark"][data-accent="purple"] {
+  --bg: #0e0d1c; --surface: #17152b; --surface-2: #201d3a; --surface-3: #2b2750;
+  --border: #2f2a52; --border-strong: #453d7a;
+  --brand: #a78bfa; --brand-2: #8b5cf6; --brand-soft: rgba(167, 139, 250, .17); --brand-text: #c4b5fd; --on-brand: #1e1040;
+  --c1: #a78bfa; --sb-bg1: #1e1547; --sb-bg2: #100a2a; --sb-acc: #c4b5fd;
+  --ink-bg: #171029; --ink-glow: #3b2364; --toast-acc: #a78bfa;
+}
+html[data-skin="sepidar"][data-theme="dark"][data-accent="blue"] {
+  --bg: #080f18; --surface: #101a26; --surface-2: #162636; --surface-3: #1f3448;
+  --border: #21394d; --border-strong: #33526b;
+  --brand: #60a5fa; --brand-2: #3b82f6; --brand-soft: rgba(96, 165, 250, .16); --brand-text: #93c5fd; --on-brand: #06162e;
+  --c1: #60a5fa; --sb-bg1: #0f2242; --sb-bg2: #081226; --sb-acc: #7dd3fc;
+  --ink-bg: #0a1529; --ink-glow: #17305c; --toast-acc: #60a5fa;
+}
+/* سبزِ پیش‌فرض سپیدار = طلایی روی زمردی */
 html[data-skin="sepidar"][data-theme="dark"][data-accent="green"] {
-  --brand: #e3b23c; --brand-2: #f0c75e; --brand-soft: rgba(227, 178, 60, .16); --brand-text: #f0c75e;
-  --c1: #e3b23c; --c2: #7fd1a8; --ink-bg: #071510; --ink-glow: #1f6b4f;
+  --bg: #08130e; --surface: #10231a; --surface-2: #173126; --surface-3: #214638;
+  --border: #1f3a2f; --border-strong: #2f5a48;
+  --brand: #e3b23c; --brand-2: #f0c75e; --brand-soft: rgba(227, 178, 60, .16); --brand-text: #f0c75e; --on-brand: #241703;
+  --c1: #e3b23c; --sb-bg1: #0f2a1e; --sb-bg2: #071510; --sb-acc: #e3b23c;
+  --ink-bg: #071510; --ink-glow: #1f6b4f; --toast-acc: #e3b23c;
+}
+html[data-skin="sepidar"][data-theme="dark"][data-accent="rose"] {
+  --bg: #140a0e; --surface: #20131a; --surface-2: #2c1a24; --surface-3: #3d2531;
+  --border: #452936; --border-strong: #6b3c4c;
+  --brand: #fb7185; --brand-2: #f43f5e; --brand-soft: rgba(251, 113, 133, .16); --brand-text: #fda4af; --on-brand: #2c060f;
+  --c1: #fb7185; --sb-bg1: #2d101b; --sb-bg2: #180710; --sb-acc: #fda4af;
+  --ink-bg: #1d0a12; --ink-glow: #4f152a; --toast-acc: #fb7185;
 }
 
-/* ---------- پوسته‌ی روشن (اگر کاربر تم را عوض کند: کرم با سبز جنگلی) ---------- */
+/* ---------- پوسته‌ی روشن: کرم کاغذی، مشترک ---------- */
 html[data-skin="sepidar"][data-theme="light"] {
   color-scheme: light;
-  --bg: #f6f1e7; --surface: #fffdf8; --surface-2: #f3ede0; --surface-3: #e8dfcb;
-  --border: #e8dfcb; --border-strong: #d3c5a8;
-  --text: #1a2417; --text-2: #4f5a47; --text-3: #6f7a67;
-  --c3: #0d9488; --c4: #ea580c; --c5: #db2777; --c6: #4f46e5; --c7: #ca8a04; --c8: #a3a38f;
-  --ok: #15803d; --ok-soft: #dcfce7; --warn: #b45309; --warn-soft: #fef3c7;
-  --danger: #be123c; --danger-soft: #ffe4e6; --info: #1d4ed8; --info-soft: #dbeafe; --violet: #6d28d9; --violet-soft: #ede9fe;
-  --sb-bg1: #143d2b; --sb-bg2: #0b2a1d; --sb-text: #cfe3d6; --sb-text-strong: #ffffff;
-  --sb-acc: #f0c75e; --sb-hover: rgba(240, 199, 94, .1); --sb-line: rgba(255, 255, 255, .1);
-  --ink-bg: #0b2a1d; --ink-glow: #1f6b4f;
-  --shadow-1: 0 1px 2px rgba(26, 36, 23, .05), 0 14px 34px -22px rgba(27, 94, 71, .35); --shadow-2: 0 30px 70px -26px rgba(27, 94, 71, .45);
-  --scrim: rgba(26, 36, 23, .5);
-  --toast-bg: #143d2b; --toast-text: #fffdf8; --toast-acc: #f0c75e;
-  --tip-bg: #143d2b; --tip-text: #fffdf8;
+  --surface: #fffdf8;
+  --text: #1c2618; --text-2: #4f5a47; --text-3: #626e5a;
+  --c2: #15803d; --c3: #0e7490; --c4: #ea580c; --c5: #db2777; --c6: #7c3aed; --c7: #ca8a04; --c8: #8a8b7d;
+  --ok: #15803d; --ok-soft: #dcfce7; --warn: #92400e; --warn-soft: #fef3c7;
+  --danger: #be123c; --danger-soft: #ffe4e6; --info: #1d4ed8; --info-soft: #dbeafe;
+  --violet: #6d28d9; --violet-soft: #ede9fe;
+  --shadow-1: 0 1px 2px rgba(28, 38, 24, .05), 0 14px 34px -22px rgba(27, 94, 71, .35);
+  --shadow-2: 0 30px 70px -26px rgba(27, 94, 71, .45);
+  --scrim: rgba(28, 38, 24, .5);
+}
+html[data-skin="sepidar"][data-theme="light"][data-accent="teal"] {
+  --bg: #eef6f4; --surface-2: #f0f7f5; --surface-3: #ddeee9;
+  --border: #d3e6e0; --border-strong: #a8ccc4;
+  --brand: #0f766e; --brand-2: #115e59; --brand-soft: rgba(15, 118, 110, .12); --brand-text: #115e59; --on-brand: #ffffff;
+  --c1: #0f766e; --sb-bg1: #0b2a28; --sb-bg2: #051a18; --sb-acc: #5eead4;
+  --ink-bg: #0a2422; --ink-glow: #134e4a; --toast-acc: #2dd4bf;
+}
+html[data-skin="sepidar"][data-theme="light"][data-accent="orange"] {
+  --bg: #fbf4ee; --surface-2: #fdf8f3; --surface-3: #f6ead9;
+  --border: #eeddc9; --border-strong: #dcbf9f;
+  --brand: #c2410c; --brand-2: #9a3412; --brand-soft: rgba(234, 88, 12, .12); --brand-text: #9a3412; --on-brand: #ffffff;
+  --c1: #ea580c; --sb-bg1: #331607; --sb-bg2: #1c0b03; --sb-acc: #fdba74;
+  --ink-bg: #1d1108; --ink-glow: #512a0d; --toast-acc: #fb923c;
+}
+html[data-skin="sepidar"][data-theme="light"][data-accent="purple"] {
+  --bg: #f5f2fc; --surface-2: #faf8fe; --surface-3: #eee9fa;
+  --border: #e3dbf5; --border-strong: #c6b8ec;
+  --brand: #7c3aed; --brand-2: #6d28d9; --brand-soft: rgba(124, 58, 237, .12); --brand-text: #6d28d9; --on-brand: #ffffff;
+  --c1: #7c3aed; --sb-bg1: #221540; --sb-bg2: #120a24; --sb-acc: #c4b5fd;
+  --ink-bg: #171029; --ink-glow: #4c1d95; --toast-acc: #a78bfa;
+}
+html[data-skin="sepidar"][data-theme="light"][data-accent="blue"] {
+  --bg: #f2f6fd; --surface-2: #f7f9fe; --surface-3: #e7eefb;
+  --border: #dbe4f7; --border-strong: #b3c6ee;
+  --brand: #1d4ed8; --brand-2: #1e40af; --brand-soft: rgba(37, 99, 235, .12); --brand-text: #1e40af; --on-brand: #ffffff;
+  --c1: #2563eb; --sb-bg1: #0f2242; --sb-bg2: #071228; --sb-acc: #7dd3fc;
+  --ink-bg: #0a1529; --ink-glow: #17305c; --toast-acc: #60a5fa;
 }
 html[data-skin="sepidar"][data-theme="light"][data-accent="green"] {
-  --brand: #b8862b; --brand-2: #e3b23c; --brand-soft: #f6ead0; --brand-text: #8a5f1a;
-  --c1: #b8862b; --c2: #1b5e3f;
+  --bg: #f6f1e7; --surface-2: #f3ede0; --surface-3: #e9dfc9;
+  --border: #e3d9c2; --border-strong: #bfae8d;
+  --brand: #8a5f1a; --brand-2: #b8862b; --brand-soft: rgba(184, 134, 43, .14); --brand-text: #7c5410; --on-brand: #ffffff;
+  --c1: #a8741f; --sb-bg1: #143d2b; --sb-bg2: #0b2a1d; --sb-acc: #f0c75e;
+  --ink-bg: #0b2a1d; --ink-glow: #1f6b4f; --toast-acc: #e3b23c;
+}
+html[data-skin="sepidar"][data-theme="light"][data-accent="rose"] {
+  --bg: #fcf3f5; --surface-2: #fef8f9; --surface-3: #f9e8ec;
+  --border: #f3dbe1; --border-strong: #e3b3c0;
+  --brand: #be123c; --brand-2: #9f1239; --brand-soft: rgba(225, 29, 72, .12); --brand-text: #9f1239; --on-brand: #ffffff;
+  --c1: #e11d48; --sb-bg1: #33101c; --sb-bg2: #1a0710; --sb-acc: #fda4af;
+  --ink-bg: #1d0a12; --ink-glow: #4f152a; --toast-acc: #fb7185;
 }
 
-/* ---------- فونت نمایشی: تیترها و اعداد با لاله‌زار ---------- */
-html[data-skin="sepidar"] :is(h1, h2, h3, h4, .hero-title, .sb-brand-txt b) { font-family: var(--display); font-weight: 400; letter-spacing: 0; }
-html[data-skin="sepidar"] :is(h1, h2, h3) { font-size: 1.5em; line-height: 1.3; }
-html[data-skin="sepidar"] .hero-title { font-size: clamp(1.6rem, 2.4vw, 2.4rem); }
-html[data-skin="sepidar"] .sb-brand-txt b { font-size: 1.3em; }
+/* ---------- تایپوگرافی تحریریه: لاله‌زار برای تیترها و اعداد ---------- */
+html[data-skin="sepidar"] :is(h1, h2, h3, h4, .hero-title, .sb-brand-txt b) {
+  font-family: var(--display); font-weight: 400; letter-spacing: 0;
+}
+html[data-skin="sepidar"] :is(h1, h2) { font-size: 1.55em; line-height: 1.3; }
+html[data-skin="sepidar"] :is(h3, h4) { font-size: 1.32em; line-height: 1.35; }
+html[data-skin="sepidar"] .hero-title { font-size: clamp(1.7rem, 2.6vw, 2.6rem); }
+html[data-skin="sepidar"] .sb-brand-txt b { font-size: 1.35em; }
 html[data-skin="sepidar"] :is(.kpi-val, .live-num, .donut-center b, .goal-num b, .stat-tile b, .stat-mini > div > b, .today-stats b, .att-item strong, .fn-row b, .chart-stats b, .pf-stats b, .odo) {
   font-family: var(--display); font-weight: 400; letter-spacing: .01em;
 }
-html[data-skin="sepidar"] .hero-title { color: var(--brand); text-shadow: 0 2px 18px rgba(227, 178, 60, .25); }
+html[data-skin="sepidar"] .kpi-val { font-size: clamp(1.4rem, 1.7vw, 1.8rem); }
+html[data-skin="sepidar"] .hero-title { color: var(--brand); text-shadow: 0 2px 18px color-mix(in srgb, var(--brand) 30%, transparent); }
 
-/* ---------- خط طلایی پیش از تیتر بخش‌ها (امضای سپیدار) ---------- */
+/* ---------- خط طلایی پیش از تیترها (امضای سپیدار) ---------- */
 html[data-skin="sepidar"] :is(.sec-head h2, .page-head h2, .card-h h3) { position: relative; padding-inline-start: 16px; display: inline-flex; align-items: center; }
 html[data-skin="sepidar"] :is(.sec-head h2, .page-head h2, .card-h h3)::before {
-  content: ''; position: absolute; inset-inline-start: 0; top: 50%; width: 5px; height: 1.05em; border-radius: 999px;
+  content: ''; position: absolute; inset-inline-start: 0; top: 50%; width: 5px; height: 1.05em; border-radius: 2px;
   transform: translateY(-50%);
-  background: linear-gradient(180deg, var(--brand), color-mix(in srgb, var(--brand) 40%, #7fd1a8));
-  box-shadow: 0 0 12px rgba(227, 178, 60, .45);
+  background: linear-gradient(180deg, var(--brand), color-mix(in srgb, var(--brand) 45%, var(--c2)));
+  box-shadow: 0 0 12px color-mix(in srgb, var(--brand) 45%, transparent);
 }
 
-/* ---------- نوار آمار یکپارچه: کارت‌ها به هم می‌چسبند و با جداکننده از هم جدا می‌شوند ---------- */
+/* ---------- سربرگ صفحه: تیتر مجله‌ای با خط زیرین دوتایی ---------- */
+html[data-skin="sepidar"] .page-head {
+  border-bottom: 1px solid var(--border); padding-bottom: 14px; position: relative;
+}
+html[data-skin="sepidar"] .page-head::after {
+  content: ""; position: absolute; bottom: -1px; inset-inline-start: 0; width: 88px; height: 3px; background: var(--brand);
+}
+
+/* ---------- پس‌زمینه ---------- */
+html[data-skin="sepidar"] body::before {
+  background:
+    radial-gradient(900px 520px at 100% -10%, color-mix(in srgb, var(--ink-glow) 38%, transparent), transparent 65%),
+    radial-gradient(700px 460px at 0% 105%, color-mix(in srgb, var(--brand) 10%, transparent), transparent 65%);
+}
+::selection { background: color-mix(in srgb, var(--brand) 82%, transparent); color: var(--on-brand); }
+html[data-skin="sepidar"] ::-webkit-scrollbar { width: 10px; height: 10px; }
+html[data-skin="sepidar"] ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; border: 2px solid var(--bg); }
+html[data-skin="sepidar"] ::-webkit-scrollbar-track { background: transparent; }
+
+/* ---------- سایدبار: رفتار هسته + سربرگ روزنامه‌ای ---------- */
+html[data-skin="sepidar"] .sidebar { box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .9); }
+html[data-skin="sepidar"] .sidebar::before {
+  background: radial-gradient(380px 260px at 100% 0%, color-mix(in srgb, var(--sb-acc) 18%, transparent), transparent 70%);
+}
+html[data-skin="sepidar"] .sb-brand {
+  border-bottom: 3px double color-mix(in srgb, var(--sb-acc) 65%, transparent);
+}
+html[data-skin="sepidar"] .sb-group {
+  font-size: .7rem; font-weight: 800; letter-spacing: .14em;
+  color: color-mix(in srgb, var(--sb-acc) 82%, var(--sb-text));
+}
+html[data-skin="sepidar"] .sb-item { border-radius: var(--r-md); }
+html[data-skin="sepidar"] .sb-logo { border-radius: var(--r-md); }
+html[data-skin="sepidar"] .sb-user { border-radius: var(--r-md); }
+
+/* ---------- نوار بالا: خط زیرین طلایی دوتایی ---------- */
+html[data-skin="sepidar"][data-theme="dark"] .topbar {
+  background: color-mix(in srgb, var(--surface) 82%, transparent); border-color: var(--border);
+}
+html[data-skin="sepidar"] .topbar {
+  border-bottom: 3px double color-mix(in srgb, var(--brand) 55%, var(--border));
+}
+html[data-skin="sepidar"] .crumb h1 { font-size: 1.45rem; }
+
+/* ---------- فرم‌ها و دکمه‌ها: تیز و چاپی (شعاع از توکن، تا سفارشی‌سازی کار کند) ---------- */
+html[data-skin="sepidar"] :is(.btn, .icon-btn, .search-trigger, .input, .select, .textarea) { border-radius: var(--r-md); }
+html[data-skin="sepidar"] :is(.chip, .legend button, .count-chip, .delta, .seg, .seg button) { border-radius: var(--r-md); }
+html[data-skin="sepidar"] :is(.kpi-ico, .ph-icon, .dd-ico, .feed-ico) { border-radius: var(--r-md); }
+html[data-skin="sepidar"] .btn-primary { box-shadow: 3px 3px 0 color-mix(in srgb, var(--brand) 35%, transparent); }
+html[data-skin="sepidar"] .btn-primary:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 color-mix(in srgb, var(--brand) 45%, transparent); }
+html[data-skin="sepidar"] .tabbar { border-radius: var(--r-lg); }
+
+/* ---------- کارت‌ها: تخت با نوار بالایی برند و سایه‌ی سخت هنگام هاور ---------- */
+html[data-skin="sepidar"] .card {
+  box-shadow: inset 0 3px 0 color-mix(in srgb, var(--brand) 45%, transparent), var(--shadow-1);
+}
+html[data-skin="sepidar"] .card:hover {
+  box-shadow: inset 0 3px 0 var(--brand), 5px 5px 0 color-mix(in srgb, var(--brand) 20%, transparent);
+  border-color: var(--border-strong);
+}
+html[data-skin="sepidar"] .card.ink {
+  box-shadow: inset 0 3px 0 color-mix(in srgb, var(--brand) 70%, transparent), 0 30px 70px -36px color-mix(in srgb, var(--ink-glow) 80%, transparent);
+}
+/* پنل‌های ink (هیرو و کارت‌های تیره) برند رنگ انتخابی را با لهجه‌ی سایدبار می‌گیرند */
+html[data-skin="sepidar"] :is(.hero, .card).ink {
+  --brand: var(--sb-acc); --brand-2: var(--brand); --brand-text: var(--sb-acc); --c1: var(--sb-acc);
+}
+html[data-skin="sepidar"] .kpi-ico { background: transparent; color: var(--brand); border: 1px solid var(--border-strong); }
+
+/* ---------- نوار آمار یکپارچه (دسکتاپ) ---------- */
 @media (min-width: 1025px) {
   html[data-skin="sepidar"] #kpiGrid {
     background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 6px;
-    gap: 0; box-shadow: var(--shadow-1); overflow: hidden;
+    gap: 0; overflow: hidden;
+    box-shadow: inset 0 3px 0 var(--brand), var(--shadow-1);
   }
   html[data-skin="sepidar"] #kpiGrid button.kpi {
-    background: transparent; border: 0; border-radius: 8px; box-shadow: none;
+    background: transparent; border: 0; border-radius: var(--r-md); box-shadow: none;
   }
   html[data-skin="sepidar"] #kpiGrid button.kpi + button.kpi { border-inline-start: 1px solid var(--border); }
-  html[data-skin="sepidar"] #kpiGrid button.kpi:hover { background: var(--surface-2); }
+  html[data-skin="sepidar"] #kpiGrid button.kpi:hover { background: var(--surface-2); transform: none; box-shadow: none; }
   html[data-skin="sepidar"] #kpiGrid button.kpi[aria-pressed="true"] { background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--brand); }
 }
-html[data-skin="sepidar"] .kpi-ico { background: transparent; color: var(--brand); border: 1px solid var(--border-strong); }
-html[data-skin="sepidar"] .card.ink { box-shadow: 0 30px 70px -36px rgba(31, 107, 79, .7); }
-html[data-skin="sepidar"] .card { background-image: linear-gradient(180deg, rgba(255, 255, 255, .015), transparent 40%); }
-html[data-skin="sepidar"][data-theme="dark"] .card:hover { border-color: var(--border-strong); }
 
-/* ---------- هیرو: زمردی عمیق با شبکه‌ی طلایی و هاله‌ی سبز ---------- */
-/* هیرو و کارت‌های ink، رنگ برند را روی خودشان بازتعریف می‌کنند (استایل پایه)؛ اینجا هم طلایی می‌شوند */
-html[data-skin="sepidar"][data-accent="green"] :is(.hero, .card).ink {
-  --brand: #e3b23c; --brand-2: #f0c75e; --brand-soft: rgba(227, 178, 60, .16); --brand-text: #f0c75e; --on-brand: #1d1406;
-  --c1: #e3b23c; --c2: #7fd1a8;
-}
+/* ---------- هیرو: زمردی عمیق با شبکه‌ی برند و هاله‌ی سبز ---------- */
 html[data-skin="sepidar"][data-theme="dark"] .hero {
   background:
-    radial-gradient(700px 360px at 100% 0%, rgba(31, 107, 79, .55), transparent 65%),
-    radial-gradient(500px 300px at 0% 100%, rgba(227, 178, 60, .12), transparent 65%),
+    radial-gradient(700px 360px at 100% 0%, color-mix(in srgb, var(--ink-glow) 60%, transparent), transparent 65%),
+    radial-gradient(500px 300px at 0% 100%, color-mix(in srgb, var(--brand) 12%, transparent), transparent 65%),
     var(--ink-bg);
-  border-color: #2a5a44;
-  box-shadow: 0 40px 90px -40px rgba(31, 107, 79, .8);
+  border-color: var(--border-strong);
 }
-html[data-skin="sepidar"][data-theme="dark"] .hero::before {
-  background-image: linear-gradient(rgba(227, 178, 60, .08) 1px, transparent 1px), linear-gradient(90deg, rgba(227, 178, 60, .08) 1px, transparent 1px);
+html[data-skin="sepidar"] .hero::before {
+  background-image: linear-gradient(color-mix(in srgb, var(--brand) 9%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--brand) 9%, transparent) 1px, transparent 1px);
   mask-image: radial-gradient(ellipse at 100% 0%, #000 20%, transparent 70%);
 }
-html[data-skin="sepidar"] .hero-date { border-radius: 999px; color: var(--brand); background: var(--brand-soft); border-color: transparent; }
-html[data-skin="sepidar"] .ticker { border-radius: 999px; }
-html[data-skin="sepidar"] .hours-row i { border-radius: 999px 999px 0 0; }
-html[data-skin="sepidar"] .hours-row i.now { box-shadow: 0 0 0 3px rgba(227, 178, 60, .25); }
+html[data-skin="sepidar"] .hero-date { border-radius: var(--r-sm); color: var(--brand-text); background: var(--brand-soft); border: 1px solid color-mix(in srgb, var(--brand) 35%, transparent); }
+html[data-skin="sepidar"] .ticker { border-radius: var(--r-md); border: 1px solid color-mix(in srgb, var(--brand) 35%, transparent); }
+html[data-skin="sepidar"] .hours-row i { border-radius: 4px 4px 0 0; }
+html[data-skin="sepidar"] .hours-row i.now { box-shadow: 0 0 0 3px color-mix(in srgb, var(--c2) 30%, transparent); }
 
-/* ---------- نمودارها: بدونات ضخیم، نقشه‌ی حرارتی الماسی، میله‌های تیز ---------- */
+/* ---------- نمودارها ---------- */
 html[data-skin="sepidar"] .donut circle { stroke-width: 15; stroke-linecap: butt; }
 html[data-skin="sepidar"] .donut circle:hover { stroke-width: 19; }
-html[data-skin="sepidar"] .donut svg { filter: drop-shadow(0 12px 18px rgba(227, 178, 60, .2)); }
+html[data-skin="sepidar"] .donut svg { filter: drop-shadow(0 12px 18px color-mix(in srgb, var(--brand) 22%, transparent)); }
 html[data-skin="sepidar"] .hm-cell { border-radius: 3px; transform: rotate(45deg) scale(.72); }
 html[data-skin="sepidar"] .hm-cell:hover { transform: rotate(45deg) scale(.9); }
 html[data-skin="sepidar"] .hm { gap: 5px 6px; }
-html[data-skin="sepidar"] .bar-fill { width: 52%; border-radius: 6px 6px 0 0; }
+html[data-skin="sepidar"] .bar-fill { width: 52%; border-radius: 5px 5px 0 0; }
 html[data-skin="sepidar"] .live-bars i { border-radius: 4px 4px 0 0; }
-html[data-skin="sepidar"] .meter { height: 7px; }
+html[data-skin="sepidar"] .meter { height: 7px; border-radius: 3px; }
+html[data-skin="sepidar"] .meter i { border-radius: 3px; }
 html[data-skin="sepidar"] .goal-dial line { stroke-linecap: square; stroke-width: 6; }
-html[data-skin="sepidar"] .chart-tip { border-radius: 8px; border-color: var(--brand); }
+html[data-skin="sepidar"] .chart-tip { border-radius: var(--r-md); border-color: var(--brand); }
+html[data-skin="sepidar"] .bars-grid em { font-size: .68rem; }
 
-/* ---------- سایدبار زمردی ---------- */
-html[data-skin="sepidar"] .sidebar { box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .9); }
-html[data-skin="sepidar"] .sidebar::before { background: radial-gradient(380px 260px at 100% 0%, rgba(227, 178, 60, .18), transparent 70%); }
-html[data-skin="sepidar"] .sb-item { min-height: 42px; border-radius: 8px; }
-html[data-skin="sepidar"] .sb-pill {
-  border-radius: 8px; background: linear-gradient(90deg, rgba(227, 178, 60, .2), rgba(227, 178, 60, .06));
-  box-shadow: inset 0 0 0 1px rgba(227, 178, 60, .25);
+/* برچسب مقدار نمودار میله‌ای فقط روی بلندترین میله (بقیه در تولتیپ)؛
+   از هم‌پوشانی برچسب‌ها در ستون باریک جلوگیری می‌کند */
+html[data-skin="sepidar"] #weekBars .bar-fill b { display: none; }
+html[data-skin="sepidar"] #weekBars .bar-fill.hot b { display: block; font-size: .8rem; font-weight: 800; color: var(--brand-text); }
+html[data-skin="sepidar"] #weekBars .bars-x span { font-size: .8rem; }
+
+/* ---------- جلوگیری از بیرون‌زدگی گریدها (نقشه حرارتی، قیف و…) ---------- */
+html[data-skin="sepidar"] .grid > * { min-width: 0; }
+html[data-skin="sepidar"] .hm-wrap { max-width: 100%; }
+html[data-skin="sepidar"] .hm.cal { min-width: 0; }
+
+/* ---------- جدول‌ها: راه‌راه با خط زیرین برند ---------- */
+html[data-skin="sepidar"] .tbl th {
+  border-bottom: 2px solid color-mix(in srgb, var(--brand) 55%, var(--border));
+  font-size: .72rem; letter-spacing: .04em;
 }
-html[data-skin="sepidar"] .sb-pill::before { border-radius: 999px; width: 4px; }
-html[data-skin="sepidar"] .sb-user { border-radius: 8px; }
-html[data-skin="sepidar"] .sb-logo { border-radius: 8px; }
-html[data-skin="sepidar"][data-theme="dark"] .topbar { background: color-mix(in srgb, var(--surface) 80%, transparent); border-color: var(--border); }
-html[data-skin="sepidar"] :is(.btn, .icon-btn, .search-trigger, .input, .select, .textarea) { border-radius: 8px; }
-html[data-skin="sepidar"] :is(.chip, .legend button, .count-chip, .delta, .hero-date, .ticker) { border-radius: 999px; }
-html[data-skin="sepidar"] :is(.kpi-ico, .ph-icon, .dd-ico, .feed-ico) { border-radius: 8px; }
-html[data-skin="sepidar"] .tabbar { border-radius: 12px; }
+html[data-skin="sepidar"] tbody tr:nth-child(even) { background: color-mix(in srgb, var(--brand) 4%, transparent); }
+html[data-skin="sepidar"] .st { border-radius: var(--r-sm); }
 
-/* ---------- جدول‌های راه‌راه ---------- */
-html[data-skin="sepidar"] tbody tr:nth-child(even) { background: rgba(255, 255, 255, .02); }
-html[data-skin="sepidar"][data-theme="light"] tbody tr:nth-child(even) { background: rgba(27, 94, 71, .05); }
-html[data-skin="sepidar"] .st { border-radius: 999px; }
+/* ---------- جزئیات ---------- */
+html[data-skin="sepidar"] .avatar { border-radius: 34%; }
+html[data-skin="sepidar"] .toast { border-radius: var(--r-md); border: 1px solid color-mix(in srgb, var(--toast-acc) 55%, transparent); }
+html[data-skin="sepidar"] .dd { border-radius: var(--r-lg); }
+html[data-skin="sepidar"] .drawer { border-radius: var(--r-lg) 0 0 var(--r-lg); }
 
-/* ---------- پس‌زمینه ---------- */
-html[data-skin="sepidar"][data-theme="dark"] body::before {
-  background:
-    radial-gradient(900px 520px at 100% -10%, rgba(31, 107, 79, .35), transparent 65%),
-    radial-gradient(700px 460px at 0% 105%, rgba(227, 178, 60, .08), transparent 65%);
-}
-html[data-skin="sepidar"][data-theme="light"] body::before {
-  background:
-    radial-gradient(800px 460px at 100% -10%, rgba(27, 94, 71, .16), transparent 60%),
-    radial-gradient(600px 400px at 0% 100%, rgba(227, 178, 60, .14), transparent 60%);
+@media (max-width: 640px) {
+  html[data-skin="sepidar"] :is(h1, h2) { font-size: 1.35em; }
+  html[data-skin="sepidar"] .hero-title { font-size: 1.55rem; }
 }
