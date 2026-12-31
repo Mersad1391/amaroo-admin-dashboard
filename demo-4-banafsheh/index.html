@@ -4,17 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>نمای کلی — بنفشه | داشبورد مدیریت سایت</title>
-  <meta name="description" content="نمای کلی داشبورد مدیریت سایت: آمار امروز، بازدید، فروش، سفارش‌ها، قیف فروش، محتوا و سلامت سایت" />
+  <meta name="description" content="نمای کلی داشبورد مالی بنفشه: درآمد، بازدید، سفارش‌ها، هدف فروش و کارهای در انتظار" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="color-scheme" content="light dark" />
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f1fb" />
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f0a1c" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#0d1526" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d1526" />
   <link rel="canonical" href="index.html" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="بنفشه" />
   <meta property="og:locale" content="fa_IR" />
   <meta property="og:title" content="نمای کلی — بنفشه | داشبورد مدیریت سایت" />
-  <meta property="og:description" content="نمای کلی داشبورد مدیریت سایت: آمار امروز، بازدید، فروش، سفارش‌ها، قیف فروش، محتوا و سلامت سایت" />
+  <meta property="og:description" content="نمای کلی داشبورد مالی بنفشه: درآمد، بازدید، سفارش‌ها، هدف فروش و کارهای در انتظار" />
   <meta property="og:image" content="assets/og-cover.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="نمای کلی — بنفشه | داشبورد مدیریت سایت" />
@@ -148,6 +148,51 @@
       </div>
     </div>
 
+    <!-- ===== ردیف ۳: تقویم فروش + نمودار ۷ روزه + هدف ===== -->
+    <div class="g-fin-3 g-fin-3-charts">
+      <div class="card fin-cal-card">
+        <div class="card-h">
+          <div class="fin-card-title">
+            <h3>تقویم فروش</h3>
+            <span class="fin-card-sub">شش ماه گذشته</span>
+          </div>
+          <span class="grow"></span>
+          <span class="hm-key">کم<i></i>زیاد</span>
+        </div>
+        <div class="card-b fin-cal-b">
+          <div class="hm-wrap"><div class="hm cal" id="salesCal"></div></div>
+          <div class="chart-stats" id="calStats"></div>
+        </div>
+      </div>
+
+      <div class="card fin-bars-card">
+        <div class="card-h">
+          <div class="fin-card-title">
+            <h3>درآمد هفتگی</h3>
+            <span class="fin-card-sub">هفت روز اخیر</span>
+          </div>
+        </div>
+        <div class="card-b fin-bars-b">
+          <div class="bars" id="weekBars"></div>
+        </div>
+      </div>
+
+      <div class="card fin-goal-card">
+        <div class="card-h">
+          <div class="fin-card-title">
+            <h3>هدف فروش</h3>
+            <span class="fin-card-sub">ارائه‌ی ماه جاری</span>
+          </div>
+        </div>
+        <div class="card-b fin-goal-b">
+          <div class="goal">
+            <div class="goal-dial" id="goalDial"></div>
+            <div class="kv" id="goalInfo"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- ===== کارهای در انتظار ===== -->
     <section class="fin-attention" aria-labelledby="attTitle">
       <div class="sec-head">
@@ -160,124 +205,6 @@
       <div class="att-list" id="attList"></div>
     </section>
 
-  </section>
-
-    <!-- ===== فروش ===== -->
-    <section class="home-sec" id="sec-sales">
-      <div class="sec-head">
-        <div class="ph-txt">
-          <h2>فروش و سفارش‌ها</h2>
-          <p>هدف ماه، روند روزانه و آخرین خریدها</p>
-        </div>
-        <a class="btn btn-ghost btn-sm" href="orders.html">مدیریت سفارش‌ها</a>
-      </div>
-
-      <div class="grid g-main">
-        <div class="card">
-          <div class="card-h"><h3>تقویم فروش</h3><span class="sub">هر خانه یک روز، شش ماه گذشته</span><span class="grow"></span><span class="hm-key">کم<i></i>زیاد</span></div>
-          <div class="card-b">
-            <div class="hm-wrap"><div class="hm cal" id="salesCal"></div></div>
-            <div class="chart-stats" id="calStats"></div>
-          </div>
-        </div>
-        <div class="card">
-          <div class="card-h"><h3>هدف فروش ۳۰ روزه</h3></div>
-          <div class="card-b">
-            <div class="goal">
-              <div class="goal-dial" id="goalDial"></div>
-              <div class="kv" id="goalInfo"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="grid g-main">
-        <div class="card">
-          <div class="card-h"><h3>آخرین سفارش‌ها</h3><span class="grow"></span><a class="btn btn-ghost btn-sm" href="orders.html">همه سفارش‌ها</a></div>
-          <div class="tbl-wrap">
-            <table class="tbl">
-              <thead><tr><th>شناسه</th><th>مشتری</th><th>مبلغ</th><th>وضعیت</th><th>تاریخ</th></tr></thead>
-              <tbody id="recentOrdersBody"></tbody>
-            </table>
-          </div>
-        </div>
-        <div class="card">
-          <div class="card-h"><h3>وضعیت سفارش‌ها</h3></div>
-          <div class="card-b">
-            <div class="mix-bar" id="mixBar" aria-hidden="true"></div>
-            <div class="mix-list" id="mixList"></div>
-            <div class="kv"><div class="kv-row"><span>میانگین مبلغ سفارش</span><b class="num" id="mixAvg"></b></div></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="grid g-half">
-        <div class="card">
-          <div class="card-h"><h3>پرفروش‌ترین محصولات</h3></div>
-          <div class="card-b" id="topProducts"></div>
-        </div>
-        <div class="card">
-          <div class="card-h"><h3>فروش بر اساس شهر</h3></div>
-          <div class="card-b"><div class="src-list" id="cityList"></div></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== محتوا ===== -->
-    <section class="home-sec" id="sec-content">
-      <div class="sec-head">
-        <div class="ph-txt">
-          <h2>محتوا و کاربران</h2>
-          <p>نوشته‌های پربازدید، دیدگاه‌ها و رویدادها</p>
-        </div>
-        <a class="btn btn-ghost btn-sm" href="posts.html">مدیریت نوشته‌ها</a>
-      </div>
-
-      <div class="grid g-half">
-        <div class="card">
-          <div class="card-h"><h3>پربازدیدترین نوشته‌ها</h3></div>
-          <div class="card-b" id="topPosts"></div>
-        </div>
-        <div class="card">
-          <div class="card-h"><h3>دیدگاه‌های در انتظار</h3><span class="grow"></span><a class="btn btn-ghost btn-sm" href="comments.html">همه دیدگاه‌ها</a></div>
-          <div class="card-b" id="homeComments"></div>
-        </div>
-      </div>
-
-      <div class="grid">
-        <div class="card">
-          <div class="card-h"><h3>رویدادهای اخیر</h3></div>
-          <div class="card-b"><div class="feed" id="activityFeed"></div></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== سلامت سایت ===== -->
-    <section class="home-sec" id="sec-health">
-      <div class="sec-head">
-        <div class="ph-txt">
-          <h2>سلامت سایت</h2>
-          <p>سرعت و دسترس‌پذیری ۳۰ روز اخیر (داده نمونه)</p>
-        </div>
-      </div>
-      <div class="grid g-half">
-        <div class="card">
-          <div class="card-h"><h3>تجربه کاربر</h3></div>
-          <div class="card-b"><div id="vitals"></div></div>
-        </div>
-        <div class="card">
-          <div class="card-h"><h3>دسترس‌پذیری و امنیت</h3></div>
-          <div class="card-b">
-            <div class="up-top"><span>دسترس‌پذیری</span><b class="num" id="uptimeVal"></b></div>
-            <div class="uptime" id="uptime"></div>
-            <div class="kv">
-              <div class="kv-row"><span>آخرین پشتیبان‌گیری</span><b>امروز، ساعت ۰۳:۰۰</b></div>
-              <div class="kv-row"><span>اعتبار گواهی SSL</span><b>۶۲ روز دیگر</b></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
   </section>
 
   <noscript><p style="padding:24px;text-align:center">برای نمایش داشبورد باید جاوااسکریپت مرورگر فعال باشد.</p></noscript>
