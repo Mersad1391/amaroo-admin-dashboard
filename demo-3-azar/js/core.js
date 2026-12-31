@@ -266,11 +266,11 @@ const seedData = () => {
     { id: 'n5', type: 'zap', title: 'رکورد بازدید روزانه شکسته شد', sub: 'بیش از ۱٬۹۰۰ بازدید در یک روز', date: ago(2, 21), read: true, route: 'analytics' },
   ];
   const activity = [
-    { icon: 'cart', c: 'var(--c2)', html: 'سفارش <b>#۱۰۵۱</b> به وضعیت «در حال پردازش» رفت', date: ago(0, 9) },
-    { icon: 'msg', c: 'var(--c4)', html: '<b>رضا قاسمی</b> دیدگاه جدیدی ثبت کرد', date: ago(0, 10) },
-    { icon: 'file', c: 'var(--c1)', html: '<b>سارا محمدی</b> پیش‌نویس «گزارش نیمه اول» را فرستاد', date: ago(1, 10) },
-    { icon: 'users', c: 'var(--c3)', html: '<b>فاطمه رستمی</b> پنجمین خرید خود را انجام داد', date: ago(1, 16) },
-    { icon: 'zap', c: 'var(--c6)', html: 'کمپین «تخفیف آخر هفته» فعال شد', date: ago(2, 8) },
+    { icon: 'cart', c: 'var(--brand-text)', html: 'سفارش <b>#۱۰۵۱</b> به وضعیت «در حال پردازش» رفت', date: ago(0, 9) },
+    { icon: 'msg', c: 'var(--brand-text)', html: '<b>رضا قاسمی</b> دیدگاه جدیدی ثبت کرد', date: ago(0, 10) },
+    { icon: 'file', c: 'var(--brand-text)', html: '<b>سارا محمدی</b> پیش‌نویس «گزارش نیمه اول» را فرستاد', date: ago(1, 10) },
+    { icon: 'users', c: 'var(--brand-text)', html: '<b>فاطمه رستمی</b> پنجمین خرید خود را انجام داد', date: ago(1, 16) },
+    { icon: 'zap', c: 'var(--brand-text)', html: 'کمپین «تخفیف آخر هفته» فعال شد', date: ago(2, 8) },
   ];
   return {
     seeded: true, posts, users, orders, comments, notifications, activity,
@@ -306,7 +306,7 @@ const state = {
   orders: { q: '', status: 'all', sort: 'newest', dir: 1, page: 1, per: 8 },
   comments: { q: '', status: 'all' },
   users: { q: '', role: 'all', page: 1, per: 8 },
-  metric: 'visits',
+  metric: 'revenue',
   live: 64,
   liveHist: [],
 };
@@ -402,7 +402,7 @@ const SHELL = `
 <aside class="sidebar" id="sidebar" aria-label="ناوبری اصلی">
   <div class="sb-brand">
     <div class="sb-logo" aria-hidden="true">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l5-6 4 3.5L19 7" /><path d="M15 7h4v4" /></svg>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16l-1.2 4.6a2.4 2.4 0 0 1-2.35 1.9h-8.9a2.4 2.4 0 0 1-2.35-1.9L4 6Z"/><path d="M6 11.2 4.6 19a1.4 1.4 0 0 0 1.4 1.6h11.8a1.4 1.4 0 0 0 1.4-1.6L18 11.2"/><path d="M9 6a3 3 0 0 1 6 0"/></svg>
     </div>
     <div class="sb-brand-txt">
       <b>آذر</b>
@@ -417,18 +417,16 @@ const SHELL = `
   </div>
   <nav class="sb-nav" id="sideNav" aria-label="صفحه‌ها"></nav>
   <div class="sb-foot">
-    <div class="sb-user">
-      <a class="sb-me" href="profile.html" aria-label="پروفایل من">
-        <span class="avatar" data-avatar></span>
-        <span class="sb-user-txt">
-          <b data-me-name>سارا محمدی</b>
-          <span data-me-role>مدیر کل سایت</span>
-        </span>
-      </a>
-      <button type="button" class="icon-btn" aria-label="خروج از حساب" title="خروج (نمایشی)" data-action="logout">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><path d="m16 17 5-5-5-5" /><path d="M21 12H9" /></svg>
-      </button>
+    <div class="sb-store">
+      <span class="st-ico" aria-hidden="true">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16l-1.2 4.6a2.4 2.4 0 0 1-2.35 1.9h-8.9a2.4 2.4 0 0 1-2.35-1.9L4 6Z"/><path d="M6 11.2 4.6 19a1.4 1.4 0 0 0 1.4 1.6h11.8a1.4 1.4 0 0 0 1.4-1.6L18 11.2"/><path d="M9 6a3 3 0 0 1 6 0"/></svg>
+      </span>
+      <span><b>فروشگاه آذر</b><small>azar.com</small></span>
     </div>
+    <button type="button" class="sb-logout" data-action="logout">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><path d="m16 17 5-5-5-5" /><path d="M21 12H9" /></svg>
+      خروج
+    </button>
   </div>
 </aside>
 <div class="scrim" id="scrim"></div>
@@ -437,16 +435,12 @@ const SHELL = `
     <button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="باز کردن منو" aria-controls="sidebar" aria-expanded="false">
       <i></i><i></i><i></i>
     </button>
-    <div class="crumb">
-      <h1 id="crumbTitle">نمای کلی</h1>
-      <p id="crumbSub"></p>
-    </div>
-    <div class="topbar-spacer"></div>
     <button type="button" class="search-trigger" id="searchTrigger" aria-label="جستجو و دستورها" aria-keyshortcuts="Control+K">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
-      <span>جستجو یا اجرای دستور…</span>
-      <kbd>Ctrl K</kbd>
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+      <span>جستجو در سایت، صفحات و وظایف…</span>
+      <kbd>/</kbd>
     </button>
+    <div class="topbar-spacer"></div>
     <div class="dd-wrap">
       <button type="button" class="icon-btn" id="bellBtn" aria-label="اعلان‌ها">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8" /><path d="M10.3 21a2 2 0 0 0 3.4 0" /></svg>
@@ -561,12 +555,12 @@ const refreshPage = () => {
 
 /* ---------- تم‌های رنگی قالب ---------- */
 const ACCENTS = [
+  { id: 'gold', label: 'طلایی', mode: 'dark', d1: '#e2b15e', d2: '#d99b33' },
   { id: 'teal', label: 'فیروزه‌ای', mode: 'light', d1: '#0e9aa0', d2: '#0b7f83' },
   { id: 'orange', label: 'نارنجی', mode: 'dark', d1: '#ff6a00', d2: '#ea580c' },
-  { id: 'purple', label: 'بنفش', mode: 'dark', d1: '#a78bfa', d2: '#6d28d9' },
-  { id: 'blue', label: 'آبی', mode: 'light', d1: '#60a5fa', d2: '#1d4ed8' },
   { id: 'green', label: 'سبز', mode: 'light', d1: '#4ade80', d2: '#15803d' },
   { id: 'rose', label: 'سرخ', mode: 'dark', d1: '#fb7185', d2: '#be123c' },
+  { id: 'purple', label: 'بنفش', mode: 'dark', d1: '#a78bfa', d2: '#6d28d9' },
 ];
 const currentAccent = () => ACCENTS.find((a) => a.id === UI.accent) || ACCENTS.find((a) => a.id === document.documentElement.getAttribute('data-accent')) || ACCENTS[0];
 
@@ -614,7 +608,7 @@ const applyTheme = (t) => {
 const switchTheme = (t, node) => { if (t !== UI.theme) circleReveal(node, () => applyTheme(t)); };
 
 /* ---------- اعلان‌ها ---------- */
-const NOTIF_TONE = { cart: 'var(--c2)', msg: 'var(--c4)', file: 'var(--c1)', users: 'var(--c3)', zap: 'var(--c6)' };
+const NOTIF_TONE = { cart: 'var(--brand-text)', msg: 'var(--brand-text)', file: 'var(--brand-text)', users: 'var(--brand-text)', zap: 'var(--brand-text)' };
 const renderBell = () => {
   const badge = $('bellBadge');
   if (!badge) return;
@@ -693,9 +687,7 @@ function initChrome() {
 const applySiteName = () => {
   const brand = document.querySelector('.sb-brand-txt span');
   if (brand) brand.textContent = 'مدیریت سایت ' + DB.settings.siteName;
-  const sub = $('crumbSub');
-  const r = ROUTES.find((x) => x.id === state.route) || ROUTES[0];
-  if (sub) sub.textContent = DB.settings.siteName + ' · ' + r.sub;
+  // عنوان نوار بالا دیگر استفاده نمی‌شود؛ نام در بخش هدر صفحه نمایش داده می‌شود
 };
 
 /* ---------- راه‌اندازی پوسته ---------- */

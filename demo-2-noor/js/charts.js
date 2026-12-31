@@ -2,9 +2,11 @@
 
 /* استایل خطوط نمودار بر اساس پوسته (همه‌ی پوسته‌ها همین کد را دارند) */
 const SKIN_ID = document.documentElement.dataset.skin || '';
-const LINE_W = SKIN_ID === 'noor' ? 3 : SKIN_ID === 'sepidar' ? 3.4 : 2.6;
-const NO_GLOW = SKIN_ID === 'noor' || SKIN_ID === 'azar';
-const POINTS = SKIN_ID === 'noor' || SKIN_ID === 'sepidar';
+const NOOR = SKIN_ID === 'noor';
+const LINE_W = SKIN_ID === 'noor' ? 2.6 : SKIN_ID === 'sepidar' ? 3.4 : 2.6;
+const NO_GLOW = SKIN_ID === 'azar' || SKIN_ID === 'noor';
+const POINTS = SKIN_ID === 'sepidar';
+const FLAT = SKIN_ID === 'noor'; // پوسته‌ی نور: صاف، بدون هاله‌ی نوری و بدون پرشدگی
 
 /* =========================================================
    آمارو — موتور نمودارها (Canvas / SVG دست‌ساز)
@@ -173,6 +175,7 @@ class AreaChart {
       const i = ticks > 1 ? Math.round((k / (ticks - 1)) * (n - 1)) : 0;
       ctx.fillText(this.labels[i], X(i), base + 10);
     }
+
     // سری‌ها (خط‌چین دوره قبل زیر خط اصلی می‌ماند)
     ctx.save();
     ctx.beginPath();
@@ -183,7 +186,7 @@ class AreaChart {
       ctx.save();
       ctx.globalAlpha = s.alpha;
       ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-      if (!s.dashed) {
+      if (!s.dashed && !FLAT) {
         const grad = ctx.createLinearGradient(0, t, 0, base);
         grad.addColorStop(0, this.alpha(s.rgb, .34));
         grad.addColorStop(.6, this.alpha(s.rgb, .08));
@@ -191,15 +194,22 @@ class AreaChart {
         ctx.beginPath(); curve(ctx, pts);
         ctx.lineTo(pts[pts.length - 1].x, base); ctx.lineTo(pts[0].x, base); ctx.closePath();
         ctx.fillStyle = grad; ctx.fill();
-        ctx.shadowColor = NO_GLOW ? 'transparent' : this.alpha(s.rgb, .5); ctx.shadowBlur = NO_GLOW ? 0 : 14; ctx.shadowOffsetY = NO_GLOW ? 0 : 5;
-      } else ctx.setLineDash([5, 6]);
+        ctx.shadowColor = NO_GLOW ? 'transparent' : this.alpha(s.rgb, .5);
+        ctx.shadowBlur = NO_GLOW ? 0 : 14;
+        ctx.shadowOffsetY = NO_GLOW ? 0 : 5;
+      }
       ctx.beginPath(); curve(ctx, pts);
-      ctx.strokeStyle = s.rgb; ctx.lineWidth = s.dashed ? 1.6 : LINE_W; ctx.stroke();
+      ctx.strokeStyle = s.rgb;
+      ctx.lineWidth = s.dashed ? 1.5 : LINE_W;
+      ctx.stroke();
       if (POINTS && !s.dashed) {
-        const rr = SKIN_ID === 'noor' ? 3.4 : 3.8;
-        ctx.fillStyle = SKIN_ID === 'noor' ? '#ffffff' : s.rgb;
+        const rr = NOOR ? 3 : 3.8;
+        ctx.fillStyle = NOOR ? '#ffffff' : s.rgb;
         pts.forEach((p) => { ctx.beginPath(); ctx.arc(p.x, p.y, rr, 0, 6.2832); ctx.fill(); });
-        if (SKIN_ID === 'noor') { ctx.lineWidth = 1.8; for (const p of pts) { ctx.beginPath(); ctx.arc(p.x, p.y, rr, 0, 6.2832); ctx.stroke(); } }
+        if (NOOR) {
+          ctx.strokeStyle = s.rgb; ctx.lineWidth = 1.7;
+          for (const p of pts) { ctx.beginPath(); ctx.arc(p.x, p.y, rr, 0, 6.2832); ctx.stroke(); }
+        }
       }
       ctx.restore();
     });
@@ -303,11 +313,17 @@ const sparkSVG = (values, colorVarName) => {
     d += ' C' + mx + ' ' + pts[i - 1].y.toFixed(1) + ' ' + mx + ' ' + pts[i].y.toFixed(1) + ' ' + pts[i].x.toFixed(1) + ' ' + pts[i].y.toFixed(1);
   }
   const c = cssVar(colorVarName);
+  if (FLAT) {
+    return '<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">' +
+      '<path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="2"' +
+      ' stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" opacity=".9"/></svg>';
+  }
   return '<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">' +
     '<defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1">' +
     '<stop offset="0" stop-color="' + c + '" stop-opacity=".3"/><stop offset="1" stop-color="' + c + '" stop-opacity="0"/></linearGradient></defs>' +
     '<path d="' + d + ' L100 40 L0 40 Z" fill="url(#' + id + ')"/>' +
-    '<path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>';
+    '<path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="2"' +
+    ' stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>';
 };
 
 /* ---------- شمارنده متحرک ---------- */
@@ -508,22 +524,31 @@ const floatTip = (e, html) => {
 const hideFloatTip = () => { const t = $('hmTip'); if (t) t.classList.remove('show'); };
 
 /* ---------- میله‌ها ---------- */
-const renderBars = (data) => {
-  const holder = $('weekBars');
+const renderBars = (data, holderId = 'weekBars') => {
+  const holder = $(holderId);
   if (!holder) return;
-  const max = niceMax(Math.max(...data.map((d) => d.value)) * 1.05);
-  const avg = data.reduce((s, d) => s + d.value, 0) / data.length;
-  const short = (v) => compactFmt.format(v * curFactor());
+  const maxVal = Math.max(...data.map((d) => Math.max(d.value || 0, d.value2 || 0)));
+  const max = niceMax(maxVal * 1.05);
+  const avg = data.reduce((s, d) => s + (d.value || 0), 0) / data.length;
+  const hasTwo = data.some((d) => d.value2 != null);
   holder.classList.remove('in');
+  const col = (d, i) => {
+    const html = [];
+    html.push(el('div', { class: 'bar-fill' + (d.hot ? ' hot' : ''), style: '--bh:' + (d.value / max * 100).toFixed(1) + '%;--d:' + i * 80 + 'ms' }));
+    if (d.value2 != null) html.push(el('div', { class: 'bar-fill b2', style: '--bh:' + (d.value2 / max * 100).toFixed(1) + '%;--d:' + i * 80 + 'ms' }));
+    const tip = hasTwo
+      ? '<b>' + d.label + '</b>: ' + money(d.value) + (d.value2 != null ? ' · ' + money(d.value2) : '')
+      : '<b>' + d.label + '</b>: ' + money(d.value);
+    return el('div', {
+      class: 'bar-col',
+      onmousemove: (e) => floatTip(e, tip),
+      onmouseleave: hideFloatTip,
+    }, html);
+  };
   holder.replaceChildren(
     el('div', { class: 'bars-plot' },
-      [0, 1, 2, 3, 4].map((g) => el('span', { class: 'bars-grid', style: 'bottom:' + g * 25 + '%' }, el('em', {}, short(max * g / 4)))),
-      el('div', { class: 'bars-row' }, data.map((d, i) =>
-        el('div', {
-          class: 'bar-col',
-          onmousemove: (e) => floatTip(e, '<b>' + d.label + '</b>: ' + money(d.value)),
-          onmouseleave: hideFloatTip,
-        }, el('div', { class: 'bar-fill' + (d.hot ? ' hot' : ''), style: '--bh:' + (d.value / max * 100).toFixed(1) + '%;--d:' + i * 80 + 'ms' }, el('b', {}, short(d.value)))))),
+      [0, 1, 2, 3, 4].map((g) => el('span', { class: 'bars-grid', style: 'bottom:' + g * 25 + '%' })),
+      el('div', { class: 'bars-row' }, data.map(col)),
       el('span', { class: 'bars-avg', style: 'bottom:' + (avg / max * 100).toFixed(1) + '%' })),
     el('div', { class: 'bars-x' }, data.map((d) => el('span', {}, d.short))));
   void holder.offsetWidth;

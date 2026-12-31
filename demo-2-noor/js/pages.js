@@ -73,7 +73,7 @@ const renderLive = (tick) => {
   const holder = $('livePages');
   if (!holder.childElementCount) {
     holder.replaceChildren(...LIVE_PAGES.map((p) => el('div', { class: 'live-page' },
-      el('span', { style: 'direction:ltr;font-size:.72rem;width:46%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap', title: p.path }, p.path),
+      el('span', { class: 'path', title: p.path }, p.path),
       el('span', { class: 'meter', style: '--sc:var(--c1)' }, el('i')),
       el('b', { class: 'num' }))));
     void holder.offsetWidth;
@@ -143,6 +143,18 @@ const kpiCard = ({ key, icon, label, value, fmt, delta, colorVar, spark }) => {
 };
 
 renderers.overview = () => {
+  // روند فروش هفته: هفت روز و هفت روز پیش از آن
+  const week = TRAFFIC.slice(-7), prev7 = TRAFFIC.slice(-14, -7);
+  const legend = $('homeBarsLegend');
+  if (legend) legend.replaceChildren(
+    el('span', {}, el('i', { class: 'dot', style: '--lc:var(--c1)' }), 'هفته جاری'),
+    el('span', {}, el('i', { class: 'dot', style: '--lc:var(--c2)' }), 'هفته قبل'));
+  renderBars(week.map((d, i) => ({
+    label: jFmt(new Date(d.date + 'T12:00'), { weekday: 'long', day: 'numeric', month: 'long' }),
+    short: jFmt(new Date(d.date + 'T12:00'), { weekday: 'short' }),
+    value: d.revenue, value2: prev7[i] ? prev7[i].revenue : null,
+  })), 'homeBars');
+
   const days = state.ovDays;
   const cur = periodSlice(days), prev = prevSlice(days);
   const visits = sum(cur, 'visits');

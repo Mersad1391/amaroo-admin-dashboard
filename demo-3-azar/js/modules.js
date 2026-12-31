@@ -89,10 +89,10 @@ const renderProductsPage = () => {
   const list = DB.products;
   const low = list.filter((p) => p.stock < 10).length;
   statCards($('productStats'), [
-    { icon: 'boxIn', c: '--c6', label: 'تعداد محصول', value: list.length, fmt: fmtN, note: 'در فروشگاه' },
-    { icon: 'wallet', c: '--c1', label: 'ارزش موجودی', value: list.reduce((s, p) => s + p.price * p.stock, 0), fmt: moneyShort, note: 'بر اساس قیمت فروش' },
-    { icon: 'cart', c: '--c3', label: 'فروخته‌شده', value: sum(list, 'sold'), fmt: fmtN, note: 'تعداد اقلام' },
-    { icon: 'zap', c: '--c5', label: 'نیاز به تأمین', value: low, fmt: fmtN, note: 'موجودی کمتر از ۱۰' },
+    { icon: 'boxIn', c: '--brand-text', label: 'تعداد محصول', value: list.length, fmt: fmtN, note: 'در فروشگاه' },
+    { icon: 'wallet', c: '--brand-text', label: 'ارزش موجودی', value: list.reduce((s, p) => s + p.price * p.stock, 0), fmt: moneyShort, note: 'بر اساس قیمت فروش' },
+    { icon: 'cart', c: '--brand-text', label: 'فروخته‌شده', value: sum(list, 'sold'), fmt: fmtN, note: 'تعداد اقلام' },
+    { icon: 'zap', c: '--brand-text', label: 'نیاز به تأمین', value: low, fmt: fmtN, note: 'موجودی کمتر از ۱۰' },
   ]);
   chipsFill($('productChips'), [['all', 'همه', list.length], ['low', 'رو به اتمام', low], ['off', 'غیرفعال', list.filter((p) => !p.active).length]],
     PRS.filter, (k) => { PRS.filter = k; renderProductsPage(); });
@@ -108,7 +108,7 @@ const renderProductsPage = () => {
         el('h3', {}, p.name),
         el('b', { class: 'num pc-price' }, money(p.price)),
         el('div', { class: 'pc-row num' }, el('span', {}, 'موجودی: ' + toFa(p.stock)), el('span', {}, 'فروش: ' + toFa(p.sold))),
-        el('div', { style: '--sc:var(--c1)' }, meterBar(p.sold / max * 100)),
+        el('div', { style: '--sc:var(--brand-text)' }, meterBar(p.sold / max * 100)),
         el('div', { class: 'pc-actions' },
           el('button', { type: 'button', class: 'btn btn-soft btn-sm', 'data-act': 'edit' }, 'ویرایش'),
           el('button', { type: 'button', class: 'btn btn-ghost btn-sm', 'data-act': 'toggle' }, p.active ? 'غیرفعال‌سازی' : 'فعال‌سازی'),
@@ -170,10 +170,10 @@ const couponValue = (c) => (c.type === 'percent' ? fmtPct(c.value, 0) : c.type =
 const renderCoupons = () => {
   const list = DB.coupons;
   statCards($('couponStats'), [
-    { icon: 'percent', c: '--c6', label: 'کد فعال', value: list.filter((c) => couponState(c) === 'on').length, fmt: fmtN, note: 'قابل استفاده' },
-    { icon: 'cart', c: '--c1', label: 'دفعات استفاده', value: sum(list, 'used'), fmt: fmtN, note: 'همه کدها' },
-    { icon: 'clock', c: '--c2', label: 'رو به انقضا', value: list.filter((c) => couponState(c) === 'on' && diffToday(c.expires) <= 7).length, fmt: fmtN, note: 'تا یک هفته دیگر' },
-    { icon: 'ban', c: '--c5', label: 'منقضی', value: list.filter((c) => couponState(c) === 'expired').length, fmt: fmtN, note: 'دیگر کار نمی‌کند' },
+    { icon: 'percent', c: '--brand-text', label: 'کد فعال', value: list.filter((c) => couponState(c) === 'on').length, fmt: fmtN, note: 'قابل استفاده' },
+    { icon: 'cart', c: '--brand-text', label: 'دفعات استفاده', value: sum(list, 'used'), fmt: fmtN, note: 'همه کدها' },
+    { icon: 'clock', c: '--brand-text', label: 'رو به انقضا', value: list.filter((c) => couponState(c) === 'on' && diffToday(c.expires) <= 7).length, fmt: fmtN, note: 'تا یک هفته دیگر' },
+    { icon: 'ban', c: '--brand-text', label: 'منقضی', value: list.filter((c) => couponState(c) === 'expired').length, fmt: fmtN, note: 'دیگر کار نمی‌کند' },
   ]);
   $('couponGrid').replaceChildren(...(list.length ? list.map((c, i) => {
     const [cls, word] = COUPON_LABEL[couponState(c)];
@@ -243,7 +243,7 @@ inits.coupons = () => {
 /* =====================================================
    تقویم محتوا — calendar.html
    ===================================================== */
-const EVENT_TYPES = { post: ['انتشار محتوا', '--c1'], mail: ['خبرنامه', '--c6'], sale: ['کمپین فروش', '--c2'], meet: ['جلسه', '--c3'] };
+const EVENT_TYPES = { post: ['انتشار محتوا', '--brand-text'], mail: ['خبرنامه', '--brand-text'], sale: ['کمپین فروش', '--brand-text'], meet: ['جلسه', '--brand-text'] };
 const jParts = (d) => {
   const parts = new Intl.DateTimeFormat('en-US-u-ca-persian', { year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(d);
   const get = (t) => parseInt(parts.find((p) => p.type === t).value, 10);
@@ -613,18 +613,18 @@ const monthlyData = () => {
   });
 };
 const EXPENSES = [
-  { label: 'خرید کالا', share: 58, c: 'var(--c1)' }, { label: 'تبلیغات', share: 14, c: 'var(--c2)' }, { label: 'حقوق و دستمزد', share: 18, c: 'var(--c6)' },
-  { label: 'ارسال و بسته‌بندی', share: 7, c: 'var(--c3)' }, { label: 'سرور و ابزار', share: 3, c: 'var(--c5)' },
+  { label: 'خرید کالا', share: 58, c: 'var(--brand)' }, { label: 'تبلیغات', share: 14, c: 'var(--brand)' }, { label: 'حقوق و دستمزد', share: 18, c: 'var(--brand)' },
+  { label: 'ارسال و بسته‌بندی', share: 7, c: 'var(--brand)' }, { label: 'سرور و ابزار', share: 3, c: 'var(--brand)' },
 ];
 
 const renderFinance = () => {
   const months = monthlyData();
   const income = sum(months, 'income'), cost = sum(months, 'cost'), orders = sum(months, 'orders');
   statCards($('financeStats'), [
-    { icon: 'wallet', c: '--c1', label: 'درآمد شش ماه', value: income, fmt: moneyShort, note: fmtN(orders) + ' سفارش' },
-    { icon: 'down', c: '--c5', label: 'هزینه‌ها', value: cost, fmt: moneyShort, note: 'خرید، تبلیغ و حقوق' },
-    { icon: 'up', c: '--c3', label: 'سود خالص', value: income - cost, fmt: moneyShort, note: 'درآمد منهای هزینه' },
-    { icon: 'percent', c: '--c6', label: 'حاشیه سود', value: (income - cost) / income * 100, fmt: (v) => fmtPct(v, 1), note: 'سهم سود از فروش' },
+    { icon: 'wallet', c: '--brand-text', label: 'درآمد شش ماه', value: income, fmt: moneyShort, note: fmtN(orders) + ' سفارش' },
+    { icon: 'down', c: '--brand-text', label: 'هزینه‌ها', value: cost, fmt: moneyShort, note: 'خرید، تبلیغ و حقوق' },
+    { icon: 'up', c: '--brand-text', label: 'سود خالص', value: income - cost, fmt: moneyShort, note: 'درآمد منهای هزینه' },
+    { icon: 'percent', c: '--brand-text', label: 'حاشیه سود', value: (income - cost) / income * 100, fmt: (v) => fmtPct(v, 1), note: 'سهم سود از فروش' },
   ]);
   const max = niceMax(Math.max(...months.map((m) => m.income)) * 1.05);
   const short = (v) => compactFmt.format(v * curFactor());

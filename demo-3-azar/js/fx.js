@@ -52,7 +52,7 @@ const openCustomizer = () => {
   ], [
     el('button', {
       type: 'button', class: 'btn btn-ghost',
-      onclick: () => { Object.keys(LOOKS).forEach((k) => delete UI[k]); saveUI(); applyLooks(); applyAccent('teal'); openCustomizer(); },
+      onclick: () => { Object.keys(LOOKS).forEach((k) => delete UI[k]); saveUI(); applyLooks(); applyAccent('gold'); openCustomizer(); },
     }, 'بازنشانی'),
     el('button', { type: 'button', class: 'btn btn-primary', onclick: closeDrawer }, 'تمام'),
   ]);
@@ -184,7 +184,7 @@ const confetti = () => {
   document.body.append(cv);
   const ctx = cv.getContext('2d');
   cv.width = innerWidth; cv.height = innerHeight;
-  const colors = ['--brand', '--c2', '--c3', '--c5', '--c6'].map((v) => cssVar(v));
+  const colors = ['--brand', '--brand-2', '--sb-acc', '--brand', '--brand-2'].map((v) => cssVar(v));
   const parts = Array.from({ length: 170 }, (_, i) => {
     const fromRight = i % 2 === 1;
     return {
@@ -222,22 +222,7 @@ document.addEventListener('pointerdown', (e) => {
   target.append(dot);
   setTimeout(() => dot.remove(), 700);
 });
-document.addEventListener('pointermove', (e) => {
-  const card = e.target.closest && e.target.closest('.card');
-  if (!card) return;
-  const r = card.getBoundingClientRect();
-  const x = e.clientX - r.left, y = e.clientY - r.top;
-  card.style.setProperty('--mx', x + 'px');
-  card.style.setProperty('--my', y + 'px');
-  if (card.matches('button.kpi')) {
-    card.style.setProperty('--rx', ((.5 - y / r.height) * 10).toFixed(2) + 'deg');
-    card.style.setProperty('--ry', ((x / r.width - .5) * 10).toFixed(2) + 'deg');
-  }
-}, { passive: true });
-document.addEventListener('pointerout', (e) => {
-  const card = e.target.closest && e.target.closest('button.kpi');
-  if (card && !card.contains(e.relatedTarget)) { card.style.removeProperty('--rx'); card.style.removeProperty('--ry'); }
-});
+
 
 /* ---------- اجزای اضافه پوسته: منوی موبایل، دکمه خرید، دکمه‌های شناور ---------- */
 const initShellExtras = () => {
@@ -250,10 +235,6 @@ const initShellExtras = () => {
     tab('overview', 'خانه'), tab('analytics', 'آمار'), tab('orders', 'سفارش‌ها'), tab('posts', 'نوشته‌ها'),
     el('button', { type: 'button', onclick: () => $('menuBtn').click() }, el('span', { html: svg('menu', 21) }), el('span', {}, 'منو'))));
 
-  document.querySelector('.sb-foot').before(el('div', { class: 'sb-cta' },
-    el('b', {}, 'آذر، برای سایت شما'),
-    el('p', {}, 'همه صفحه‌ها، تم‌ها و نمودارها'),
-    el('button', { type: 'button', onclick: () => { closeMobileNav(); openOffer(); } }, 'امکانات و خرید قالب')));
   $('searchTrigger').addEventListener('click', openPalette);
 
   const bar = el('div', { class: 'scroll-progress', 'aria-hidden': 'true' });
@@ -284,10 +265,10 @@ const PAGE_STATS = {
       const open = DB.orders.filter((o) => o.status === 'pending' || o.status === 'processing').length;
       const total = sum(sold, 'total');
       return [
-        { icon: 'wallet', c: '--c1', label: 'فروش (بدون لغوشده)', value: total, fmt: moneyShort, note: toFa(sold.length) + ' سفارش', p: share(sold.length, DB.orders.length) },
-        { icon: 'cart', c: '--c6', label: 'میانگین سبد خرید', value: sold.length ? total / sold.length : 0, fmt: moneyShort, note: 'برای هر سفارش', p: null },
-        { icon: 'clock', c: '--c2', label: 'در انتظار اقدام', value: open, fmt: fmtN, note: 'پرداخت یا ارسال', p: share(open, DB.orders.length) },
-        { icon: 'check', c: '--c3', label: 'نرخ تحویل', value: share(done, DB.orders.length), fmt: (v) => fmtPct(v, 0), note: toFa(done) + ' تحویل‌شده', p: share(done, DB.orders.length) },
+        { icon: 'wallet', c: '--brand-text', label: 'فروش (بدون لغوشده)', value: total, fmt: moneyShort, note: toFa(sold.length) + ' سفارش', p: share(sold.length, DB.orders.length) },
+        { icon: 'cart', c: '--brand-text', label: 'میانگین سبد خرید', value: sold.length ? total / sold.length : 0, fmt: moneyShort, note: 'برای هر سفارش', p: null },
+        { icon: 'clock', c: '--brand-text', label: 'در انتظار اقدام', value: open, fmt: fmtN, note: 'پرداخت یا ارسال', p: share(open, DB.orders.length) },
+        { icon: 'check', c: '--brand-text', label: 'نرخ تحویل', value: share(done, DB.orders.length), fmt: (v) => fmtPct(v, 0), note: toFa(done) + ' تحویل‌شده', p: share(done, DB.orders.length) },
       ];
     },
   },
@@ -298,10 +279,10 @@ const PAGE_STATS = {
       const count = (s) => DB.posts.filter((p) => p.status === s).length;
       const views = sum(DB.posts, 'views'), live = count('published');
       return [
-        { icon: 'file', c: '--c6', label: 'کل نوشته‌ها', value: all, fmt: fmtN, note: 'در همه دسته‌ها', p: null },
-        { icon: 'eye', c: '--c1', label: 'مجموع بازدید', value: views, fmt: fmtN, note: 'میانگین ' + fmtN(live ? views / live : 0) + ' برای هر نوشته', p: null },
-        { icon: 'check', c: '--c3', label: 'منتشرشده', value: live, fmt: fmtN, note: fmtPct(share(live, all), 0) + ' از کل', p: share(live, all) },
-        { icon: 'edit', c: '--c2', label: 'پیش‌نویس و بررسی', value: count('draft') + count('review'), fmt: fmtN, note: toFa(count('review')) + ' منتظر تأیید', p: share(count('draft') + count('review'), all) },
+        { icon: 'file', c: '--brand-text', label: 'کل نوشته‌ها', value: all, fmt: fmtN, note: 'در همه دسته‌ها', p: null },
+        { icon: 'eye', c: '--brand-text', label: 'مجموع بازدید', value: views, fmt: fmtN, note: 'میانگین ' + fmtN(live ? views / live : 0) + ' برای هر نوشته', p: null },
+        { icon: 'check', c: '--brand-text', label: 'منتشرشده', value: live, fmt: fmtN, note: fmtPct(share(live, all), 0) + ' از کل', p: share(live, all) },
+        { icon: 'edit', c: '--brand-text', label: 'پیش‌نویس و بررسی', value: count('draft') + count('review'), fmt: fmtN, note: toFa(count('review')) + ' منتظر تأیید', p: share(count('draft') + count('review'), all) },
       ];
     },
   },
@@ -311,10 +292,10 @@ const PAGE_STATS = {
       const all = DB.comments.length;
       const count = (s) => DB.comments.filter((c) => c.status === s).length;
       return [
-        { icon: 'msg', c: '--c6', label: 'کل دیدگاه‌ها', value: all, fmt: fmtN, note: 'روی همه نوشته‌ها', p: null },
-        { icon: 'clock', c: '--c2', label: 'در انتظار بررسی', value: count('pending'), fmt: fmtN, note: 'منتظر اقدام شما', p: share(count('pending'), all) },
-        { icon: 'check', c: '--c3', label: 'تأییدشده', value: count('approved'), fmt: fmtN, note: fmtPct(share(count('approved'), all), 0) + ' از کل', p: share(count('approved'), all) },
-        { icon: 'ban', c: '--c5', label: 'اسپم', value: count('spam'), fmt: fmtN, note: fmtPct(share(count('spam'), all), 0) + ' از کل', p: share(count('spam'), all) },
+        { icon: 'msg', c: '--brand-text', label: 'کل دیدگاه‌ها', value: all, fmt: fmtN, note: 'روی همه نوشته‌ها', p: null },
+        { icon: 'clock', c: '--brand-text', label: 'در انتظار بررسی', value: count('pending'), fmt: fmtN, note: 'منتظر اقدام شما', p: share(count('pending'), all) },
+        { icon: 'check', c: '--brand-text', label: 'تأییدشده', value: count('approved'), fmt: fmtN, note: fmtPct(share(count('approved'), all), 0) + ' از کل', p: share(count('approved'), all) },
+        { icon: 'ban', c: '--brand-text', label: 'اسپم', value: count('spam'), fmt: fmtN, note: fmtPct(share(count('spam'), all), 0) + ' از کل', p: share(count('spam'), all) },
       ];
     },
   },
@@ -326,10 +307,10 @@ const PAGE_STATS = {
       const fresh = DB.users.filter((u) => Date.now() - new Date(u.joined).getTime() < 30 * 864e5).length;
       const team = DB.users.filter((u) => u.role !== 'customer').length;
       return [
-        { icon: 'users', c: '--c6', label: 'کل کاربران', value: all, fmt: fmtN, note: 'ثبت‌نام‌شده', p: null },
-        { icon: 'check', c: '--c3', label: 'فعال', value: active, fmt: fmtN, note: fmtPct(share(active, all), 0) + ' از کل', p: share(active, all) },
-        { icon: 'zap', c: '--c2', label: 'عضو تازه', value: fresh, fmt: fmtN, note: 'در ۳۰ روز اخیر', p: share(fresh, all) },
-        { icon: 'star', c: '--c1', label: 'تیم سایت', value: team, fmt: fmtN, note: 'مدیر و نویسنده', p: share(team, all) },
+        { icon: 'users', c: '--brand-text', label: 'کل کاربران', value: all, fmt: fmtN, note: 'ثبت‌نام‌شده', p: null },
+        { icon: 'check', c: '--brand-text', label: 'فعال', value: active, fmt: fmtN, note: fmtPct(share(active, all), 0) + ' از کل', p: share(active, all) },
+        { icon: 'zap', c: '--brand-text', label: 'عضو تازه', value: fresh, fmt: fmtN, note: 'در ۳۰ روز اخیر', p: share(fresh, all) },
+        { icon: 'star', c: '--brand-text', label: 'تیم سایت', value: team, fmt: fmtN, note: 'مدیر و نویسنده', p: share(team, all) },
       ];
     },
   },
@@ -489,72 +470,10 @@ const initBoard = () => {
   show(view);
 };
 
-/* ---------- هیرو و ناوبری بخش‌های صفحه اصلی ---------- */
-const initHero = () => {
-  const title = $('todayHello');
-  // فقط کلمه‌ها جدا می‌شوند تا اتصال حروف فارسی حفظ شود
-  title.replaceChildren(...title.textContent.trim().split(/\s+/).flatMap((word, i) => [el('span', { class: 'w', style: '--i:' + i }, word), ' ']));
-
-  // امتحان تم‌ها درست در اولین نگاه
-  document.querySelector('.hero-actions').after(el('div', { class: 'try-row' },
-    el('span', {}, 'رنگ داشبورد را امتحان کنید:'),
-    ACCENTS.map((a) => el('button', {
-      type: 'button', class: 'try-dot' + (currentAccent().id === a.id ? ' sel' : ''), 'data-accent-btn': a.id,
-      title: 'تم ' + a.label, 'aria-label': 'تم ' + a.label, style: '--d1:' + a.d1 + ';--d2:' + a.d2,
-      onclick: (e) => switchAccent(a.id, e.currentTarget),
-    }))));
-
-  const live = $('heroLive');
-  rollTo(live, state.live);
-  setInterval(() => rollTo(live, state.live), 2200);
-
-  // رویدادهای نمونه؛ در سایت واقعی با رویدادهای سرور جایگزین شود
-  const text = $('tickerText');
-  const cities = ['تهران', 'اصفهان', 'شیراز', 'مشهد', 'تبریز', 'کرج', 'رشت', 'اهواز'];
-  const names = DB.orders.flatMap((o) => o.items.map((it) => it.name));
-  const products = names.length ? names : ['هدفون بی‌سیم مدل AirPro'];
-  const pick = (list) => list[Math.floor(Math.random() * list.length)];
-  const templates = [
-    () => 'کاربری از ' + pick(cities) + '، «' + pick(products) + '» را به سبد خرید اضافه کرد',
-    () => 'بازدیدکننده‌ای از ' + pick(cities) + ' در حال دیدن «' + pick(products) + '» است',
-    () => 'عضو تازه‌ای از ' + pick(cities) + ' در خبرنامه ثبت‌نام کرد',
-  ];
-  const next = () => {
-    text.textContent = pick(templates)();
-    if (!reduced()) text.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 500, easing: EASE });
-  };
-  next();
-  setInterval(() => { if (!document.hidden) next(); }, 4000);
-};
-
-const initSecNav = () => {
-  const nav = $('secNav');
-  if (!nav) return;
-  const links = $$('a', nav), ind = nav.querySelector('.ind');
-  const sections = links.map((a) => document.querySelector(a.getAttribute('href')));
-  const spy = () => {
-    const line = innerHeight * .45;
-    let i = sections.reduce((best, s, k) => (s.getBoundingClientRect().top < line ? k : best), 0);
-    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) i = sections.length - 1;
-    ind.style.left = links[i].offsetLeft + 'px';
-    ind.style.width = links[i].offsetWidth + 'px';
-    links.forEach((l, k) => l.classList.toggle('on', k === i));
-  };
-  links.forEach((a, k) => a.addEventListener('click', (e) => {
-    e.preventDefault();
-    sections[k].scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' });
-  }));
-  addEventListener('scroll', spy, { passive: true });
-  addEventListener('resize', spy);
-  if (document.fonts) document.fonts.ready.then(spy);
-  spy();
-};
-
 /* ---------- راه‌اندازی ---------- */
 function initFx() {
   initShellExtras();
   initPageHead();
   initTableLabels();
   if (state.route === 'orders') initBoard();
-  if (state.route === 'overview') { initHero(); initSecNav(); }
 }

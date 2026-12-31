@@ -41,15 +41,9 @@
 @keyframes beacon { 50% { opacity: .3; } }
 
 
-.user-btn { position: relative; width: 46px; height: 46px; flex: none; border-radius: 50%; padding: 2px; display: grid; place-items: center; }
-.user-btn::before {
-  content: ""; position: absolute; inset: 0; border-radius: 50%;
-  background: conic-gradient(from 0deg, var(--brand), var(--c2), var(--c5), var(--brand));
-  animation: rotate 10s linear infinite;
-}
-.user-btn .avatar { position: relative; width: 40px; height: 40px; border: 2px solid var(--surface); transition: transform .4s var(--spring); }
-.user-btn:hover .avatar { transform: scale(1.1) rotate(-6deg); }
-.user-btn::after { content: ""; position: absolute; bottom: 1px; inset-inline-end: 1px; width: 12px; height: 12px; border-radius: 50%; background: #22c55e; border: 2px solid var(--surface); }
+.user-btn { position: relative; width: 42px; height: 42px; flex: none; border-radius: 50%; padding: 0; display: grid; place-items: center; }
+.user-btn .avatar { position: relative; width: 42px; height: 42px; }
+.user-btn::after { content: ""; position: absolute; bottom: 0; inset-inline-end: 0; width: 11px; height: 11px; border-radius: 50%; background: #22c55e; border: 2.5px solid var(--surface); }
 @keyframes rotate { to { transform: rotate(360deg); } }
 .um-head { display: flex; gap: 12px; align-items: center; padding: 16px; border-bottom: 1px solid var(--border); background: linear-gradient(135deg, var(--brand-soft), transparent); }
 .um-head .um-av { width: 54px; height: 54px; }

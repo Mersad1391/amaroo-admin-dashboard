@@ -37,11 +37,6 @@ const emptyBox = (title, sub) => el('div', { class: 'empty' },
 /* =====================================================
    نمای کلی — index.html
    ===================================================== */
-const DEVICES = [
-  { label: 'موبایل', share: .62, colorVar: '--c1', icon: 'phone' },
-  { label: 'دسکتاپ', share: .31, colorVar: '--c2', icon: 'monitor' },
-  { label: 'تبلت', share: .07, colorVar: '--c4', icon: 'tablet' },
-];
 const SOURCES = [
   { label: 'جستجوی گوگل', share: 44, icon: 'globe', c: 'var(--c1)' },
   { label: 'ورود مستقیم', share: 27, icon: 'zap', c: 'var(--c2)' },
@@ -49,48 +44,12 @@ const SOURCES = [
   { label: 'ایمیل', share: 8, icon: 'mail', c: 'var(--c4)' },
   { label: 'سایت‌های ارجاع‌دهنده', share: 5, icon: 'boxIn', c: 'var(--c3)' },
 ];
-const LIVE_PAGES = [
-  { path: '/products/airpro-headphone', share: .34 },
-  { path: '/blog/seo-guide-1404', share: .22 },
-  { path: '/category/accessories', share: .15 },
-];
-
-// tick یعنی فقط یک نمونه جدید رسیده و نوار باید یک خانه جلو برود
-const renderLive = (tick) => {
-  rollTo($('liveNow'), state.live);
-  const strip = $('liveBars'), size = state.liveHist.length;
-  const bar = (v) => el('i', { style: 'height:' + Math.round(v / 140 * 100) + '%' });
-  if (!tick || strip.childElementCount !== size) strip.replaceChildren(...state.liveHist.map(bar));
-  else {
-    const b = bar(state.live);
-    strip.firstChild.remove();
-    strip.append(b);
-    if (!reduced()) {
-      strip.animate([{ transform: 'translateX(' + strip.clientWidth / size + 'px)' }, { transform: 'none' }], { duration: 700, easing: EASE });
-      b.animate([{ transform: 'scaleY(0)' }, { transform: 'none' }], { duration: 700, easing: EASE });
-    }
-  }
-  const holder = $('livePages');
-  if (!holder.childElementCount) {
-    holder.replaceChildren(...LIVE_PAGES.map((p) => el('div', { class: 'live-page' },
-      el('span', { style: 'direction:ltr;font-size:.72rem;width:46%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap', title: p.path }, p.path),
-      el('span', { class: 'meter', style: '--sc:var(--c1)' }, el('i')),
-      el('b', { class: 'num' }))));
-    void holder.offsetWidth;
-  }
-  LIVE_PAGES.forEach((p, i) => {
-    const cnt = Math.max(1, Math.round(state.live * p.share * (0.85 + Math.random() * 0.3)));
-    holder.children[i].querySelector('i').style.width = Math.min(100, cnt / 45 * 100) + '%';
-    holder.children[i].querySelector('b').textContent = toFa(cnt);
-  });
-};
-
 /* ---------- نمودار اصلی؛ شاخص آن از کارت‌های بالا انتخاب می‌شود ---------- */
 const METRICS = {
-  visits: { label: 'بازدید', colorVar: '--c1', get: (d) => d.visits, fmt: fmtN },
-  revenue: { label: 'فروش', colorVar: '--c2', get: (d) => d.revenue, fmt: moneyShort, axis: (v) => compactFmt.format(v * curFactor()) },
-  orders: { label: 'سفارش', colorVar: '--c6', get: (d) => d.orders, fmt: fmtN },
-  conv: { label: 'نرخ تبدیل', colorVar: '--c3', get: (d) => d.orders / d.visits * 100, fmt: (v) => fmtPct(v), axis: (v) => fmtPct(v, 1) },
+  visits: { label: 'بازدید', colorVar: '--brand', get: (d) => d.visits, fmt: fmtN },
+  revenue: { label: 'فروش', colorVar: '--brand', get: (d) => d.revenue, fmt: moneyShort, axis: (v) => compactFmt.format(v * curFactor()) },
+  orders: { label: 'سفارش', colorVar: '--brand', get: (d) => d.orders, fmt: fmtN },
+  conv: { label: 'نرخ تبدیل', colorVar: '--brand', get: (d) => d.orders / d.visits * 100, fmt: (v) => fmtPct(v), axis: (v) => fmtPct(v, 1) },
 };
 let mainChart = null;
 const fridays = (list) => (list.length > 30 ? [] : list.flatMap((d, i) => (new Date(d.date + 'T12:00').getDay() === 5 ? [i] : [])));
@@ -105,8 +64,7 @@ function renderTraffic() {
     { key: 'cur', label: m.label, colorVar: m.colorVar, data: vals },
     { key: 'prev', label: 'دوره قبل', colorVar: '--c8', data: prev.map(m.get), dashed: true },
   ], { fullLabels: cur.map((d) => fmtDateFull(d.date)), fmt: m.fmt, axisFmt: m.axis, bands: fridays(cur) });
-  $('trafficTitle').textContent = 'روند ' + m.label;
-  $('trafficRange').textContent = fmtDate(cur[0].date) + ' تا ' + fmtDate(cur[cur.length - 1].date);
+  // عنوان و دامنه را renderChartHeader می‌کند؛ اینجا فقط aria-pressed را ثابت می‌کنیم
   $$('#kpiGrid [data-metric]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.metric === state.metric)));
   const hi = vals.indexOf(Math.max(...vals)), lo = vals.indexOf(Math.min(...vals));
   const stat = (label, v, note) => el('div', {}, el('span', {}, label), el('b', { class: 'num' }, m.fmt(v)), note ? el('small', {}, note) : null);
@@ -116,30 +74,101 @@ function renderTraffic() {
     stat('ضعیف‌ترین روز', vals[lo], fmtDate(cur[lo].date)));
 }
 
-/* ---------- کارت KPI ---------- */
+/* ---------- کارت KPI (پاستلی، مطابق عکس مرجع) ---------- */
 const lastKpi = {}; // مقدار قبلی هر شاخص تا شمارنده از همان‌جا ادامه دهد
-const kpiCard = ({ key, icon, label, value, fmt, delta, colorVar, spark }) => {
+const kpiCard = ({ key, icon, label, value, fmt, delta }) => {
   const valNode = el('span', { class: 'kpi-val num' }, fmt(lastKpi[key] || 0));
   valNode._cur = lastKpi[key] || 0;
   lastKpi[key] = value;
   const up = delta >= 0;
   const card = el('button', {
-    type: 'button', class: 'card kpi', style: '--k:var(' + colorVar + ')', 'data-metric': key,
+    type: 'button', class: 'card kpi', 'data-metric': key, style: '--k:var(--brand-text)',
     'aria-pressed': String(state.metric === key), title: 'نمایش ' + label + ' در نمودار',
     'aria-label': label + '، ' + fmt(value) + '، ' + (up ? 'بیشتر' : 'کمتر') + ' ' + fmtPct(Math.abs(delta), 1) + ' نسبت به دوره قبل',
     onclick: () => { state.metric = key; renderTraffic(); },
   },
-    el('span', { class: 'kpi-top' },
-      el('span', { class: 'kpi-ico', html: svg(icon, 21) }),
-      el('span', {}, label)),
+    el('span', { class: 'kpi-ico', html: svg(icon, 19) }),
+    el('span', { class: 'kpi-label' }, label),
     valNode,
     el('span', { class: 'kpi-foot' },
-      el('span', { class: 'delta ' + (up ? 'up' : 'down'), html: svg(up ? 'arrowUp' : 'arrowDown', 12, 2.6) + fmtPct(Math.abs(delta), 1) }),
-      el('small', {}, 'نسبت به دوره قبل')),
-    el('span', { class: 'kpi-spark', html: sparkSVG(spark, colorVar) })
+      el('span', { class: 'delta ' + (up ? 'up' : 'down'), html: svg(up ? 'arrowUp' : 'arrowDown', 12, 2.8) + fmtPct(Math.abs(delta), 1) }),
+      el('small', {}, 'نسبت به دوره قبل'))
   );
   requestAnimationFrame(() => countUp(valNode, value, fmt));
   return card;
+};
+
+/* ---------- نمودار: عنوان و دامنه‌ی نمایش ---------- */
+function renderChartHeader() {
+  const m = METRICS[state.metric];
+  $('trafficTitle').textContent = state.metric === 'revenue' ? 'فروش کلی' : 'روند ' + m.label;
+  const days = state.ovDays;
+  const cur = periodSlice(days);
+  $('trafficRange').textContent = fmtDate(cur[0].date) + ' تا ' + fmtDate(cur[cur.length - 1].date);
+}
+
+/* ---------- کارت סטاتیک (بدون صداقتِ کلیک) ---------- */
+const statCard = ({ icon, label, value, fmt, note }) => {
+  return el('div', { class: 'card kpi static', style: '--k:var(--brand-text)', title: label, 'aria-label': label + ': ' + fmt(value) },
+    el('span', { class: 'kpi-ico', html: svg(icon, 19) }),
+    el('span', { class: 'kpi-label' }, label),
+    el('span', { class: 'kpi-val num' }, fmt(value)),
+    el('span', { class: 'kpi-foot' }, el('small', {}, note))
+  );
+};
+
+/* ---------- هیرو: فروش کل + نمودار طلایی ---------- */
+const smoothPath = (pts) => {
+  let d = 'M' + pts[0][0].toFixed(1) + ' ' + pts[0][1].toFixed(1);
+  for (let i = 1; i < pts.length; i++) {
+    const mx = ((pts[i - 1][0] + pts[i][0]) / 2).toFixed(1);
+    d += ' C' + mx + ' ' + pts[i - 1][1].toFixed(1) + ' ' + mx + ' ' + pts[i][1].toFixed(1) + ' ' + pts[i][0].toFixed(1) + ' ' + pts[i][1].toFixed(1);
+  }
+  return d;
+};
+
+const dashHeroSpark = (cur) => {
+  const box = $('heroChart');
+  if (!box) return;
+  const vals = cur.map((d) => d.revenue);
+  if (vals.length < 2) { box.innerHTML = ''; return; }
+  const max = Math.max(...vals), min = Math.min(...vals);
+  const n = vals.length, W = 320, H = 100, pad = 4;
+  const pts = vals.map((v, i) => [pad + (i / (n - 1)) * (W - pad * 2), H - 12 - ((v - min) / Math.max(1, max - min)) * (H - 34)]);
+  const line = smoothPath(pts);
+  const area = line + ' L' + (W - pad).toFixed(1) + ' ' + (H - 2).toFixed(1) + ' L' + pad.toFixed(1) + ' ' + (H - 2).toFixed(1) + ' Z';
+  const last = pts[pts.length - 1];
+  box.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true">'
+    + '<defs><linearGradient id="dashHeroFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" class="dash-hero-stop-1"/><stop offset="55%" class="dash-hero-stop-mid"/><stop offset="100%" class="dash-hero-stop-2"/></linearGradient></defs>'
+    + '<line class="dash-hero-base" x1="' + pad + '" y1="' + (H - 2) + '" x2="' + (W - pad) + '" y2="' + (H - 2) + '"/>'
+    + '<path class="dash-hero-area" d="' + area + '"/>'
+    + '<path class="dash-hero-line" d="' + line + '"/>'
+    + '<circle class="dash-hero-halo" cx="' + last[0].toFixed(1) + '" cy="' + last[1].toFixed(1) + '" r="10"/>'
+    + '<circle class="dash-hero-dot" cx="' + last[0].toFixed(1) + '" cy="' + last[1].toFixed(1) + '" r="4.5"/>'
+    + '</svg>';
+};
+
+const renderHero = (revenue, prevRevenue, cur) => {
+  const delta = pctChange(revenue, prevRevenue);
+  const up = delta >= 0;
+  $('heroRevenue').textContent = money(revenue);
+  $('heroDelta').innerHTML = up ? '▲ ' + fmtPct(Math.abs(delta), 1) + ' نسبت به دوره قبل' : '▼ ' + fmtPct(Math.abs(delta), 1) + ' نسبت به دوره قبل';
+  $('heroDelta').classList.toggle('down', !up);
+  $('heroPill').textContent = (up ? '+' : '−') + moneyShort(Math.abs(revenue - prevRevenue));
+  dashHeroSpark(cur);
+};
+
+const renderCelebrate = (cur) => {
+  const box = $('celebrate');
+  if (!box) return;
+  const revenue = sum(cur, 'revenue');
+  const prevRev = sum(prevSlice(state.ovDays), 'revenue');
+  const d = pctChange(revenue, prevRev);
+  const up = d >= 0;
+  $('celebrateTitle').textContent = up ? 'تبریک!' : 'هنوز در مسیرِ رفتن هستیم';
+  $('celebrateText').textContent = up
+    ? 'فروش ' + moneyShort(revenue) + ' در ' + toFa(state.ovDays) + ' روز — ' + fmtPct(Math.abs(d), 1) + ' بهتر از دوره‌ی قبل. با همین روند، هدف ماه کامل می‌شود.'
+    : 'فروش ' + moneyShort(revenue) + ' در ' + toFa(state.ovDays) + ' روز — ' + fmtPct(Math.abs(d), 1) + ' کمتر از دوره‌ی قبل. کمی فشار بیشتر بدهیم تا رشد را برگردانیم.';
 };
 
 renderers.overview = () => {
@@ -149,54 +178,45 @@ renderers.overview = () => {
   const revenue = sum(cur, 'revenue');
   const orders = sum(cur, 'orders');
   $$('#ovPeriod [data-days]').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.days === days)));
+  $('weekRangeLabel').textContent = 'آخرین ' + toFa(days) + ' روز';
 
   const card = (key, icon, label, value, delta) => kpiCard({
-    key, icon, label, value, delta, fmt: METRICS[key].fmt, colorVar: METRICS[key].colorVar, spark: cur.map(METRICS[key].get),
+    key, icon, label, value, delta, fmt: METRICS[key].fmt,
   });
+  const activeUsers = DB.users.filter((u) => u.active).length;
   $('kpiGrid').replaceChildren(
     card('visits', 'eye', 'بازدید سایت', visits, trendOf(cur, prev, 'visits')),
     card('revenue', 'wallet', 'فروش کل', revenue, trendOf(cur, prev, 'revenue')),
     card('orders', 'cart', 'سفارش‌ها', orders, trendOf(cur, prev, 'orders')),
-    card('conv', 'percent', 'نرخ تبدیل', convOf(cur), pctChange(convOf(cur), convOf(prev)))
+    card('conv', 'percent', 'نرخ تبدیل', convOf(cur), pctChange(convOf(cur), convOf(prev))),
+    statCard({ icon: 'clock', label: 'میانگین سفارش', value: revenue / Math.max(1, orders), fmt: moneyShort, note: 'ارزش متوسط هر سفارش' }),
+    statCard({ icon: 'users', label: 'کاربران فعال', value: activeUsers, fmt: fmtN, note: 'از ' + toFa(DB.users.length) + ' عضو کل' })
   );
+  renderHero(revenue, sum(prev, 'revenue'), cur);
+  renderCelebrate(cur);
+  renderChartHeader();
   renderTraffic();
-  renderGoal();
-  renderFunnel(cur);
-
-  renderDonut(DEVICES.map((d) => ({ label: d.label, value: Math.round(visits * d.share), colorVar: d.colorVar })), 'کل بازدید');
-
-  const srcHolder = $('sourcesList');
-  srcHolder.replaceChildren(...SOURCES.map((s) => {
-    const meter = meterBar(s.share);
-    return el('div', { class: 'src-row', style: '--sc:' + s.c },
-      el('div', { class: 'src-top' },
-        el('span', { class: 'src-ico', html: svg(s.icon, 15) }),
-        el('span', {}, s.label),
-        el('b', { class: 'num' }, toFa(s.share) + '٪'),
-        el('small', { class: 'num' }, fmtN(visits * s.share / 100))),
-      meter);
-  }));
+  // نمودار دایره‌ای منابع ترافیک
+  {
+    const visitTotal = sum(cur, 'visits');
+    renderDonut(SOURCES.map((s, i) => ({ label: s.label, value: Math.round(visitTotal * s.share / 100), colorVar: '--brand', alpha: [1, .84, .66, .48, .32][i] || .8 })), 'بازدید', {
+      holder: 'srcDonut', legend: 'srcDonutLegend', val: 'srcDonutVal', lbl: 'srcDonutLbl',
+    });
+  }
 
   const recent = DB.orders.slice().sort((a, b) => b.date.localeCompare(a.date)).slice(0, 6);
   $('recentOrdersBody').replaceChildren(...recent.map((o) => {
     const st = ORDER_STATUS[o.status];
+    const item = o.items.map((it) => it.name).join('، ');
     return el('tr', { style: 'cursor:pointer', onclick: () => navigateToOrder(o.id) },
       el('td', { class: 'num', style: 'font-weight:700;color:var(--brand-text)' }, '#' + toFa(o.id)),
       el('td', {}, el('div', { class: 'cell-main' },
         el('span', { class: 'avatar', style: '--h:' + o.h }, initials(o.customer)),
         el('div', { class: 'txt' }, el('b', {}, o.customer)))),
+      el('td', { style: 'max-width:180px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text-2)' }, item),
       el('td', { class: 'num', style: 'font-weight:600' }, money(o.total)),
-      el('td', {}, el('span', { class: 'st ' + st.cls }, st.label)),
-      el('td', { style: 'color:var(--text-3);font-size:.8rem' }, timeAgo(o.date)));
+      el('td', {}, el('span', { class: 'st ' + st.cls }, st.label)));
   }));
-
-  $('activityFeed').replaceChildren(...DB.activity.slice(0, 6).map((a) =>
-    el('div', { class: 'feed-item', style: '--fc:' + a.c },
-      el('span', { class: 'feed-ico', html: svg(a.icon, 16) }),
-      el('div', {}, el('p', { html: a.html }), el('small', {}, timeAgo(a.date))))
-  ));
-
-  renderLive();
 };
 
 // چون سفارش‌ها صفحه جدای خودشان را دارند، از نمای کلی به همان صفحه می‌رویم و کشوی آن سفارش باز می‌شود
@@ -205,13 +225,15 @@ const navigateToOrder = (id) => { location.href = 'orders.html?focus=view:' + id
 inits.overview = () => {
   renderHome(); // بخش‌های مستقل از بازه زمانی، در js/home.js
   $$('#ovPeriod [data-days]').forEach((b) => b.addEventListener('click', () => { state.ovDays = +b.dataset.days; renderers.overview(); }));
-  // بازدید زنده فقط در همین صفحه به‌روز می‌شود
-  setInterval(() => {
-    if (document.hidden) return;
-    state.live = nextLive();
-    state.liveHist.push(state.live); state.liveHist.shift();
-    renderLive(true);
-  }, 2200);
+  const w = $('weekRange');
+  if (w) w.addEventListener('click', () => {
+    const days = [7, 30, 90];
+    const i = (days.indexOf(state.ovDays) + 1) % days.length;
+    state.ovDays = days[i];
+    renderers.overview();
+  });
+  const nm = $('welcomeName');
+  if (nm) nm.textContent = firstName();
 };
 
 /* =====================================================
@@ -227,9 +249,9 @@ const TOP_PAGES = [
 ];
 // سهم هر منبع ورود از هر صفحه فرود (درصد از کل بازدید؛ جمع هر ردیف با SOURCES یکی است)
 const FLOW_PAGES = [
-  { label: 'صفحه محصول', c: 'var(--c1)' },
-  { label: 'وبلاگ', c: 'var(--c6)' },
-  { label: 'صفحه اصلی', c: 'var(--c3)' },
+  { label: 'صفحه محصول', c: 'var(--brand-text)' },
+  { label: 'وبلاگ', c: 'var(--brand-text)' },
+  { label: 'صفحه اصلی', c: 'var(--brand-text)' },
 ];
 const FLOW_MATRIX = [[18, 20, 6], [10, 3, 14], [9, 4, 3], [6, 1, 1], [3, 1, 1]];
 const flowData = (visits, conv) => {
@@ -245,7 +267,7 @@ const flowData = (visits, conv) => {
     cols: [
       SOURCES.map((s) => ({ label: s.label, v: s.share, c: s.c })),
       FLOW_PAGES.map((p, j) => ({ ...p, v: landing[j] })),
-      [{ label: 'خرید', v: conv, c: 'var(--c2)' }, { label: 'سبد رهاشده', v: total(cart), c: 'var(--c4)' }, { label: 'خروج بدون خرید', v: total(leave), c: 'var(--c8)' }],
+      [{ label: 'خرید', v: conv, c: 'var(--brand)' }, { label: 'سبد رهاشده', v: total(cart), c: 'var(--c2)' }, { label: 'خروج بدون خرید', v: total(leave), c: 'var(--c4)' }],
     ],
   };
 };
@@ -258,10 +280,10 @@ renderers.analytics = () => {
   const visits = sum(cur, 'visits'), views = sum(cur, 'views');
   const rnd = mulberry(days);
   const statData = [
-    { icon: 'eye', c: '--c1', label: 'میانگین بازدید روزانه', val: fmtN(visits / days) },
-    { icon: 'clock', c: '--c2', label: 'میانگین زمان حضور', val: toFa('2:' + pad(38 + Math.round(rnd() * 16))) },
-    { icon: 'down', c: '--c5', label: 'نرخ پرش', val: toFa((36 + rnd() * 5).toFixed(1).replace('.', '٫')) + '٪' },
-    { icon: 'file', c: '--c4', label: 'صفحه در هر بازدید', val: toFa((views / visits).toFixed(2).replace('.', '٫')) },
+    { icon: 'eye', c: '--brand-text', label: 'میانگین بازدید روزانه', val: fmtN(visits / days) },
+    { icon: 'clock', c: '--brand-text', label: 'میانگین زمان حضور', val: toFa('2:' + pad(38 + Math.round(rnd() * 16))) },
+    { icon: 'down', c: '--brand-text', label: 'نرخ پرش', val: toFa((36 + rnd() * 5).toFixed(1).replace('.', '٫')) + '٪' },
+    { icon: 'file', c: '--brand-text', label: 'صفحه در هر بازدید', val: toFa((views / visits).toFixed(2).replace('.', '٫')) },
   ];
   $('anStats').replaceChildren(...statData.map((s) =>
     el('div', { class: 'card kpi stat-mini', style: '--k:var(' + s.c + ')' },
@@ -274,8 +296,8 @@ renderers.analytics = () => {
     trackChart(viewsChart);
   }
   viewsChart.setData(cur.map((d) => fmtDate(d.date)), [
-    { key: 'views', label: 'بازدید صفحه', colorVar: '--c6', data: cur.map((d) => d.views) },
-    { key: 'visitors', label: 'بازدیدکننده یکتا', colorVar: '--c2', data: cur.map((d) => d.visitors) },
+    { key: 'views', label: 'بازدید صفحه', colorVar: '--brand', data: cur.map((d) => d.views) },
+    { key: 'visitors', label: 'بازدیدکننده یکتا', colorVar: '--brand', data: cur.map((d) => d.visitors), dashed: true },
   ], { fullLabels: cur.map((d) => fmtDateFull(d.date)), bands: fridays(cur) });
 
   if (!flowChart || flowChart.dead) { flowChart = new FlowChart($('flowChart')); trackChart(flowChart); }
@@ -293,7 +315,7 @@ renderers.analytics = () => {
   $('topPagesList').replaceChildren(...TOP_PAGES.map((p, i) => {
     const v = Math.round(views * p.share);
     const meter = meterBar(p.share / TOP_PAGES[0].share * 100);
-    return el('div', { class: 'src-row', style: '--sc:' + ['var(--c1)', 'var(--c2)', 'var(--c6)', 'var(--c3)', 'var(--c4)', 'var(--c7)'][i] },
+    return el('div', { class: 'src-row', style: '--sc:var(--brand-text)' },
       el('div', { class: 'src-top' },
         el('span', { style: 'font-weight:600' }, p.title),
         el('small', { style: 'direction:ltr' }, p.path),
@@ -467,7 +489,7 @@ const openPostEditor = (id) => {
     const firstPublish = data.status === 'published' && (!p || p.status !== 'published');
     if (p) {
       Object.assign(p, data);
-      logActivity('edit', 'var(--c1)', 'نوشته <b>«' + esc(p.title.slice(0, 30)) + '»</b> ویرایش شد');
+      logActivity('edit', 'var(--brand-text)', 'نوشته <b>«' + esc(p.title.slice(0, 30)) + '»</b> ویرایش شد');
       toast('تغییرات نوشته ذخیره شد');
     } else {
       DB.posts.unshift({ id: uid(), ...data, author: profile().name, views: 0, date: new Date().toISOString() });

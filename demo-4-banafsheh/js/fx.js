@@ -52,7 +52,7 @@ const openCustomizer = () => {
   ], [
     el('button', {
       type: 'button', class: 'btn btn-ghost',
-      onclick: () => { Object.keys(LOOKS).forEach((k) => delete UI[k]); saveUI(); applyLooks(); applyAccent('teal'); openCustomizer(); },
+      onclick: () => { Object.keys(LOOKS).forEach((k) => delete UI[k]); saveUI(); applyLooks(); applyAccent('purple'); if (UI.theme !== 'dark') applyTheme('dark'); openCustomizer(); },
     }, 'بازنشانی'),
     el('button', { type: 'button', class: 'btn btn-primary', onclick: closeDrawer }, 'تمام'),
   ]);
@@ -99,7 +99,7 @@ const commands = () => [
   { group: 'اقدام‌ها', icon: 'palette', t: 'سفارشی‌سازی ظاهر', s: 'رنگ، منو و گوشه‌ها', run: openCustomizer },
   { group: 'اقدام‌ها', icon: 'eye', t: 'تغییر روشن یا تیره', s: 'پوسته داشبورد', run: () => switchTheme(UI.theme === 'dark' ? 'light' : 'dark', $('themeBtn')) },
   { group: 'اقدام‌ها', icon: 'star', t: 'امکانات و خرید قالب', s: 'آنچه در بنفشه هست', run: openOffer },
-  ...ACCENTS.map((a) => ({ group: 'رنگ قالب', icon: 'palette', t: 'تم ' + a.label, s: a.mode === 'dark' ? 'همراه با پوسته تیره' : 'همراه با پوسته روشن', run: () => switchAccent(a.id, $('themeBtn')) })),
+  ...ACCENTS.map((a) => ({ group: 'رنگ قالب', icon: 'palette', t: 'تم ' + a.label, s: 'رنگ برند با حفظ پوسته‌ی ' + (UI.theme === 'dark' ? 'تیره' : 'روشن'), run: () => switchAccent(a.id, $('themeBtn')) })),
 ];
 const dataItems = (q) => {
   const hit = (...texts) => texts.some((t) => norm(t).includes(q));
@@ -489,66 +489,6 @@ const initBoard = () => {
   show(view);
 };
 
-/* ---------- هیرو و ناوبری بخش‌های صفحه اصلی ---------- */
-const initHero = () => {
-  const title = $('todayHello');
-  // فقط کلمه‌ها جدا می‌شوند تا اتصال حروف فارسی حفظ شود
-  title.replaceChildren(...title.textContent.trim().split(/\s+/).flatMap((word, i) => [el('span', { class: 'w', style: '--i:' + i }, word), ' ']));
-
-  // امتحان تم‌ها درست در اولین نگاه
-  document.querySelector('.hero-actions').after(el('div', { class: 'try-row' },
-    el('span', {}, 'رنگ داشبورد را امتحان کنید:'),
-    ACCENTS.map((a) => el('button', {
-      type: 'button', class: 'try-dot' + (currentAccent().id === a.id ? ' sel' : ''), 'data-accent-btn': a.id,
-      title: 'تم ' + a.label, 'aria-label': 'تم ' + a.label, style: '--d1:' + a.d1 + ';--d2:' + a.d2,
-      onclick: (e) => switchAccent(a.id, e.currentTarget),
-    }))));
-
-  const live = $('heroLive');
-  rollTo(live, state.live);
-  setInterval(() => rollTo(live, state.live), 2200);
-
-  // رویدادهای نمونه؛ در سایت واقعی با رویدادهای سرور جایگزین شود
-  const text = $('tickerText');
-  const cities = ['تهران', 'اصفهان', 'شیراز', 'مشهد', 'تبریز', 'کرج', 'رشت', 'اهواز'];
-  const names = DB.orders.flatMap((o) => o.items.map((it) => it.name));
-  const products = names.length ? names : ['هدفون بی‌سیم مدل AirPro'];
-  const pick = (list) => list[Math.floor(Math.random() * list.length)];
-  const templates = [
-    () => 'کاربری از ' + pick(cities) + '، «' + pick(products) + '» را به سبد خرید اضافه کرد',
-    () => 'بازدیدکننده‌ای از ' + pick(cities) + ' در حال دیدن «' + pick(products) + '» است',
-    () => 'عضو تازه‌ای از ' + pick(cities) + ' در خبرنامه ثبت‌نام کرد',
-  ];
-  const next = () => {
-    text.textContent = pick(templates)();
-    if (!reduced()) text.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 500, easing: EASE });
-  };
-  next();
-  setInterval(() => { if (!document.hidden) next(); }, 4000);
-};
-
-const initSecNav = () => {
-  const nav = $('secNav');
-  if (!nav) return;
-  const links = $$('a', nav), ind = nav.querySelector('.ind');
-  const sections = links.map((a) => document.querySelector(a.getAttribute('href')));
-  const spy = () => {
-    const line = innerHeight * .45;
-    let i = sections.reduce((best, s, k) => (s.getBoundingClientRect().top < line ? k : best), 0);
-    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) i = sections.length - 1;
-    ind.style.left = links[i].offsetLeft + 'px';
-    ind.style.width = links[i].offsetWidth + 'px';
-    links.forEach((l, k) => l.classList.toggle('on', k === i));
-  };
-  links.forEach((a, k) => a.addEventListener('click', (e) => {
-    e.preventDefault();
-    sections[k].scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' });
-  }));
-  addEventListener('scroll', spy, { passive: true });
-  addEventListener('resize', spy);
-  if (document.fonts) document.fonts.ready.then(spy);
-  spy();
-};
 
 /* ---------- راه‌اندازی ---------- */
 function initFx() {
@@ -556,5 +496,4 @@ function initFx() {
   initPageHead();
   initTableLabels();
   if (state.route === 'orders') initBoard();
-  if (state.route === 'overview') { initHero(); initSecNav(); }
 }

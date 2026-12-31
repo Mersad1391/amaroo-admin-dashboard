@@ -3,7 +3,7 @@
 /* استایل خطوط نمودار بر اساس پوسته (همه‌ی پوسته‌ها همین کد را دارند) */
 const SKIN_ID = document.documentElement.dataset.skin || '';
 const LINE_W = SKIN_ID === 'noor' ? 3 : SKIN_ID === 'sepidar' ? 3.4 : 2.6;
-const NO_GLOW = SKIN_ID === 'noor' || SKIN_ID === 'azar';
+const NO_GLOW = SKIN_ID === 'noor';
 const POINTS = SKIN_ID === 'noor' || SKIN_ID === 'sepidar';
 
 /* =========================================================
@@ -72,6 +72,7 @@ class AreaChart {
     this.fmt = opts.fmt || ((v) => fmtN(v));
     this.axisFmt = opts.axisFmt || ((v) => compactFmt.format(v));
     this.hover = -1; this.tip.classList.remove('show');
+    this.bars = opts.bars && opts.bars.length === series[0].data.length ? opts.bars : null;
     this.series = series.map((s) => {
       const o = old[s.key];
       return { ...s, rgb: cssVar(s.colorVar, this.box), cur: o && o.cur ? resample(o.cur, s.data.length) : null, alpha: o ? o.alpha : 0 };
@@ -110,8 +111,19 @@ class AreaChart {
     };
     step(t0);
   }
+  roundRect(ctx, x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2);
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.arcTo(x + w, y, x + w, y + r, r);
+    ctx.lineTo(x + w, y + h);
+    ctx.lineTo(x, y + h);
+    ctx.lineTo(x, y + r);
+    ctx.arcTo(x, y, x + r, y, r);
+    ctx.closePath();
+  }
   geom() {
-    const l = 66, t = 38, r = 26, b = 28;
+    const l = 62, t = 38, r = 16, b = 28;
     return { l, t, iw: this.w - l - r, ih: this.h - t - b };
   }
   renderLegend() {
@@ -178,6 +190,22 @@ class AreaChart {
     ctx.beginPath();
     ctx.rect(0, 0, this.reveal >= 1 ? this.w : l + iw * this.reveal, this.h);
     ctx.clip();
+    // میله‌های عمودی ظریف پشت خط (اختیاری، برای الگوهای داشبورد SaaS)
+    if (this.bars) {
+      // میله‌ی هفتگی پشت خط (یک میله هر k روز) به سبک الگوهای SaaS
+      const every = Math.max(1, Math.round(n / 7));
+      const bw = Math.min(24, Math.max(10, (iw / Math.max(1, n - 1)) * .52));
+      ctx.fillStyle = cssVar('--bars', this.box) || '#c7d2fe';
+      ctx.globalAlpha = .85;
+      for (let i = 0; i < n; i += every) {
+        const x = X(i);
+        const h = Math.max(3, (this.bars[i] / this.maxY) * ih);
+        ctx.beginPath();
+        this.roundRect(ctx, x - bw / 2, base - h, bw, h, Math.min(8, bw / 2));
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
     this.series.filter((s) => s.alpha > .01).sort((a, b) => Number(!!b.dashed) - Number(!!a.dashed)).forEach((s) => {
       const pts = this.pts(s);
       ctx.save();
@@ -185,13 +213,13 @@ class AreaChart {
       ctx.lineJoin = 'round'; ctx.lineCap = 'round';
       if (!s.dashed) {
         const grad = ctx.createLinearGradient(0, t, 0, base);
-        grad.addColorStop(0, this.alpha(s.rgb, .34));
-        grad.addColorStop(.6, this.alpha(s.rgb, .08));
+        grad.addColorStop(0, this.alpha(s.rgb, .42));
+        grad.addColorStop(.55, this.alpha(s.rgb, .11));
         grad.addColorStop(1, this.alpha(s.rgb, 0));
         ctx.beginPath(); curve(ctx, pts);
         ctx.lineTo(pts[pts.length - 1].x, base); ctx.lineTo(pts[0].x, base); ctx.closePath();
         ctx.fillStyle = grad; ctx.fill();
-        ctx.shadowColor = NO_GLOW ? 'transparent' : this.alpha(s.rgb, .5); ctx.shadowBlur = NO_GLOW ? 0 : 14; ctx.shadowOffsetY = NO_GLOW ? 0 : 5;
+        ctx.shadowColor = NO_GLOW ? 'transparent' : this.alpha(s.rgb, .42); ctx.shadowBlur = NO_GLOW ? 0 : 16; ctx.shadowOffsetY = NO_GLOW ? 0 : 6;
       } else ctx.setLineDash([5, 6]);
       ctx.beginPath(); curve(ctx, pts);
       ctx.strokeStyle = s.rgb; ctx.lineWidth = s.dashed ? 1.6 : LINE_W; ctx.stroke();
@@ -443,9 +471,24 @@ const renderGoal = () => {
 };
 
 /* ---------- دونات ---------- */
-const renderDonut = (items, totalLabel) => {
-  const holder = $('deviceDonut');
+// تبدیل رنگ (hex یا rgb) با شدّت شفافیت بالا
+const hexA = (color, alpha) => {
+  const c = String(color || '').trim();
+  if (c.startsWith('#')) {
+    const hex = c.slice(1);
+    const f = hex.length === 3 ? hex.split('').map((x) => x + x).join('') : hex;
+    const r = parseInt(f.slice(0, 2), 16), g = parseInt(f.slice(2, 4), 16), b = parseInt(f.slice(4, 6), 16);
+    return 'rgba(' + r + ',' + g + ',' + b + ',' + alpha + ')';
+  }
+  return c;
+};
+
+const renderDonut = (items, totalLabel, ids) => {
+  const holder = $(ids && ids.holder ? ids.holder : 'deviceDonut');
   if (!holder) return;
+  const legendEl = $(ids && ids.legend ? ids.legend : 'deviceLegend');
+  const valEl = $(ids && ids.val ? ids.val : 'donutVal');
+  const lblEl = $(ids && ids.lbl ? ids.lbl : 'donutLbl');
   holder.querySelectorAll('svg').forEach((s) => s.remove());
   const total = items.reduce((s, x) => s + x.value, 0);
   const R = 51, C = 2 * Math.PI * R;
@@ -453,12 +496,18 @@ const renderDonut = (items, totalLabel) => {
   const svgEl = document.createElementNS(NS, 'svg');
   svgEl.setAttribute('viewBox', '0 0 120 120');
   let acc = 0;
+  // حلقه‌ی پس‌زمینه‌ی دونات (مرئی ولی خیلی کم‌رنگ)
+  const track = document.createElementNS(NS, 'circle');
+  track.setAttribute('cx', '60'); track.setAttribute('cy', '60'); track.setAttribute('r', String(R));
+  track.style.fill = 'none'; track.style.stroke = cssVar('--surface-3', holder); track.style.strokeWidth = '13';
+  track.style.opacity = '.85';
+  svgEl.append(track);
   const circles = items.map((it, i) => {
     const frac = it.value / total;
     const len = Math.max(.5, frac * C - 16); // ۱۲ برای سر گرد خط و ۴ برای فاصله بین قطعه‌ها
     const c = document.createElementNS(NS, 'circle');
     c.setAttribute('cx', '60'); c.setAttribute('cy', '60'); c.setAttribute('r', String(R));
-    c.setAttribute('stroke', cssVar(it.colorVar));
+    c.setAttribute('stroke', it.alpha ? hexA(cssVar(it.colorVar), it.alpha) : cssVar(it.colorVar));
     c.style.setProperty('--d', i * 140 + 'ms');
     c.style.strokeDasharray = '0.01 ' + C;
     c.style.strokeDashoffset = String(-(acc * C + 8));
@@ -468,9 +517,9 @@ const renderDonut = (items, totalLabel) => {
     return c;
   });
   holder.prepend(svgEl);
-  const setCenter = (val, lbl) => { $('donutVal').textContent = val; $('donutLbl').textContent = lbl; };
+  const setCenter = (val, lbl) => { if (valEl) valEl.textContent = val; if (lblEl) lblEl.textContent = lbl; };
   setCenter(compactFmt.format(total), totalLabel);
-  const legend = $('deviceLegend');
+  const legend = legendEl;
   const highlight = (idx) => {
     circles.forEach((c, i) => c.classList.toggle('dim', idx !== null && i !== idx));
     legend.querySelectorAll('button').forEach((b, i) => b.classList.toggle('hot', i === idx));
@@ -483,7 +532,7 @@ const renderDonut = (items, totalLabel) => {
       onmouseenter: () => highlight(i), onmouseleave: () => highlight(null),
       onfocus: () => highlight(i), onblur: () => highlight(null),
     },
-      el('span', { class: 'dot', style: 'background:' + cssVar(it.colorVar) }),
+      el('span', { class: 'dot', style: 'background:' + (it.alpha ? hexA(cssVar(it.colorVar), it.alpha) : cssVar(it.colorVar)) }),
       el('span', {}, it.label),
       el('b', { class: 'num' }, toFa(Math.round(it.value / total * 100)) + '٪'))
   ));

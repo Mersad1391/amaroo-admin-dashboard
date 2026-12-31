@@ -1,142 +1,631 @@
 /* =========================================================
-   آذر — پوسته‌ی تیره‌ی گرم با نارنجی جیغ برای هسته‌ی آمارو
-   باید بعد از style.css، extras.css و responsive.css بارگذار شود.
-   همه‌ی رنگ‌ها (سایدبار، هیرو، نمودارها) در یک خانواده‌ی نارنجی گرم‌اند.
-   سایدبار سمت چپ، گوشه‌های کوچک، بدون انیمیشن‌های تزئینی.
+   آذر — پوسته‌ی دفاتر طلایی (Dark Gold)
+   مشکی-سرمه‌ای عمیق با طلایی گرم، سایدبار تیره‌ی باریک در راست،
+   کارت‌های روشن و محکم، نمودار با گرادیانت طلایی، آیکون‌های پهنه
+   ــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــ
+   باید آخر از style.css، extras.css و responsive.css بارگذاری شود.
    ========================================================= */
 
-/* ---------- توکن‌های مشترک ---------- */
+/* ---------- ۰) توکن‌های پایه‌ی پوسته ---------- */
 html[data-skin="azar"] {
-  --r-xl: 8px; --r-lg: 6px; --r-md: 5px; --r-sm: 4px; --sb-w: 236px;
-  --spring: cubic-bezier(.34, 1.2, .64, 1);
-  --scrim: rgba(12, 8, 5, .72);
-}
-@media (min-width: 1025px) {
-  html[data-skin="azar"].sb-collapsed { --sb-w: 86px; }
-}
-
-/* ---------- پوسته‌ی تیره (هویت اصلی: مشکیِ گرم با نارنجی) ---------- */
-html[data-skin="azar"][data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #0c0907; --surface: #14100c; --surface-2: #1b1510; --surface-3: #261d15;
-  --border: #2a1f16; --border-strong: #4a3624;
-  --text: #f6f1eb; --text-2: #b9ab9c; --text-3: #8f8376;
-  --c1: #ff6a00; --c2: #ffc247; --c3: #ff8a3d; --c4: #ffad73; --c5: #e04e00; --c6: #ffd9a8; --c7: #fff0d6; --c8: #78716c;
-  --ok: #34d399; --ok-soft: rgba(52, 211, 153, .14); --warn: #fbbf24; --warn-soft: rgba(251, 191, 36, .14);
-  --danger: #fb7185; --danger-soft: rgba(251, 113, 133, .14); --info: #60a5fa; --info-soft: rgba(96, 165, 250, .14);
-  --violet: #a78bfa; --violet-soft: rgba(167, 139, 250, .16);
-  --on-brand: #1a0a00;
-  --sb-bg1: #1c130c; --sb-bg2: #0e0906; --sb-text: #cdbcab; --sb-text-strong: #fff7ee;
-  --sb-hover: rgba(255, 106, 0, .1); --sb-line: rgba(255, 214, 170, .09);
-  --shadow-1: 0 10px 30px -22px rgba(0, 0, 0, .9); --shadow-2: 0 30px 70px -20px rgba(0, 0, 0, .9);
-  --toast-bg: #1c130c; --toast-text: #fff7ee; --toast-acc: #ff6a00;
-  --tip-bg: #1c130c; --tip-text: #fff7ee;
-}
-html[data-skin="azar"][data-theme="dark"][data-accent="orange"] {
-  --brand: #ff6a00; --brand-2: #ff8a3d; --brand-soft: rgba(255, 106, 0, .14); --brand-text: #ffb380;
-  --c1: #ff6a00; --c2: #ffc247; --sb-acc: #ff6a00; --ink-bg: #0c0805; --ink-glow: #ff6a00;
-}
-/* هیرو و کارت‌های ink همیشه تیره‌اند و رنگ برند را روی خودشان بازتعریف می‌کنند؛ اینجا هم هم‌خانواده‌ی نارنجی می‌مانند */
-html[data-skin="azar"][data-accent="orange"] :is(.hero, .card).ink {
-  --brand: #ff6a00; --brand-2: #ff8a3d; --brand-soft: rgba(255, 106, 0, .14); --brand-text: #ffb380; --on-brand: #1a0a00;
-  --c1: #ff6a00; --c2: #ffc247; --ink-bg: #0c0805; --ink-glow: #ff6a00;
+  --r-xl: 18px; --r-lg: 16px; --r-md: 12px; --r-sm: 9px;
+  --gap: 14px;
+  --page-max: 1500px;
+  --topbar-h: 64px;
+  --sb-w: 248px;
+  --sb-gap: 0px;
+  --ease: cubic-bezier(.25, .8, .25, 1);
+  --spring: cubic-bezier(.34, 1.3, .54, 1);
+  --scrim: rgba(8, 6, 3, .55);
+  --radius-sq: 10px;
 }
 
-/* ---------- پوسته‌ی روشن (اگر کاربر تم را عوض کند) ---------- */
+/* ---------- ۱) پوسته‌ی روشن (گرمی خنک) ---------- */
 html[data-skin="azar"][data-theme="light"] {
   color-scheme: light;
-  --bg: #fbf7f2; --surface: #ffffff; --surface-2: #f6efe6; --surface-3: #eadfcf;
-  --border: #eadfcf; --border-strong: #d6c4ad;
-  --text: #1c1410; --text-2: #5c4a3a; --text-3: #78665a;
-  --c1: #ea580c; --c2: #d97706; --c3: #f97316; --c4: #fdba74; --c5: #c2410c; --c6: #fed7aa; --c7: #fff7ed; --c8: #a8a29e;
-  --ok: #15803d; --ok-soft: #dcfce7; --warn: #b45309; --warn-soft: #fef3c7;
-  --danger: #be123c; --danger-soft: #ffe4e6; --info: #1d4ed8; --info-soft: #dbeafe; --violet: #6d28d9; --violet-soft: #ede9fe;
-  --sb-bg1: #1c130c; --sb-bg2: #0e0906; --sb-text: #cdbcab; --sb-text-strong: #fff7ee;
-  --sb-hover: rgba(255, 106, 0, .1); --sb-line: rgba(255, 214, 170, .09);
-  --shadow-1: 0 1px 2px rgba(28, 20, 16, .06), 0 12px 30px -20px rgba(28, 20, 16, .35); --shadow-2: 0 30px 70px -24px rgba(28, 20, 16, .45);
-  --scrim: rgba(28, 20, 16, .55);
-  --toast-bg: #1c130c; --toast-text: #fff7ee; --toast-acc: #ff6a00;
-  --tip-bg: #1c130c; --tip-text: #fff7ee;
-}
-html[data-skin="azar"][data-theme="light"][data-accent="orange"] {
-  --brand: #ea580c; --brand-2: #c2410c; --brand-soft: #ffedd5; --brand-text: #c2410c; --c1: #ea580c;
+  --bg: #f7f4ee; --surface: #ffffff; --surface-2: #faf7f1; --surface-3: #efe9dd;
+  --border: #e9e2d3; --border-strong: #d9d0bf;
+  --text: #241f16; --text-2: #6f6450; --text-3: #a0967d;
+  --brand: #c08a31; --brand-2: #e2b15e; --brand-soft: #f8ecd8; --brand-text: #a87424; --on-brand: #241604;
+  --c1: #c08a31; --c2: #e2b15e; --c3: #9a6d24; --c4: #d9a75b; --c5: #7a5a1f; --c6: #c9973f; --c7: #e2b15e; --c8: #a79f8d;
+  --ok: #0f9d63; --ok-soft: #dff5e7; --warn: #b45309; --warn-soft: #fdf0d5;
+  --danger: #dc3f5e; --danger-soft: #ffe2e7; --info: #1d4ed8; --info-soft: #dbeafe;
+  --violet: #c08a31; --violet-soft: #f8ecd8;
+  --bars: #f0e7d3;
+  --sb-bg1: #171a21; --sb-bg2: #12151a; --sb-text: #a9a499; --sb-text-strong: #ffffff;
+  --sb-acc: #e2b15e; --sb-hover: rgba(255, 255, 255, .06); --sb-line: rgba(255, 255, 255, .08);
+  --ink-bg: #241a0c; --ink-glow: #4a3411;
+  --shadow-1: 0 1px 2px rgba(60, 45, 20, .07);
+  --shadow-2: 0 18px 40px -22px rgba(60, 45, 20, .35);
+  --toast-bg: #241f16; --toast-text: #f7f4ee; --toast-acc: #e2b15e;
+  --tip-bg: #241f16; --tip-text: #f7f4ee;
 }
 
-/* ---------- بدون انیمیشن‌های تزئینی (فقط انتقال‌های کوتاه hover می‌ماند) ---------- */
-html[data-skin="azar"] *, html[data-skin="azar"] *::before, html[data-skin="azar"] *::after { animation: none !important; }
-html[data-skin="azar"] .particles, html[data-skin="azar"] .aurora { display: none; }
-html[data-skin="azar"] .page-head h2 { color: inherit; background: none; animation: none; width: auto; }
-html[data-skin="azar"] .toast-bar { display: none; }
+/* ---------- ۲) پوسته‌ی تیره (هویت اصلی) ---------- */
+html[data-skin="azar"][data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #11141a; --surface: #1a1e26; --surface-2: #20252e; --surface-3: #272d38;
+  --border: rgba(255, 255, 255, .07); --border-strong: rgba(255, 255, 255, .13);
+  --text: #f5f1e8; --text-2: #a9a49a; --text-3: #6e6b63;
+  --brand: #e2b15e; --brand-2: #f0cf8b; --brand-soft: rgba(226, 177, 94, .13); --brand-text: #f0cf8b; --on-brand: #221604;
+  --c1: #e2b15e; --c2: #f0cf8b; --c3: #d2a341; --c4: #ffd98a; --c5: #c99335; --c6: #e8c267; --c7: #f0cf8b; --c8: #7c8598;
+  --ok: #4ade80; --ok-soft: rgba(74, 222, 128, .13); --warn: #fbbf24; --warn-soft: rgba(251, 191, 36, .13);
+  --danger: #fb7185; --danger-soft: rgba(251, 113, 133, .14); --info: #60a5fa; --info-soft: rgba(96, 165, 250, .13);
+  --violet: #f0cf8b; --violet-soft: rgba(240, 207, 139, .12);
+  --bars: #3a331d;
+  --sb-bg1: #14161c; --sb-bg2: #101218; --sb-text: #a9a495; --sb-text-strong: #ffffff;
+  --sb-acc: #e2b15e; --sb-hover: rgba(255, 255, 255, .055); --sb-line: rgba(255, 255, 255, .08);
+  --ink-bg: #1c1407; --ink-glow: #3d2e0f;
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, .35);
+  --shadow-2: 0 22px 50px -24px rgba(0, 0, 0, .7);
+  --toast-bg: #f5f1e8; --toast-text: #1c1407; --toast-acc: #e2b15e;
+  --tip-bg: #20252e; --tip-text: #f5f1e8;
+}
 
-/* ---------- سایدبار در سمت چپ ---------- */
+/* ---------- ۳) شش تم رنگی ---------- */
+/* طلایی (پیش‌فرض) */
+html[data-skin="azar"][data-accent="gold"] { --brand: #e2b15e; --brand-2: #f0cf8b; --brand-soft: rgba(226, 177, 94, .13); --brand-text: #f0cf8b; --c1: #e2b15e; --c2: #f0cf8b; --c3: #d2a341; --c4: #ffd98a; --c5: #c99335; --c6: #e8c267; --c7: #f0cf8b; --sb-acc: #e2b15e; }
+html[data-skin="azar"][data-theme="light"][data-accent="gold"] { --brand: #c08a31; --brand-2: #e2b15e; --brand-soft: #f8ecd8; --brand-text: #a87424; --c1: #c08a31; --c2: #e2b15e; --c3: #9a6d24; --c4: #d9a75b; --c5: #7a5a1f; --c6: #c9973f; --c7: #e2b15e; --sb-acc: #c08a31; }
+/* فیروزه‌ای */
+html[data-skin="azar"][data-accent="teal"] { --brand: #2dd4bf; --brand-2: #38bdf8; --brand-soft: rgba(45, 212, 191, .16); --brand-text: #2dd4bf; --c1: #2dd4bf; --c2: #5eead4; --c3: #0ea5a9; --c4: #99f6e4; --c5: #0d9488; --c6: #34d399; --c7: #2dd4bf; --sb-acc: #2dd4bf; }
+html[data-skin="azar"][data-theme="light"][data-accent="teal"] { --brand: #0e9488; --brand-2: #2dd4bf; --brand-soft: #d2f3ee; --brand-text: #0c7783; --c1: #0e9488; --c2: #2dd4bf; --c3: #0b6e6d; --c4: #5eead4; --c5: #083f40; --c6: #0e9488; --c7: #2dd4bf; --sb-acc: #0e9488; }
+/* نارنجی */
+html[data-skin="azar"][data-accent="orange"] { --brand: #fb923c; --brand-2: #f97316; --brand-soft: rgba(251, 146, 60, .16); --brand-text: #fb923c; --c1: #fb923c; --c2: #fbbf24; --c3: #f97316; --c4: #fdba74; --c5: #ea580c; --c6: #fde68a; --c7: #fb923c; --sb-acc: #fb923c; }
+html[data-skin="azar"][data-theme="light"][data-accent="orange"] { --brand: #ea580c; --brand-2: #fb923c; --brand-soft: #fdebd3; --brand-text: #c2410c; --c1: #ea580c; --c2: #fb923c; --c3: #c2410c; --c4: #fdba74; --c5: #9a3412; --c6: #ea580c; --c7: #fb923c; --sb-acc: #ea580c; }
+/* سبز */
+html[data-skin="azar"][data-accent="green"] { --brand: #34d399; --brand-2: #2dd4bf; --brand-soft: rgba(52, 211, 153, .16); --brand-text: #34d399; --c1: #34d399; --c2: #6ee7b7; --c3: #15803d; --c4: #a7f3d0; --c5: #065f46; --c6: #4ade80; --c7: #34d399; --sb-acc: #34d399; }
+html[data-skin="azar"][data-theme="light"][data-accent="green"] { --brand: #16a34a; --brand-2: #4ade80; --brand-soft: #ddf7e3; --brand-text: #15803d; --c1: #16a34a; --c2: #4ade80; --c3: #14532d; --c4: #86efac; --c5: #052e16; --c6: #15803d; --c7: #4ade80; --sb-acc: #16a34a; }
+/* سرخ */
+html[data-skin="azar"][data-accent="rose"] { --brand: #fb7185; --brand-2: #f43f5e; --brand-soft: rgba(251, 113, 133, .16); --brand-text: #fb7185; --c1: #fb7185; --c2: #fda4af; --c3: #be123c; --c4: #fecdd3; --c5: #881337; --c6: #f43f5e; --c7: #fb7185; --sb-acc: #fb7185; }
+html[data-skin="azar"][data-theme="light"][data-accent="rose"] { --brand: #e11d48; --brand-2: #fb7185; --brand-soft: #fde3ea; --brand-text: #be123c; --c1: #e11d48; --c2: #fb7185; --c3: #9f1239; --c4: #fda4af; --c5: #4c0519; --c6: #e11d48; --c7: #fb7185; --sb-acc: #e11d48; }
+/* بنفش */
+html[data-skin="azar"][data-accent="purple"] { --brand: #a78bfa; --brand-2: #c084fc; --brand-soft: rgba(167, 139, 250, .17); --brand-text: #a78bfa; --c1: #a78bfa; --c2: #c4b5fd; --c3: #7c3aed; --c4: #ddd6fe; --c5: #6d28d9; --c6: #c084fc; --c7: #a78bfa; --sb-acc: #a78bfa; }
+html[data-skin="azar"][data-theme="light"][data-accent="purple"] { --brand: #7c3aed; --brand-2: #a78bfa; --brand-soft: #ede9fe; --brand-text: #6d28d9; --c1: #7c3aed; --c2: #a78bfa; --c3: #5b21b6; --c4: #c4b5fd; --c5: #3b0764; --c6: #7c3aed; --c7: #a78bfa; --sb-acc: #7c3aed; }
+
+
+/* ---------- ۴) گوشه‌ها: نرم / تیز / گرد ---------- */
+html[data-skin="azar"][data-radius="sharp"] { --r-xl: 9px; --r-lg: 7px; --r-md: 6px; --r-sm: 5px; }
+html[data-skin="azar"][data-radius="round"] { --r-xl: 30px; --r-lg: 24px; --r-md: 18px; --r-sm: 14px; }
+
+/* ---------- ۵) پس‌زمینه: صاف و روشن ---------- */
+html[data-skin="azar"] body { background: var(--bg); }
+html[data-skin="azar"] body::before, html[data-skin="azar"] body::after { display: none; }
+html[data-skin="azar"] .foot-note {
+  padding: 16px 18px 18px; font-size: .74rem; color: var(--text-3);
+  border-top: 1px solid var(--border); text-align: center; font-weight: 600;
+}
+
+/* ---------- ۶) سایدبار: راست، تیره و بزرگ‌تر ---------- */
 @media (min-width: 1025px) {
-  html[data-skin="azar"] .sidebar { inset-inline-start: auto; inset-inline-end: var(--sb-gap); }
-  html[data-skin="azar"] .main { margin-inline-start: 18px; margin-inline-end: calc(var(--sb-w) + var(--sb-gap) + 18px); }
+  html[data-skin="azar"] .sidebar { inset-inline-start: 0; }
+  html[data-skin="azar"] .main { margin-inline-start: var(--sb-w); }
 }
 @media (max-width: 1024px) {
   html[data-skin="azar"] .sidebar {
-    inset-inline-start: auto; inset-inline-end: 0; transform: translateX(-101%);
-    border-radius: 0; border-start-start-radius: var(--r-xl); border-end-start-radius: var(--r-xl);
+    inset-inline-start: 0; inset-inline-end: auto; transform: translateX(101%);
+    border-inline-end: 1px solid var(--sb-line); border-start-end-radius: 0; border-end-end-radius: 0;
   }
-  html[data-skin="azar"] .sidebar.open { transform: none; box-shadow: 30px 0 70px -30px rgba(0, 0, 0, .85); }
+  html[data-skin="azar"] .sidebar.open { transform: none; box-shadow: -40px 0 70px -30px rgba(0, 0, 0, .5); }
   html[data-skin="azar"] .main { margin-inline: 0; }
 }
-html[data-skin="azar"] .sidebar { box-shadow: none; }
-html[data-skin="azar"] .sidebar::before { background: radial-gradient(260px 200px at 0% 0%, rgba(255, 106, 0, .14), transparent 70%); }
-html[data-skin="azar"] .sb-collapse svg { transform: scaleX(-1); }
-html[data-skin="azar"].sb-collapsed .sb-collapse svg { transform: scaleX(-1) rotate(180deg); }
-html[data-skin="azar"] .sb-item { min-height: 40px; border-radius: 4px; font-weight: 500; letter-spacing: .2px; }
-html[data-skin="azar"] .sb-item.active { font-weight: 800; }
-html[data-skin="azar"] .sb-pill {
-  border-radius: 4px; background: rgba(255, 106, 0, .1);
-  box-shadow: inset 0 0 0 1px rgba(255, 106, 0, .35);
+html[data-skin="azar"] .sidebar {
+  background: var(--sb-bg1); color: var(--sb-text);
+  border: 0; border-inline-end: 1px solid var(--sb-line); border-radius: 0;
+  box-shadow: none; padding: 0;
 }
-html[data-skin="azar"] .sb-pill::before { border-radius: 0; width: 4px; }
-html[data-skin="azar"] .sb-user { border-radius: 4px; }
-html[data-skin="azar"][data-theme="dark"] .topbar { background: var(--surface); }
-html[data-skin="azar"] .topbar.scrolled { box-shadow: 0 18px 40px -26px rgba(0, 0, 0, .8); }
+html[data-skin="azar"] .sidebar::before { display: none; }
+html[data-skin="azar"] .sb-brand {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 16px 16px 13px;
+  border-bottom: 1px solid var(--sb-line); min-height: 78px;
+}
+html[data-skin="azar"] .sb-logo {
+  width: 42px; height: 42px; flex: none; display: grid; place-items: center;
+  background: linear-gradient(160deg, var(--brand-2), var(--brand)); color: var(--on-brand); border-radius: 12px;
+  box-shadow: 0 6px 18px -4px color-mix(in srgb, var(--brand) 55%, transparent);
+}
+html[data-skin="azar"] .sb-logo svg { width: 24px; height: 24px; }
+html[data-skin="azar"] .sb-brand-txt { min-width: 0; }
+html[data-skin="azar"] .sb-brand-txt b {
+  display: block; font-size: .94rem; font-weight: 900; color: var(--sb-text-strong);
+  letter-spacing: -.01em; line-height: 1.25; white-space: nowrap;
+}
+html[data-skin="azar"] .sb-brand-txt span {
+  display: block; font-size: .68rem; color: var(--sb-text); margin-top: 2px; font-weight: 600;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+html[data-skin="azar"] .sb-collapse {
+  width: 32px; height: 32px; border-radius: 10px; color: var(--sb-text);
+  border: 1px solid var(--sb-line); background: transparent;
+}
+html[data-skin="azar"] .sb-collapse:hover { color: #fff; border-color: var(--sb-acc); background: var(--sb-hover); }
+html[data-skin="azar"].sb-collapsed .sidebar .sb-brand { padding: 16px 0 12px; gap: 0; flex-direction: column; }
+html[data-skin="azar"].sb-collapsed .sb-brand-txt,
+html[data-skin="azar"].sb-collapsed .sb-group,
+html[data-skin="azar"].sb-collapsed .sb-label,
+html[data-skin="azar"].sb-collapsed .sb-badge,
+html[data-skin="azar"].sb-collapsed .sb-user-txt,
+html[data-skin="azar"].sb-collapsed .sb-user .icon-btn { display: none; }
+html[data-skin="azar"].sb-collapsed { --sb-w: 86px; }
+html[data-skin="azar"].sb-collapsed .sb-nav { padding-inline: 14px; }
+html[data-skin="azar"].sb-collapsed .sb-item { justify-content: center; padding-inline: 0; min-height: 48px; }
+html[data-skin="azar"].sb-collapsed .sb-item > span:first-of-type { width: auto; }
+html[data-skin="azar"].sb-collapsed .sb-foot { padding: 12px 0; display: grid; justify-items: center; }
+html[data-skin="azar"].sb-collapsed .sb-user { justify-content: center; padding: 0 4px; border: 0; }
+html[data-skin="azar"].sb-collapsed .sb-collapse { margin-inline: auto; }
+html[data-skin="azar"] .sb-nav { padding: 14px 12px; overflow-y: auto; flex: 1; scrollbar-width: thin; scrollbar-color: var(--sb-line) transparent; }
+html[data-skin="azar"] .sb-nav::-webkit-scrollbar { width: 5px; }
+html[data-skin="azar"] .sb-nav::-webkit-scrollbar-thumb { background: var(--sb-line); border-radius: 99px; }
+html[data-skin="azar"] .sb-group {
+  display: block; font-size: .68rem; font-weight: 800; letter-spacing: .06em;
+  color: var(--sb-text); opacity: .62;
+  padding: 14px 12px 7px; margin: 0;
+}
+html[data-skin="azar"] .sb-nav > .sb-group:first-child { padding-top: 4px; }
+html[data-skin="azar"] .sb-item {
+  display: flex; align-items: center; gap: 12px; min-height: 46px;
+  padding: 9px 12px; margin-bottom: 2px; border-radius: 12px; font-weight: 600; font-size: .88rem;
+  color: var(--sb-text); transition: color .18s, background-color .18s; position: relative;
+}
+html[data-skin="azar"] .sb-item span:first-of-type { width: 22px; flex: none; display: grid; place-items: center; }
+html[data-skin="azar"] .sb-item svg { width: 21px; height: 21px; }
+html[data-skin="azar"] .sb-item:hover { background: var(--sb-hover); color: var(--sb-text-strong); }
+html[data-skin="azar"] .sb-item:hover > span:first-of-type { color: var(--sb-acc); }
+html[data-skin="azar"] .sb-item.active {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--sb-acc) 24%, transparent), color-mix(in srgb, var(--sb-acc) 13%, transparent));
+  color: #fff; font-weight: 800; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--sb-acc) 30%, transparent);
+}
+html[data-skin="azar"] .sb-item.active > span:first-of-type { color: var(--sb-acc); }
+html[data-skin="azar"] .sb-pill { display: none; }
+html[data-skin="azar"] .sb-label { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html[data-skin="azar"] .sb-badge {
+  background: color-mix(in srgb, var(--sb-acc) 16%, transparent); color: var(--sb-acc); border-radius: 9px;
+  font-size: .72rem; font-weight: 800; padding: 3px 9px;
+}
+html[data-skin="azar"] .sb-badge.soft { background: var(--sb-hover); color: var(--sb-text); }
+html[data-skin="azar"] .sb-foot { margin-top: auto; padding: 14px 12px; border-top: 1px solid var(--sb-line); }
+html[data-skin="azar"] .sb-user { display: flex; align-items: center; gap: 10px; border-radius: 12px; padding: 8px; }
+html[data-skin="azar"] .sb-user .avatar { width: 40px; height: 40px; box-shadow: none; border: none; }
+html[data-skin="azar"] .sb-me { flex: 1; min-width: 0; border-radius: 12px; padding: 4px; }
+html[data-skin="azar"] .sb-me:hover { background: var(--sb-hover); }
+html[data-skin="azar"] .sb-user-txt { min-width: 0; }
+html[data-skin="azar"] .sb-user-txt b { color: var(--sb-text-strong); font-size: .86rem; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html[data-skin="azar"] .sb-user-txt span { color: var(--sb-text); font-size: .72rem; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html[data-skin="azar"] .sidebar .icon-btn {
+  width: 32px; height: 32px; flex: none; border-radius: 10px; color: var(--sb-text);
+}
+html[data-skin="azar"] .sidebar .icon-btn:hover { color: #fff; background: rgba(251, 113, 133, .18); border-color: transparent; }
+html[data-skin="azar"] .sb-cta { display: none; }
+/* کارت فروشگاه در کف سایدبار */
+html[data-skin="azar"] .sb-store {
+  display: flex; align-items: center; gap: 10px; padding: 10px 11px; border-radius: 14px;
+  background: rgba(255, 255, 255, .05); border: 1px solid var(--sb-line); margin-bottom: 9px;
+  transition: border-color .2s, background-color .2s;
+}
+html[data-skin="azar"] .sb-store:hover { border-color: color-mix(in srgb, var(--sb-acc) 35%, transparent); background: rgba(255, 255, 255, .07); }
+html[data-skin="azar"] .sb-store .st-ico {
+  width: 32px; height: 32px; flex: none; display: grid; place-items: center; border-radius: 9px;
+  background: linear-gradient(160deg, var(--brand-2), var(--brand)); color: var(--on-brand);
+}
+html[data-skin="azar"] .sb-store .st-ico svg { width: 18px; height: 18px; }
+html[data-skin="azar"] .sb-store b { display: block; font-size: .78rem; color: #fff; white-space: nowrap; }
+html[data-skin="azar"] .sb-store small { display: block; font-size: .62rem; color: var(--sb-text); margin-top: 1px; display: flex; align-items: center; gap: 4px; }
+html[data-skin="azar"] .sb-store small::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #34d399; box-shadow: 0 0 0 2px rgba(52, 211, 153, .2); flex: none; }
+html[data-skin="azar"] .sb-logout {
+  width: 100%; display: flex; align-items: center; justify-content: center; gap: 7px;
+  min-height: 40px; border-radius: 12px; border: 1px solid var(--sb-line);
+  background: transparent; color: var(--sb-text); font-weight: 800; font-size: .8rem;
+  cursor: pointer; transition: color .2s, border-color .2s, background .2s;
+}
+html[data-skin="azar"] .sb-logout:hover { color: #fda4af; border-color: rgba(251, 113, 133, .4); background: rgba(251, 113, 133, .08); }
 
-/* ---------- فرم‌های زاویه‌دار ---------- */
-html[data-skin="azar"] :is(.chip, .legend button, .delta, .count-chip, .sb-badge, .dd-ico, .feed-ico, .kpi-ico, .ph-icon) { border-radius: 4px; }
-html[data-skin="azar"] :is(.seg, .sec-nav) { border-radius: 6px; }
-html[data-skin="azar"] :is(.seg button, .sec-nav a) { border-radius: 4px; }
-html[data-skin="azar"] .st { background: transparent; border: 1px solid currentColor; border-radius: 4px; }
-html[data-skin="azar"] .st::before { border-radius: 1px; }
-html[data-skin="azar"] .tabbar { border-radius: 8px; }
-html[data-skin="azar"] .sb-logo { border-radius: 6px; }
 
-/* ---------- کارت‌های تخت در همان خانواده‌ی رنگ ---------- */
-html[data-skin="azar"] .card { box-shadow: none; }
-html[data-skin="azar"] .card:hover { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brand) 45%, transparent); }
-html[data-skin="azar"] .card::after { display: none; }
+/* ---------- ۷) نوار بالا: روشن و ظریف ---------- */
+html[data-skin="azar"] .topbar {
+  background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none;
+  border: 0; border-inline-end: 0; border-bottom: 1px solid var(--border); border-radius: 0;
+  height: var(--topbar-h); margin: 0; position: sticky; top: 0;
+  box-shadow: none; overflow: visible; z-index: 45; padding-inline: 22px;
+  transition: box-shadow .3s;
+}
+html[data-skin="azar"] .topbar::after { display: none; }
+html[data-skin="azar"] .topbar.scrolled { box-shadow: 0 12px 30px -20px rgba(16, 24, 40, .35); }
+html[data-skin="azar"] .crumb h1 { font-size: 1.02rem; font-weight: 800; letter-spacing: -.01em; }
+html[data-skin="azar"] .crumb p { font-size: .74rem; color: var(--text-3); font-weight: 600; }
+html[data-skin="azar"] .search-trigger {
+  display: flex; align-items: center; gap: 10px; min-height: 42px; padding: 0 14px;
+  border: 1px solid var(--border); border-radius: 12px;
+  background: var(--surface-2); color: var(--text-3); font-weight: 600; font-size: .84rem;
+  transition: border-color .2s, background-color .2s, box-shadow .2s;
+  max-width: 420px;
+}
+html[data-skin="azar"] .search-trigger:hover { border-color: var(--border-strong); background: var(--surface); box-shadow: var(--shadow-1); }
+html[data-skin="azar"] .search-trigger kbd {
+  margin-inline-start: auto; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 7px; font-size: .68rem; padding: 3px 8px; color: var(--text-3); font-weight: 800;
+}
+html[data-skin="azar"] .icon-btn { border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text-2); min-width: 40px; min-height: 40px; }
+html[data-skin="azar"] .icon-btn:hover { border-color: var(--border-strong); color: var(--brand-text); background: var(--surface-2); transform: none; }
+html[data-skin="azar"] .user-btn { border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); padding: 3px; }
+html[data-skin="azar"] .user-btn:hover { border-color: var(--border-strong); }
+html[data-skin="azar"] .user-btn .avatar { border-radius: 999px !important; width: 32px; height: 32px; }
+/* دکمه‌ی جستجو داخل نوار بالا */
+html[data-skin="azar"] .search-trigger svg { opacity: .7; }
+
+/* ---------- ۸) دکمه‌ها و فیلدها ---------- */
+html[data-skin="azar"] .btn { border-radius: 11px; font-weight: 700; letter-spacing: -.01em; }
 html[data-skin="azar"] .btn-primary {
-  background: linear-gradient(180deg, var(--brand), color-mix(in srgb, var(--brand) 78%, #000));
+  background: linear-gradient(180deg, var(--brand), var(--brand-2));
+  color: var(--on-brand); border: 0;
+  box-shadow: 0 6px 16px -8px var(--brand);
 }
-html[data-skin="azar"] .kpi-ico { background: linear-gradient(135deg, color-mix(in srgb, var(--c1) 88%, #fff), var(--c1)); }
-html[data-skin="azar"] :is(.kpi-val, .live-num, .goal-num b, .donut-center b, .odo) { letter-spacing: -.02em; }
-html[data-skin="azar"] :is(.crumb h1, .page-head h2, .sec-head h2, .card-h h3, .hero-title, .sb-brand-txt b) { font-weight: 900; letter-spacing: -.02em; }
-
-/* ---------- هیروی فشرده و کاربردی: بدون ذرات و انیمیشن ---------- */
-html[data-skin="azar"] .hero { padding: 22px 24px 18px; }
-html[data-skin="azar"] .hero .hours-row i.now { animation: none; }
-html[data-skin="azar"] .hero .try-row { display: none; }
-html[data-skin="azar"] .hero .hero-live { margin: 0 0 8px; }
-html[data-skin="azar"] .hero .today-foot + .today-foot { display: none; }
-html[data-skin="azar"][data-theme="dark"] .hero {
-  background: radial-gradient(560px 300px at 0% 0%, rgba(255, 106, 0, .18), transparent 70%), var(--ink-bg);
-  border-color: #2a1f16;
+html[data-skin="azar"] .btn-primary:focus-visible { box-shadow: 0 6px 16px -8px var(--brand), 0 0 0 3px var(--brand-soft); }
+html[data-skin="azar"] .btn-ghost { border: 1px solid var(--border); background: var(--surface); color: var(--text-2); }
+html[data-skin="azar"] .btn-ghost:hover { border-color: var(--border-strong); color: var(--brand-text); background: var(--surface-2); }
+html[data-skin="azar"] .btn-soft { background: var(--brand-soft); color: var(--brand-text); }
+html[data-skin="azar"] .btn-sm { min-height: 36px; font-size: .8rem; }
+html[data-skin="azar"] :is(.inp, .select, .search-box input, .toolbar input) {
+  border-radius: 11px; border: 1px solid var(--border); background: var(--surface);
+  padding: 10px 13px; font-size: .9rem; color: var(--text);
 }
-html[data-skin="azar"][data-theme="dark"] .hero::before {
-  background-image: linear-gradient(rgba(255, 106, 0, .07) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 106, 0, .07) 1px, transparent 1px);
-}
-html[data-skin="azar"] :is(.hero-date, .ticker) { border-radius: 6px; }
-html[data-skin="azar"][data-theme="dark"] body::before {
-  background: radial-gradient(900px 520px at 100% -10%, rgba(255, 106, 0, .1), transparent 65%);
+html[data-skin="azar"] :is(.inp, .select, .search-box input, .toolbar input):focus {
+  border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); outline: none;
 }
 
-/* ---------- نمودارها: تخت و هم‌خانواده با نارنجی ---------- */
-html[data-skin="azar"] .donut circle { stroke-linecap: butt; stroke-width: 13; }
-html[data-skin="azar"] .hm-cell { border-radius: 2px; }
-html[data-skin="azar"] .bar-fill { border-radius: 2px 2px 0 0; width: 58%; }
-html[data-skin="azar"] .live-bars i { border-radius: 2px; }
-html[data-skin="azar"] .goal-dial line { stroke-width: 6; }
+/* ---------- ۹) کارت‌ها ---------- */
+html[data-skin="azar"] .card {
+  background: var(--surface); border-radius: var(--r-lg); border: 1px solid var(--border);
+  box-shadow: var(--shadow-1); overflow: hidden;
+}
+html[data-skin="azar"] .card:hover { box-shadow: var(--shadow-1); }
+html[data-skin="azar"] .card-h {
+  display: flex; align-items: center; gap: 12px; padding: 16px 18px 12px;
+  border-bottom: 1px solid var(--border);
+}
+html[data-skin="azar"] .card-h h3 { font-size: .95rem; font-weight: 800; color: var(--text); letter-spacing: -.01em; }
+html[data-skin="azar"] .card-h .sub { font-size: .72rem; color: var(--text-3); font-weight: 600; }
+html[data-skin="azar"] .card-h .grow { flex: 1; }
+html[data-skin="azar"] .card-b { padding: 14px 18px 16px; }
+html[data-skin="azar"] .chart-card .card-h { border-bottom: 0; padding-bottom: 0; }
+html[data-skin="azar"] .chart-card .card-b { padding-top: 4px; }
+
+/* ---------- ۱۰) کارت‌های KPI: طلایی روی تاریک ---------- */
+html[data-skin="azar"] .kpi {
+  position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between;
+  gap: 8px; min-height: 112px; padding: 16px;
+  border-radius: 16px; border: 1px solid var(--border); overflow: hidden; text-align: right;
+  background: var(--surface); box-shadow: var(--shadow-1); cursor: pointer; transition: border-color .25s, transform .25s var(--ease), box-shadow .25s;
+}
+html[data-skin="azar"][data-theme="light"] .kpi { border-radius: 16px; }
+html[data-skin="azar"] .kpi-ico {
+  position: absolute; top: 14px; inset-inline-end: 14px; width: 36px; height: 36px; border-radius: 11px;
+  background: var(--brand-soft); display: grid; place-items: center; color: var(--k, var(--brand-text));
+}
+html[data-skin="azar"] .kpi-ico svg { width: 18px; height: 18px; }
+html[data-skin="azar"] .kpi-top { display: none; }
+html[data-skin="azar"] .kpi-label { font-size: .8rem; font-weight: 600; color: var(--text-2); }
+html[data-skin="azar"] .kpi-val { font-size: 1.58rem; font-weight: 900; color: var(--text); line-height: 1.15; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+html[data-skin="azar"] .kpi-foot { display: flex; align-items: center; gap: 8px; justify-self: start; flex-wrap: wrap; }
+html[data-skin="azar"] .delta { display: inline-flex; align-items: center; gap: 4px; border-radius: 999px; padding: 3px 9px; font-size: .72rem; font-weight: 800; }
+html[data-skin="azar"] .delta.up { background: var(--ok-soft); color: var(--ok); }
+html[data-skin="azar"] .delta.down { background: var(--danger-soft); color: var(--danger); }
+html[data-skin="azar"] .kpi-foot small { font-size: .72rem; color: var(--text-3); font-weight: 600; }
+html[data-skin="azar"] .kpi-spark { display: none; }
+html[data-skin="azar"] .kpi:hover { border-color: var(--border-strong); transform: translateY(-2px); box-shadow: var(--shadow-2); }
+html[data-skin="azar"] .kpi[aria-pressed="true"] { border-color: var(--brand); box-shadow: inset 0 0 0 1px var(--brand), 0 14px 30px -18px var(--brand); }
+/* نوار پایین کارت KPI: نام + عدد (راست‌چین) */
+html[data-skin="azar"] .kpi-main { justify-items: start; text-align: right; }
+
+/* ---------- ۱۱) نمودار اصلی ---------- */
+html[data-skin="azar"] .chart-box { min-height: 300px; }
+html[data-skin="azar"] .chart-end { width: 10px; height: 10px; margin: -5px 0 0 -5px; box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--brand-soft); }
+html[data-skin="azar"] .chart-stats { padding-top: 12px; border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+html[data-skin="azar"] .chart-stats div { display: flex; flex-direction: column; gap: 2px; padding: 6px 0 2px; }
+html[data-skin="azar"] .chart-stats span:first-child { font-size: .72rem; color: var(--text-3); font-weight: 600; }
+html[data-skin="azar"] .chart-stats b { font-size: 1.02rem; font-weight: 800; color: var(--text); }
+html[data-skin="azar"] .chart-stats small { font-size: .72rem; color: var(--text-3); }
+html[data-skin="azar"] .legend { gap: 6px; }
+html[data-skin="azar"] .legend button { padding: 4px 12px; border-radius: 999px; font-size: .74rem; background: var(--surface-2); border: 1px solid var(--border); box-shadow: none; color: var(--text-2); }
+html[data-skin="azar"] .legend button[aria-pressed="true"] { background: var(--surface); box-shadow: inset 0 0 0 1px var(--border-strong); color: var(--text); }
+html[data-skin="azar"] .legend .dot { width: 9px; height: 9px; border-radius: 3px; }
+html[data-skin="azar"] .chart-tip { border-radius: 12px; border: 1px solid var(--border); box-shadow: var(--shadow-2); background: var(--tip-bg); color: var(--tip-text); }
+
+/* ---------- ۱۲) فیلتر بازه زمانی (pills) ---------- */
+html[data-skin="azar"] .seg { display: inline-flex; background: var(--surface-2); border: 1px solid var(--border); border-radius: 11px; padding: 4px; gap: 4px; }
+html[data-skin="azar"] .seg button { border: 0; background: transparent; padding: 7px 14px; border-radius: 8px; font-size: .78rem; font-weight: 700; color: var(--text-3); cursor: pointer; transition: color .18s, background .18s; }
+html[data-skin="azar"] .seg button:hover { color: var(--text); }
+html[data-skin="azar"] .seg button[aria-pressed="true"], html[data-skin="azar"] .seg button.on { background: var(--surface); color: var(--text); box-shadow: var(--shadow-1); }
+
+/* ---------- ۱۳) جدول سفارشات ---------- */
+html[data-skin="azar"] .tbl-wrap { border: 0; overflow-x: auto; }
+html[data-skin="azar"] .tbl { border-collapse: collapse; width: 100%; font-size: .86rem; }
+html[data-skin="azar"] .tbl th {
+  text-align: right; font-size: .7rem; letter-spacing: .1em; color: var(--text-3); font-weight: 800;
+  padding: 10px 12px; background: var(--surface-2); border-bottom: 1px solid var(--border);
+}
+html[data-skin="azar"] .tbl td { padding: 11px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+html[data-skin="azar"] .tbl tbody tr:last-child td { border-bottom: 0; }
+html[data-skin="azar"] .tbl tbody tr { transition: background-color .18s; }
+html[data-skin="azar"] .tbl tbody tr:hover { background: var(--surface-2); }
+html[data-skin="azar"] .tbl .cell-main .avatar { width: 36px; height: 36px; border-radius: 999px; flex: none; }
+html[data-skin="azar"] .st { border-radius: 999px; padding: 4px 12px; font-size: .74rem; font-weight: 700; display: inline-flex; align-items: center; gap: 5px; }
+html[data-skin="azar"] .cell-main { display: flex; align-items: center; gap: 10px; min-width: 0; }
+html[data-skin="azar"] .cell-main b { font-weight: 700; color: var(--text); font-size: .88rem; }
+
+/* ---------- ۱۴) نشانه‌ی زمان و شمارنده ---------- */
+html[data-skin="azar"] .num { font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+html[data-skin="azar"] :is(.card-h h3, .page-head h2, .sec-head h2, .crumb h1, .topbar h1, .foot-note) { letter-spacing: -.015em; }
+
+/* ---------- ۱۵) هیرو و سرتیتر صفحه (برای صفحات دیگر) ---------- */
+html[data-skin="azar"] .page-head {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+  padding: 26px 4px 6px;
+}
+html[data-skin="azar"] .page-head h2 { font-size: 1.7rem; font-weight: 900; color: var(--text); line-height: 1.25; letter-spacing: -.02em; }
+html[data-skin="azar"] .page-head p { font-size: .9rem; color: var(--text-3); margin-top: 4px; font-weight: 600; }
+html[data-skin="azar"] .sec-head h2 { font-size: 1.08rem; font-weight: 800; color: var(--text); }
+html[data-skin="azar"] .sec-head p { font-size: .8rem; color: var(--text-3); margin-top: 2px; font-weight: 600; }
+html[data-skin="azar"] .sec-head { margin: 30px 2px 14px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+
+/* ---------- ۱۶) صفحه: فاصله‌ی محتوا ---------- */
+html[data-skin="azar"] .main, html[data-skin="azar"] .content { background: var(--bg); }
+html[data-skin="azar"] .content { padding: 0 0 26px; }
+html[data-skin="azar"] .page { max-width: var(--page-max); margin: 0 auto; padding: 18px 22px 40px; }
+html[data-skin="azar"] .g-kpi { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+html[data-skin="azar"] .g-kpi + .home-sec { margin-top: 18px; }
+
+/* ---------- ۱۷) صفحات داخلی: آبجکت‌ها ---------- */
+/* آیکون چیپ‌های رنگی با محتوای پاستلی‌شده */
+html[data-skin="azar"] .src-row .src-ico, html[data-skin="azar"] .feed-ico, html[data-skin="azar"] .rank .rank-num {
+  border-radius: 10px;
+}
+
+/* ---------- ۱۸) کامپوننت‌های ویژه‌ی صفحه‌ی خانه ---------- */
+html[data-skin="azar"] .home-sec { margin-top: 24px; }
+html[data-skin="azar"] .home-sec:first-of-type { margin-top: 16px; }
+/* کارت فروشگاه (پایین سایدبار) و اعلان‌ها */
+html[data-skin="azar"] .feed-item { padding: 11px 2px; }
+html[data-skin="azar"] .feed-item:first-child { padding-top: 0; }
+html[data-skin="azar"] .feed-item:last-child { padding-bottom: 0; }
+html[data-skin="azar"] .feed-item { border-bottom: 1px solid var(--border); }
+html[data-skin="azar"] .feed-item:last-child { border-bottom: 0; }
+/* مصرف ترافیک زنده، کارت آمار */
+html[data-skin="azar"] .live-card { display: grid; gap: 8px; }
+html[data-skin="azar"] .live-num { font-size: 2.3rem; font-weight: 800; letter-spacing: -.02em; }
+html[data-skin="azar"] .live-bars i { border-radius: 3px 3px 0 0; }
+
+/* ---------- ۱۹) اسکرول‌بارش سایدبار ---------- */
+html[data-skin="azar"] .sb-nav::-webkit-scrollbar { width: 5px; }
+html[data-skin="azar"] .sb-nav::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .14); border-radius: 99px; }
+html[data-skin="azar"] .sb-nav { scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .16) transparent; }
+
+/* ---------- ۲۰) موبایل ---------- */
+@media (max-width: 1024px) {
+  html[data-skin="azar"] .main { margin-inline: 0; }
+  html[data-skin="azar"] .page { padding: 14px 14px 28px; }
+  html[data-skin="azar"] .topbar { padding-inline: 12px; }
+}
+@media (max-width: 720px) {
+  html[data-skin="azar"] .page-head h2 { font-size: 1.3rem; }
+  html[data-skin="azar"] .g-kpi { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html[data-skin="azar"] .card-h { padding: 14px 14px 10px; }
+  html[data-skin="azar"] .card-b { padding: 12px 14px 14px; }
+  html[data-skin="azar"] .kpi-val { font-size: 1.35rem; }
+  html[data-skin="azar"] .chart-box { min-height: 220px; }
+}
+@media (max-width: 420px) {
+  html[data-skin="azar"] .crumb p { display: none; }
+  html[data-skin="azar"] .g-kpi { grid-template-columns: 1fr; }
+}
+/* (حداکثر عرض مناسب) */
+@media (min-width: 1600px) {
+  html[data-skin="azar"] .page { max-width: 1440px; }
+  html[data-skin="azar"] { --sb-w: 256px; }
+}
+@media (min-width: 2200px) {
+  html[data-skin="azar"] { --sb-w: 266px; }
+}
+
+/* ---------- ۲۱) ردیف خوش‌آمد (خانه) ---------- */
+html[data-skin="azar"] .welcome-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  padding: 4px 4px 16px;
+}
+html[data-skin="azar"] .welcome-txt h2 { font-size: 1.35rem; font-weight: 900; color: var(--text); letter-spacing: -.02em; }
+html[data-skin="azar"] .welcome-txt h2 span { color: var(--brand-text); }
+html[data-skin="azar"] .welcome-txt p { font-size: .82rem; color: var(--text-3); margin-top: 4px; font-weight: 600; }
+html[data-skin="azar"] .welcome-actions { display: flex; gap: 10px; align-items: center; }
+html[data-skin="azar"] .dark-pill {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 6px 16px;
+  border-radius: 12px; background: linear-gradient(160deg, var(--brand-2), var(--brand)); color: var(--on-brand); font-size: .84rem; font-weight: 800;
+  box-shadow: 0 14px 26px -14px color-mix(in srgb, var(--brand) 65%, transparent); transition: transform .25s var(--spring), box-shadow .2s;
+}
+html[data-skin="azar"] .dark-pill:hover { transform: translateY(-1px); box-shadow: 0 18px 30px -14px color-mix(in srgb, var(--brand) 80%, transparent); }
+html[data-skin="azar"] .light-pill {
+  display: inline-flex; align-items: center; gap: 9px; min-height: 42px; padding: 6px 14px;
+  border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text-2);
+  font-size: .84rem; font-weight: 700; cursor: pointer; transition: border-color .2s, color .2s;
+}
+html[data-skin="azar"] .light-pill:hover { border-color: var(--border-strong); color: var(--text); }
+html[data-skin="azar"] .light-pill svg:last-child { opacity: .6; }
+
+/* ---------- ۲۲) سربرگ نمودار ---------- */
+html[data-skin="azar"] .chart-card { overflow: hidden; }
+html[data-skin="azar"] .chart-head {
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  padding: 15px 18px 6px;
+}
+html[data-skin="azar"] .chart-head .seg { margin-inline-start: auto; }
+html[data-skin="azar"] .chart-head-r { display: flex; flex-direction: column; gap: 2px; }
+html[data-skin="azar"] .chart-head-r h3 { font-size: 1.02rem; font-weight: 800; color: var(--text); letter-spacing: -.01em; }
+html[data-skin="azar"] .chart-head-r p { font-size: .74rem; color: var(--text-3); font-weight: 600; }
+html[data-skin="azar"] .chart-head .legend { gap: 12px; }
+html[data-skin="azar"] .chart-head .legend button { padding: 0; border: 0; background: none; box-shadow: none; font-size: .76rem; font-weight: 700; color: var(--text-2); display: inline-flex; align-items: center; gap: 6px; cursor: pointer; transition: color .18s; }
+html[data-skin="azar"] .chart-head .legend button:hover { color: var(--text); }
+html[data-skin="azar"] .chart-head .legend button[aria-pressed="true"] { color: var(--text); }
+html[data-skin="azar"] .chart-head .legend .dot { width: 9px; height: 9px; border-radius: 50%; }
+html[data-skin="azar"] .chart-card .card-b { padding-top: 6px; }
+html[data-skin="azar"] .chart-box.big { min-height: 340px; }
+
+/* ---------- ۲۶) افکت‌های تزئینی این پوسته خاموش ---------- */
+html[data-skin="azar"] .card::after,
+html[data-skin="azar"] .kpi::before { display: none; }
+html[data-skin="azar"] .card:hover { box-shadow: var(--shadow-1); transform: none; }
+html[data-skin="azar"] button.kpi:hover { transform: none; box-shadow: var(--shadow-1); }
+html[data-skin="azar"] .btn:hover { transform: none; }
+html[data-skin="azar"] .btn-primary:hover { transform: none; }
+html[data-skin="azar"] .page-head h2 { background: none; -webkit-background-clip: initial; background-clip: initial; color: var(--text); animation: none; width: auto; }
+html[data-skin="azar"] .drop svg { animation: none; }
+html[data-skin="azar"] .drop:hover, html[data-skin="azar"] .drop.over { transform: none; }
+html[data-skin="azar"] .user-btn::before { display: none; }
+html[data-skin="azar"] .user-btn .avatar { border: 0; }
+html[data-skin="azar"] .user-btn:hover .avatar { transform: none; }
+html[data-skin="azar"] .av-ring::before { animation: none; }
+html[data-skin="azar"] .pf-hero { animation: none; }
+html[data-skin="azar"] .card-h .grow { display: block; flex: 1; }
+/* کارت‌های stat-tile در این پوسته صاف و محکم */
+html[data-skin="azar"] .stat-tile { animation: none; }
+html[data-skin="azar"] .stat-tile:hover { transform: none; }
+html[data-skin="azar"] .thread:hover { transform: none; }
+html[data-skin="azar"] .pcard:hover { transform: none; }
+html[data-skin="azar"] .mcard:hover { transform: none; }
+html[data-skin="azar"] .ticket:hover, html[data-skin="azar"] .chip:hover, html[data-skin="azar"] .acc:hover, html[data-skin="azar"] .tcard:hover, html[data-skin="azar"] .legend button:hover, html[data-skin="azar"] .stat-tile:hover { transform: none; }
+html[data-skin="azar"] .ph-icon:hover { transform: none; }
+html[data-skin="azar"] .sb-item:hover > span:first-of-type svg { animation: none; }
+html[data-skin="azar"] .splash { display: none !important; }
+html[data-skin="azar"] .kpi-ico { transition: none; }
+html[data-skin="azar"] .card:hover .kpi-ico { transform: none; }
+html[data-skin="azar"] .pf-cam:hover { transform: none; }
+html[data-skin="azar"] .up-prev { box-shadow: none; }
+/* ripple نرم */
+html[data-skin="azar"] .ripple { display: none; }
+
+/* ---------- ۲۷) نمودار دایره‌ی منابع ترافیک (خانه) ---------- */
+html[data-skin="azar"] .donut-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+html[data-skin="azar"] .donut { position: relative; width: 152px; height: 152px; flex: none; margin-inline: auto; }
+html[data-skin="azar"] .donut svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+html[data-skin="azar"] .donut circle { fill: none; stroke-width: 12; stroke-linecap: round; cursor: pointer; transition: stroke-dasharray 1.2s var(--ease) var(--d, 0ms), stroke-width .25s, opacity .25s; }
+html[data-skin="azar"] .donut circle:hover { stroke-width: 16; }
+html[data-skin="azar"] .donut circle.dim { opacity: .25; }
+html[data-skin="azar"] .donut-center { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; pointer-events: none; gap: 2px; }
+html[data-skin="azar"] .donut-center b { font-size: 1.5rem; font-weight: 900; line-height: 1.3; color: var(--text); }
+html[data-skin="azar"] .donut-center span { font-size: .72rem; color: var(--text-3); font-weight: 600; }
+html[data-skin="azar"] .donut-legend { display: grid; gap: 4px; flex: 1; min-width: 0; }
+html[data-skin="azar"] .donut-legend button {
+  display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 9px; text-align: right;
+  border: 1px solid transparent; background: transparent; color: var(--text-2);
+  font-size: .8rem; font-weight: 600; cursor: pointer; transition: background .15s, border-color .15s, color .15s;
+}
+html[data-skin="azar"] .donut-legend button:hover, html[data-skin="azar"] .donut-legend button.hot { background: var(--surface-2); border-color: var(--border); color: var(--text); }
+html[data-skin="azar"] .donut-legend button .dot { width: 9px; height: 9px; border-radius: 3px; flex: none; }
+html[data-skin="azar"] .donut-legend button b { margin-inline-start: auto; font-weight: 800; color: var(--text); }
+
+/* ---------- ۲۸) هیرو طلایی (فروش کل) ---------- */
+html[data-skin="azar"] .dash-hero {
+  position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: 20px;
+  border-radius: 20px; margin-bottom: 14px; padding: 24px 26px;
+  background:
+    radial-gradient(120% 160% at 12% 0%, color-mix(in srgb, var(--brand) 16%, transparent), transparent 55%),
+    linear-gradient(150deg, #1d212b 0%, #14171e 62%, #171307 130%);
+  border: 1px solid color-mix(in srgb, var(--brand) 26%, transparent);
+  box-shadow: 0 24px 48px -30px color-mix(in srgb, var(--brand) 45%, transparent), 0 12px 28px -22px rgba(0, 0, 0, .6);
+}
+html[data-skin="azar"] .dash-hero-l { display: flex; align-items: center; gap: 22px; min-width: 0; }
+html[data-skin="azar"] .dash-hero-ico {
+  width: 72px; height: 72px; flex: none; display: grid; place-items: center; border-radius: 20px;
+  background: linear-gradient(150deg, var(--brand-2), var(--brand));
+  color: var(--on-brand); font-weight: 900; box-shadow: 0 16px 30px -14px color-mix(in srgb, var(--brand) 65%, transparent), inset 0 2px 0 rgba(255, 255, 255, .5);
+}
+html[data-skin="azar"] .dash-hero-ico svg { width: 32px; height: 32px; }
+html[data-skin="azar"] .dash-hero-txt { min-width: 0; }
+html[data-skin="azar"] .dash-hero-label { font-size: .8rem; font-weight: 700; color: var(--text-3); letter-spacing: .02em; }
+html[data-skin="azar"] .dash-hero-val { margin: 2px 0 6px; font-size: clamp(1.9rem, 3.4vw, 2.6rem); font-weight: 900; letter-spacing: -.03em; color: var(--text); line-height: 1.05; font-variant-numeric: tabular-nums; }
+html[data-skin="azar"] .dash-hero-delta { font-size: .8rem; font-weight: 800; color: #7be3a2; }
+html[data-skin="azar"] .dash-hero-delta.down { color: #fda4af; }
+html[data-skin="azar"] .dash-hero-chart { position: relative; min-width: 0; height: 104px; }
+html[data-skin="azar"] .dash-hero-chart svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+html[data-skin="azar"] .dash-hero-stop-1 { stop-color: var(--brand); stop-opacity: .5; }
+html[data-skin="azar"] .dash-hero-stop-mid { stop-color: var(--brand); stop-opacity: .13; }
+html[data-skin="azar"] .dash-hero-stop-2 { stop-color: var(--brand); stop-opacity: 0; }
+html[data-skin="azar"] .dash-hero-area { fill: url(#dashHeroFill); }
+html[data-skin="azar"] .dash-hero-base { stroke: var(--border-strong); stroke-width: 1; opacity: .65; vector-effect: non-scaling-stroke; }
+html[data-skin="azar"] .dash-hero-halo { fill: var(--brand); opacity: .28; }
+html[data-skin="azar"] .dash-hero-dot { fill: #fff; stroke: var(--brand); stroke-width: 2.6; filter: drop-shadow(0 0 6px var(--brand)); }
+html[data-skin="azar"] .dash-hero-line { fill: none; stroke: var(--brand); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 2px 6px color-mix(in srgb, var(--brand) 45%, transparent)); }
+html[data-skin="azar"] .dash-hero-pill {
+  position: absolute; top: 14px; inset-inline-end: 16px; padding: 5px 12px; border-radius: 99px;
+  background: linear-gradient(160deg, var(--brand-2), var(--brand)); color: var(--on-brand); font-size: .72rem; font-weight: 900;
+  box-shadow: 0 8px 16px -8px color-mix(in srgb, var(--brand) 70%, transparent); white-space: nowrap;
+}
+html[data-theme="light"][data-skin="azar"] .dash-hero {
+  background:
+    radial-gradient(120% 160% at 12% 0%, color-mix(in srgb, var(--brand) 12%, transparent), transparent 55%),
+    linear-gradient(150deg, #fffaf0 0%, #fbf4e2 62%, #f3ecd9 130%);
+  border-color: color-mix(in srgb, var(--brand) 32%, transparent);
+  box-shadow: 0 20px 40px -34px rgba(120, 85, 30, .5);
+}
+html[data-theme="light"][data-skin="azar"] .dash-hero-ico { color: #2a1d05; }
+html[data-theme="light"][data-skin="azar"] .dash-hero-dot { fill: #fff; }
+
+/* ---------- ۲۹) کارت‌های شاخص — استاتیک ---------- */
+html[data-skin="azar"] .kpi.static { cursor: default; }
+html[data-skin="azar"] .kpi.static:hover { border-color: var(--border); transform: none; box-shadow: var(--shadow-1); }
+html[data-skin="azar"] .kpi.static .kpi-ico { animation: none; }
+html[data-skin="azar"] .kpi.static .kpi-ico svg { stroke: var(--brand-text); }
+html[data-skin="azar"] .kpi.static .kpi-foot small { font-size: .7rem; }
+
+
+/* ---------- ۳۰) بنر تبریک ---------- */
+html[data-skin="azar"] .celebrate {
+  position: relative; overflow: hidden; display: flex; align-items: center; gap: 18px;
+  border-radius: 18px; padding: 22px 24px; margin-top: 16px;
+  background:
+    radial-gradient(180% 200% at 88% 120%, color-mix(in srgb, var(--brand) 35%, transparent) 0%, transparent 55%),
+    linear-gradient(135deg, #2a1f08 0%, #171304 55%, #100e08 100%);
+  border: 1px solid color-mix(in srgb, var(--brand) 32%, transparent);
+  box-shadow: 0 22px 44px -28px color-mix(in srgb, var(--brand) 50%, transparent);
+}
+html[data-skin="azar"] .celebrate-ico {
+  flex: none; width: 60px; height: 60px; display: grid; place-items: center; border-radius: 16px;
+  background: linear-gradient(155deg, var(--brand-2), var(--brand)); color: var(--on-brand);
+  font-size: 1.7rem; box-shadow: 0 14px 26px -12px color-mix(in srgb, var(--brand) 65%, transparent), inset 0 2px 0 rgba(255, 255, 255, .55);
+}
+html[data-skin="azar"] .celebrate-txt { position: relative; z-index: 1; min-width: 0; }
+html[data-skin="azar"] .celebrate-txt b { display: block; font-size: 1.05rem; font-weight: 900; color: color-mix(in srgb, var(--brand-2) 82%, #fff); letter-spacing: -.01em; }
+html[data-skin="azar"] .celebrate-txt p { margin-top: 4px; font-size: .83rem; line-height: 1.85; color: color-mix(in srgb, var(--brand-2) 60%, #c4bfae); max-width: 62ch; }
+html[data-skin="azar"] .celebrate-bars { position: absolute; inset-inline-end: 0; bottom: 0; display: flex; align-items: flex-end; gap: 7px; height: 100%; padding: 0 24px; pointer-events: none; opacity: .5; }
+html[data-skin="azar"] .celebrate-bars i { width: 14px; border-radius: 6px 6px 0 0; background: linear-gradient(180deg, var(--brand-2), var(--brand) 60%, color-mix(in srgb, var(--brand) 15%, transparent)); }
+html[data-skin="azar"] .celebrate-bars i:nth-child(1) { height: 34%; }
+html[data-skin="azar"] .celebrate-bars i:nth-child(2) { height: 52%; }
+html[data-skin="azar"] .celebrate-bars i:nth-child(3) { height: 72%; }
+html[data-skin="azar"] .celebrate-bars i:nth-child(4) { height: 46%; }
+html[data-skin="azar"] .celebrate-bars i:nth-child(5) { height: 92%; }
+html[data-theme="light"][data-skin="azar"] .celebrate {
+  background:
+    radial-gradient(180% 200% at 88% 120%, color-mix(in srgb, var(--brand) 22%, transparent) 0%, transparent 55%),
+    linear-gradient(135deg, #fff8ea 0%, #faf1de 60%, #f3e8cb 100%);
+  border-color: color-mix(in srgb, var(--brand) 30%, transparent);
+}
+html[data-theme="light"][data-skin="azar"] .celebrate-txt b { color: color-mix(in srgb, var(--brand) 72%, #3d2a0d); }
+html[data-theme="light"][data-skin="azar"] .celebrate-txt p { color: #7d6536; }
+
+/* ---------- ۳۱) صف شاخص و دو ستون ---------- */
+html[data-skin="azar"] .kpi-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 0; }
+html[data-skin="azar"] .mid-grid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 14px; margin-top: 14px; }
+
+/* ---------- واکنش‌گرایی ---------- */
+@media (max-width: 1240px) {
+  html[data-skin="azar"] .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html[data-skin="azar"] .mid-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 1024px) {
+  html[data-skin="azar"] .dash-hero { grid-template-columns: 1fr; }
+  html[data-skin="azar"] .dash-hero-chart { height: 82px; }
+  html[data-skin="azar"] .dash-hero-pill { top: 10px; inset-inline-end: 12px; }
+}
+@media (max-width: 640px) {
+  html[data-skin="azar"] .kpi-row { grid-template-columns: 1fr; }
+  html[data-skin="azar"] .celebrate { flex-direction: column; align-items: flex-start; text-align: start; }
+  html[data-skin="azar"] .celebrate-bars { display: none; }
+  html[data-skin="azar"] .dash-hero-ico { width: 56px; height: 56px; border-radius: 16px; }
+  html[data-skin="azar"] .dash-hero-l { gap: 14px; }
+}
