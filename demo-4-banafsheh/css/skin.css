@@ -1,108 +1,241 @@
 /* =========================================================
-   بنفشه — پوسته‌ی بنفشه‌ی مدرن (تیره‌ی سرمه‌ای سراسر صفحه)
-   تیره‌ی نهایه‌ای برای همه‌ی صفحات: KPI، نوارهای فهرست، دونات، نمودار
-   روند، تراکنش‌ها، تقویم فروش، هدف فروش و کارهای در انتظار
+   بنفشه — پوسته‌ی بنفشِ سرمه‌ای (تیره، با نسخه‌ی روشن کامل)
+   هویت دمو: برند بنفش روی زمینه‌ی سرمه‌ایِ بنفش‌مایه، گوشه‌های
+   خیلی گرد و دکمه‌های کپسولی. هر شش رنگ قالب و هر دو پوسته‌ی
+   روشن/تیره با همین فایل تعریف شده‌اند؛ انتخاب‌های این فایل با
+   سه ویژگی (data-skin + data-theme + data-accent) نوشته شده‌اند
+   تا از بلاک‌های رنگی style.css (دو ویژگی) قوی‌تر باشند و هیچ
+   ترکیب «نیمه‌روشن/نیمه‌تیره»‌ای ساخته نشود.
    باید بعد از style.css، extras.css و responsive.css بارگذاری شود.
    ========================================================= */
 
-/* ---------- توکن‌های سراسری ---------- */
+/* ---------- فونت وزیرمتن به‌همراه دمو (بدون نیاز به اینترنت) ---------- */
+@font-face {
+  font-family: 'Vazirmatn';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('../fonts/vazirmatn-arabic-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0, U+D, U+20, U+A0, U+60C-60D, U+610-612, U+615, U+61B, U+61F, U+621-63A, U+63D, U+640-658, U+65A-65B, U+660-671, U+674, U+679, U+67C, U+67E, U+681, U+685-686, U+688-689, U+691, U+693, U+695-696, U+698, U+69A, U+6A0-6A1, U+6A4, U+6A9-6AD, U+6AF, U+6B5, U+6BA, U+6BC-6BE, U+6C0-6C3, U+6C6-6D0, U+6D2-6D5, U+6DC-6DE, U+6E9, U+6F0-6F9, U+762-763, U+200C-200E, U+2010-2011, U+FB50-FB51, U+FB56-FB59, U+FB66-FB6D, U+FB7A-FB7D, U+FB88-FB95, U+FB9E-FB9F, U+FBA5, U+FBA7-FBB1, U+FBBF-FBC0, U+FBD3-FBDC, U+FBDE-FBDF, U+FBE2-FBE3, U+FBE8-FBE9, U+FBFC-FBFF, U+FD3E-FD3F, U+FDF2, U+FDFC, U+FE70-FE74, U+FE76-FEFC;
+}
+@font-face {
+  font-family: 'Vazirmatn';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('../fonts/vazirmatn-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0, U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+1FA-1FB, U+2BC, U+2C6, U+2DA, U+2DC, U+300-301, U+303, U+309, U+323, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+202F, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Vazirmatn';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('../fonts/vazirmatn-latin-ext-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0, U+D, U+20, U+A0, U+100-130, U+132-151, U+154-17F, U+18F, U+192, U+1A0-1A1, U+1AF-1B0, U+1F0, U+1FA-1FF, U+218-21B, U+237, U+259, U+2BC, U+2C7, U+2C9, U+2DD, U+2F3, U+300-301, U+303, U+309, U+323, U+2020, U+20A3-20A4, U+20A6-20AB, U+20B1, U+20B9-20BA, U+20BC-20BD, U+2113;
+}
+
+/* ---------- توکن‌های سراسری: مشترکِ هر دو پوسته ---------- */
 html[data-skin="banafsheh"] {
   --r-xl: 26px; --r-lg: 20px; --r-md: 16px; --r-sm: 12px; --sb-w: 268px;
   --spring: cubic-bezier(.34, 1.6, .6, 1);
+  /* سایدبار در هر دو پوسته تیره می‌ماند؛ رنگش از --sb-bg* هر رنگ می‌آید */
+  --sb-text: #c6cee1; --sb-text-strong: #ffffff;
+  --sb-hover: rgba(255, 255, 255, .08); --sb-line: rgba(255, 255, 255, .1);
+  --toast-bg: #171129; --toast-text: #f2f0fa;
+  --tip-bg: #171129; --tip-text: #f2f0fa;
+}
+/* شعاع گوشه از سفارشی‌سازی؛ با سه ویژگی می‌نویسیم تا توکن پوسته را ببرد */
+html[data-skin="banafsheh"][data-radius="sharp"] { --r-xl: 8px; --r-lg: 7px; --r-md: 5px; --r-sm: 4px; }
+html[data-skin="banafsheh"][data-radius="round"] { --r-xl: 32px; --r-lg: 26px; --r-md: 18px; --r-sm: 14px; }
+
+/* ---------- توکن‌های پوسته‌ی تیره (پیش‌فرض دمو) ---------- */
+html[data-skin="banafsheh"][data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0d1526; --surface: #16203a; --surface-2: #1c2947; --surface-3: #243454;
-  --border: #2b3d61; --border-strong: #38527f;
-  --text: #f2f5fb; --text-2: #c3cddd; --text-3: #90a1c4;
-  --brand: #2dd4bf; --brand-2: #14b8a6; --brand-soft: rgba(45, 212, 191, .16); --brand-text: #5eead4; --on-brand: #032621;
-  --c1: #2dd4bf; --c2: #fbbf24; --c3: #38bdf8; --c4: #fb923c; --c5: #fb7185; --c6: #a78bfa; --c7: #fde047; --c8: #64748b;
+  --text: #f2f5fb; --text-2: #c3cddd; --text-3: #98a5c7;
+  --c2: #fbbf24; --c3: #38bdf8; --c4: #fb923c; --c5: #fb7185; --c6: #5eead4; --c7: #fde047; --c8: #8b93b8;
   --ok: #34d399; --ok-soft: rgba(52, 211, 153, .15); --warn: #fbbf24; --warn-soft: rgba(251, 191, 36, .15);
   --danger: #fb7185; --danger-soft: rgba(251, 113, 133, .15); --info: #38bdf8; --info-soft: rgba(56, 189, 248, .15);
   --violet: #a78bfa; --violet-soft: rgba(167, 139, 250, .16);
-  --sb-bg1: #0f1830; --sb-bg2: #0a0f1f; --sb-text: #c6cee1; --sb-text-strong: #ffffff;
-  --sb-acc: #5eead4; --sb-hover: rgba(255, 255, 255, .08); --sb-line: rgba(255, 255, 255, .1);
-  --ink-bg: #14203a; --ink-glow: #1f4d4a;
   --shadow-1: 0 1px 2px rgba(0, 0, 0, .5), 0 18px 40px -26px rgba(0, 0, 0, .85);
   --shadow-2: 0 30px 70px -30px rgba(0, 0, 0, .9);
-  --scrim: rgba(5, 10, 25, .75);
-  --toast-bg: #f2f6fc; --toast-text: #0f1830; --toast-acc: #2dd4bf;
-  --tip-bg: #f2f6fc; --tip-text: #0f1830;
+  --scrim: rgba(5, 8, 25, .75);
+}
+html[data-skin="banafsheh"][data-theme="dark"][data-accent="teal"] {
+  --bg: #0a1417; --surface: #111e24; --surface-2: #16262d; --surface-3: #1f333d;
+  --border: #223a43; --border-strong: #38545f;
+  --brand: #2dd4bf; --brand-2: #14b8a6; --brand-soft: rgba(45, 212, 191, .16); --brand-text: #5eead4; --on-brand: #032621;
+  --c1: #2dd4bf; --sb-bg1: #0d2b29; --sb-bg2: #071a19; --sb-acc: #5eead4;
+  --ink-bg: #0c2422; --ink-glow: #14532d; --toast-acc: #2dd4bf;
+}
+html[data-skin="banafsheh"][data-theme="dark"][data-accent="orange"] {
+  --bg: #120c08; --surface: #1d1510; --surface-2: #261b13; --surface-3: #35261a;
+  --border: #3a281c; --border-strong: #5f4433;
+  --brand: #fb923c; --brand-2: #f97316; --brand-soft: rgba(251, 146, 60, .16); --brand-text: #fdba74; --on-brand: #2a1204;
+  --c1: #fb923c; --sb-bg1: #2b1708; --sb-bg2: #180b03; --sb-acc: #fdba74;
+  --ink-bg: #1d1108; --ink-glow: #512a0d; --toast-acc: #fb923c;
+}
+/* بنفشه‌ی پیش‌فرض دمو: بنفش روشن روی سرمه‌ایِ بنفش‌مایه */
+html[data-skin="banafsheh"][data-theme="dark"][data-accent="purple"] {
+  --bg: #0d1120; --surface: #161b33; --surface-2: #1d2440; --surface-3: #272f52;
+  --border: #2c3559; --border-strong: #3d4a7d;
+  --brand: #a78bfa; --brand-2: #8b5cf6; --brand-soft: rgba(167, 139, 250, .17); --brand-text: #c4b5fd; --on-brand: #1e1040;
+  --c1: #a78bfa; --sb-bg1: #1e1547; --sb-bg2: #100a2a; --sb-acc: #c4b5fd;
+  --ink-bg: #171029; --ink-glow: #3b2364; --toast-acc: #a78bfa;
+}
+html[data-skin="banafsheh"][data-theme="dark"][data-accent="blue"] {
+  --bg: #080d18; --surface: #101828; --surface-2: #162035; --surface-3: #1f2d48;
+  --border: #1f2e4b; --border-strong: #364d75;
+  --brand: #60a5fa; --brand-2: #3b82f6; --brand-soft: rgba(96, 165, 250, .16); --brand-text: #93c5fd; --on-brand: #06162e;
+  --c1: #60a5fa; --sb-bg1: #0f2242; --sb-bg2: #081226; --sb-acc: #7dd3fc;
+  --ink-bg: #0a1529; --ink-glow: #17305c; --toast-acc: #60a5fa;
+}
+html[data-skin="banafsheh"][data-theme="dark"][data-accent="green"] {
+  --bg: #08110b; --surface: #0f1c14; --surface-2: #15261b; --surface-3: #1e3526;
+  --border: #203829; --border-strong: #365a43;
+  --brand: #4ade80; --brand-2: #22c55e; --brand-soft: rgba(74, 222, 128, .15); --brand-text: #86efac; --on-brand: #052011;
+  --c1: #4ade80; --sb-bg1: #0f2b1a; --sb-bg2: #06150c; --sb-acc: #86efac;
+  --ink-bg: #0a1a10; --ink-glow: #17472b; --toast-acc: #4ade80;
+}
+html[data-skin="banafsheh"][data-theme="dark"][data-accent="rose"] {
+  --bg: #12080c; --surface: #1e1016; --surface-2: #28161e; --surface-3: #381f29;
+  --border: #3b212b; --border-strong: #603746;
+  --brand: #fb7185; --brand-2: #f43f5e; --brand-soft: rgba(251, 113, 133, .16); --brand-text: #fda4af; --on-brand: #2c060f;
+  --c1: #fb7185; --sb-bg1: #2d101b; --sb-bg2: #180710; --sb-acc: #fda4af;
+  --ink-bg: #1d0a12; --ink-glow: #4f152a; --toast-acc: #fb7185;
+}
+
+/* ---------- توکن‌های پوسته‌ی روشن (کامل، برای هر شش رنگ) ---------- */
+html[data-skin="banafsheh"][data-theme="light"] {
+  color-scheme: light;
+  --surface: #ffffff;
+  --text: #241b3a; --text-2: #554c74; --text-3: #6f6690;
+  --c2: #d97706; --c3: #0284c7; --c4: #ea580c; --c5: #e11d48; --c6: #0d9488; --c7: #ca8a04; --c8: #64748b;
+  --ok: #047857; --ok-soft: #d9f5e9; --warn: #92400e; --warn-soft: #fdefd6;
+  --danger: #be123c; --danger-soft: #fde5e9; --info: #0369a1; --info-soft: #dff0fc;
+  --violet: #6d28d9; --violet-soft: #eee6fd;
+  --shadow-1: 0 1px 2px rgba(36, 27, 58, .05), 0 14px 34px -22px rgba(36, 27, 58, .3);
+  --shadow-2: 0 30px 70px -28px rgba(36, 27, 58, .35);
+  --scrim: rgba(30, 20, 60, .45);
+}
+html[data-skin="banafsheh"][data-theme="light"][data-accent="teal"] {
+  --bg: #eef7f7; --surface-2: #f2f9f9; --surface-3: #e0eeee;
+  --border: #d5e7e7; --border-strong: #aecfd0;
+  --brand: #0f766e; --brand-2: #115e59; --brand-soft: rgba(13, 148, 136, .12); --brand-text: #115e59; --on-brand: #ffffff;
+  --c1: #0f766e; --sb-bg1: #0b2f2c; --sb-bg2: #051d1b; --sb-acc: #5eead4;
+  --ink-bg: #08201e; --ink-glow: #134e4a; --toast-acc: #2dd4bf;
+}
+html[data-skin="banafsheh"][data-theme="light"][data-accent="orange"] {
+  --bg: #fbf4ee; --surface-2: #fdf8f3; --surface-3: #f6ead9;
+  --border: #eeddc9; --border-strong: #dcbf9f;
+  --brand: #c2410c; --brand-2: #9a3412; --brand-soft: rgba(234, 88, 12, .12); --brand-text: #9a3412; --on-brand: #ffffff;
+  --c1: #ea580c; --sb-bg1: #331607; --sb-bg2: #1c0b03; --sb-acc: #fdba74;
+  --ink-bg: #1d1108; --ink-glow: #512a0d; --toast-acc: #fb923c;
+}
+html[data-skin="banafsheh"][data-theme="light"][data-accent="purple"] {
+  --bg: #f5f2fc; --surface-2: #faf8fe; --surface-3: #eee9fa;
+  --border: #e3dbf5; --border-strong: #c6b8ec;
+  --brand: #7c3aed; --brand-2: #6d28d9; --brand-soft: rgba(124, 58, 237, .12); --brand-text: #6d28d9; --on-brand: #ffffff;
+  --c1: #7c3aed; --sb-bg1: #221540; --sb-bg2: #120a24; --sb-acc: #c4b5fd;
+  --ink-bg: #150d28; --ink-glow: #4c1d95; --toast-acc: #a78bfa;
+}
+html[data-skin="banafsheh"][data-theme="light"][data-accent="blue"] {
+  --bg: #f2f6fd; --surface-2: #f7f9fe; --surface-3: #e7eefb;
+  --border: #dbe4f7; --border-strong: #b3c6ee;
+  --brand: #1d4ed8; --brand-2: #1e40af; --brand-soft: rgba(37, 99, 235, .12); --brand-text: #1e40af; --on-brand: #ffffff;
+  --c1: #2563eb; --sb-bg1: #0f2242; --sb-bg2: #071228; --sb-acc: #7dd3fc;
+  --ink-bg: #0a1529; --ink-glow: #17305c; --toast-acc: #60a5fa;
+}
+html[data-skin="banafsheh"][data-theme="light"][data-accent="green"] {
+  --bg: #f1f8f2; --surface-2: #f7fbf8; --surface-3: #e5f1e7;
+  --border: #d8ebdd; --border-strong: #aacdba;
+  --brand: #15803d; --brand-2: #166534; --brand-soft: rgba(22, 163, 74, .12); --brand-text: #166534; --on-brand: #ffffff;
+  --c1: #16a34a; --sb-bg1: #0d2b19; --sb-bg2: #05150b; --sb-acc: #bef264;
+  --ink-bg: #0a1a10; --ink-glow: #17472b; --toast-acc: #4ade80;
+}
+html[data-skin="banafsheh"][data-theme="light"][data-accent="rose"] {
+  --bg: #fcf3f5; --surface-2: #fef8f9; --surface-3: #f9e8ec;
+  --border: #f3dbe1; --border-strong: #e3b3c0;
+  --brand: #be123c; --brand-2: #9f1239; --brand-soft: rgba(225, 29, 72, .12); --brand-text: #9f1239; --on-brand: #ffffff;
+  --c1: #e11d48; --sb-bg1: #33101c; --sb-bg2: #1a0710; --sb-acc: #fda4af;
+  --ink-bg: #1d0a12; --ink-glow: #4f152a; --toast-acc: #fb7185;
 }
 
 /* ---------- سایدبار تیره‌ی سرمه‌ای ---------- */
 html[data-skin="banafsheh"] .sidebar {
-  border-color: rgba(255, 255, 255, .09);
-  background: linear-gradient(180deg, #0f1830 0%, #16203a 42%, #0a0f1f 100%);
+  border-color: var(--sb-line);
+  background: linear-gradient(180deg, var(--sb-bg1) 0%, color-mix(in srgb, var(--sb-bg1) 55%, var(--sb-bg2)) 45%, var(--sb-bg2) 100%);
   box-shadow: 0 30px 60px -30px rgba(3, 10, 30, .9);
 }
 html[data-skin="banafsheh"] .sidebar::before {
-  background: radial-gradient(360px 240px at 50% 0%, rgba(45, 212, 191, .22), transparent 70%);
+  background: radial-gradient(360px 240px at 50% 0%, color-mix(in srgb, var(--brand) 22%, transparent), transparent 70%);
 }
 html[data-skin="banafsheh"] .sb-brand {
   padding: 20px 18px 16px; border-bottom-color: var(--sb-line); min-height: 86px;
 }
 html[data-skin="banafsheh"] .sb-logo {
-  width: 46px; height: 46px; border-radius: 15px; color: #fff;
-  background: linear-gradient(140deg, #5eead4, #14b8a6 60%, #0d9488);
-  box-shadow: 0 14px 28px -10px rgba(45, 212, 191, .55), inset 0 1px 0 rgba(255,255,255,.4);
+  width: 46px; height: 46px; border-radius: 15px; color: var(--on-brand);
+  background: linear-gradient(140deg, var(--brand-text), var(--brand) 60%, var(--brand-2));
+  box-shadow: 0 14px 28px -10px color-mix(in srgb, var(--brand) 55%, transparent), inset 0 1px 0 rgba(255,255,255,.4);
 }
-html[data-skin="banafsheh"] .sb-brand-txt b { font-size: 1.16rem; font-weight: 900; letter-spacing: -.02em; color: #fff; text-shadow: 0 2px 14px rgba(45,212,191,.35); }
-html[data-skin="banafsheh"] .sb-brand-txt span { font-size: .7rem; color: #8fd9ce; opacity: 1; font-weight: 700; }
+html[data-skin="banafsheh"] .sb-brand-txt b { font-size: 1.16rem; font-weight: 900; letter-spacing: -.02em; color: var(--sb-text-strong); text-shadow: 0 2px 14px color-mix(in srgb, var(--brand) 35%, transparent); }
+html[data-skin="banafsheh"] .sb-brand-txt span { font-size: .7rem; color: var(--sb-acc); opacity: 1; font-weight: 700; }
 html[data-skin="banafsheh"] .sb-group {
   padding: 14px 22px 7px; font-size: .66rem; font-weight: 800; letter-spacing: .2em;
-  text-transform: uppercase; color: rgba(190, 214, 236, .62);
+  text-transform: uppercase; color: color-mix(in srgb, var(--sb-text) 62%, transparent);
 }
 html[data-skin="banafsheh"] .sb-group:first-child { padding-top: 8px; }
 html[data-skin="banafsheh"] .sb-item {
   min-height: 48px; border-radius: 15px; padding: 0 14px; gap: 12px; font-size: .95rem; font-weight: 700;
-  color: #c6cee1; letter-spacing: -.01em; background: rgba(255,255,255,.035);
+  color: var(--sb-text); letter-spacing: -.01em; background: color-mix(in srgb, var(--sb-text-strong) 3.5%, transparent);
 }
 html[data-skin="banafsheh"] .sb-item > span:first-of-type { opacity: .9; }
-html[data-skin="banafsheh"] .sb-item:hover { background: rgba(255,255,255,.1); color: #fff; }
+html[data-skin="banafsheh"] .sb-item:hover { background: var(--sb-hover); color: var(--sb-text-strong); }
 html[data-skin="banafsheh"] .sb-item.active {
-  background: linear-gradient(180deg, rgba(45,212,191,.22), rgba(45,212,191,.1));
-  box-shadow: inset 0 0 0 1px rgba(94,234,212,.45), inset 0 1px 0 rgba(255,255,255,.12);
-  color: #fff; font-weight: 800; border-radius: 16px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--brand) 22%, transparent), color-mix(in srgb, var(--brand) 10%, transparent));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brand) 45%, transparent), inset 0 1px 0 rgba(255,255,255,.12);
+  color: var(--sb-text-strong); font-weight: 800; border-radius: 16px;
 }
 html[data-skin="banafsheh"] .sb-item.active::before {
   content: ""; position: absolute; inset-inline-start: 0; top: 9px; bottom: 9px; width: 4px; border-radius: 4px;
-  background: linear-gradient(180deg, #5eead4, #2dd4bf); box-shadow: 0 0 12px rgba(45,212,191,.8);
+  background: linear-gradient(180deg, var(--brand-text), var(--brand)); box-shadow: 0 0 12px color-mix(in srgb, var(--brand) 80%, transparent);
 }
-html[data-skin="banafsheh"] .sb-item.active > span:first-of-type { color: #5eead4; opacity: 1; }
+html[data-skin="banafsheh"] .sb-item.active > span:first-of-type { color: var(--brand-text); opacity: 1; }
 html[data-skin="banafsheh"] .sb-pill { display: none; }
-html[data-skin="banafsheh"] .sb-badge { min-width: 24px; height: 24px; border-radius: 999px; font-size: .72rem; background: #e11d48; color: #fff; box-shadow: 0 6px 14px -6px rgba(225, 29, 72, .8); }
-html[data-skin="banafsheh"] .sb-badge.soft { background: rgba(255,255,255,.16); color: #fff; box-shadow: none; }
+html[data-skin="banafsheh"] .sb-badge { min-width: 24px; height: 24px; border-radius: 999px; font-size: .72rem; background: var(--danger); color: #fff; box-shadow: 0 6px 14px -6px color-mix(in srgb, var(--danger) 80%, transparent); }
+html[data-skin="banafsheh"] .sb-badge.soft { background: color-mix(in srgb, var(--sb-text-strong) 16%, transparent); color: var(--sb-text-strong); box-shadow: none; }
 html[data-skin="banafsheh"] .sb-cta {
-  margin: 2px 12px 10px; border-radius: 18px; padding: 8px; border: 1px solid rgba(94,234,212,.45);
-  background: linear-gradient(150deg, rgba(45,212,191,.26), rgba(20,184,166,.14)); position: relative;
+  margin: 2px 12px 10px; border-radius: 18px; padding: 8px; border: 1px solid color-mix(in srgb, var(--brand) 45%, transparent);
+  background: linear-gradient(150deg, color-mix(in srgb, var(--brand) 26%, transparent), color-mix(in srgb, var(--brand-2) 14%, transparent)); position: relative;
 }
-html[data-skin="banafsheh"] .sb-cta b { display: block; font-size: .88rem; color: #eafffa; text-align: center; line-height: 1.5; }
+html[data-skin="banafsheh"] .sb-cta b { display: block; font-size: .88rem; color: var(--sb-text-strong); text-align: center; line-height: 1.5; }
 html[data-skin="banafsheh"] .sb-cta p { display: none; }
 html[data-skin="banafsheh"] .sb-cta button {
   width: 100%; border: 0; cursor: pointer; border-radius: 13px; padding: 12px 14px; margin-top: 7px;
-  font: inherit; font-size: .86rem; font-weight: 800; color: #04231d;
-  background: linear-gradient(135deg, #5eead4, #2dd4bf); box-shadow: 0 16px 30px -12px rgba(45, 212, 191, .75), inset 0 1px 0 rgba(255,255,255,.5);
+  font: inherit; font-size: .86rem; font-weight: 800; color: var(--on-brand);
+  background: linear-gradient(135deg, var(--brand-text), var(--brand)); box-shadow: 0 16px 30px -12px color-mix(in srgb, var(--brand) 75%, transparent), inset 0 1px 0 rgba(255,255,255,.5);
   transition: transform .3s var(--spring), filter .25s;
 }
 html[data-skin="banafsheh"] .sb-cta button:hover { transform: translateY(-2px); filter: brightness(1.06); }
 html[data-skin="banafsheh"] .sb-foot { padding: 12px; border-top: 1px solid var(--sb-line); }
-html[data-skin="banafsheh"] .sb-user { border-radius: 18px; padding: 10px 12px; background: rgba(255, 255, 255, .09); border: 1px solid rgba(255, 255, 255, .14); }
-html[data-skin="banafsheh"] .sb-user .avatar { box-shadow: 0 0 0 2px rgba(94,234,212,.5); }
-html[data-skin="banafsheh"] .sb-user-txt b { color: #fff; font-size: .92rem; }
-html[data-skin="banafsheh"] .sb-user-txt span { color: #b6c4dc; opacity: 1; }
+html[data-skin="banafsheh"] .sb-user { border-radius: 18px; padding: 10px 12px; background: color-mix(in srgb, var(--sb-text-strong) 9%, transparent); border: 1px solid color-mix(in srgb, var(--sb-text-strong) 14%, transparent); }
+html[data-skin="banafsheh"] .sb-user .avatar { box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand) 50%, transparent); }
+html[data-skin="banafsheh"] .sb-user-txt b { color: var(--sb-text-strong); font-size: .92rem; }
+html[data-skin="banafsheh"] .sb-user-txt span { color: var(--sb-text); opacity: 1; }
 html[data-skin="banafsheh"] .sb-user .icon-btn { color: var(--sb-text); }
-html[data-skin="banafsheh"] .sb-user .icon-btn:hover { color: #fff; background: rgba(255,255,255,.14); }
+html[data-skin="banafsheh"] .sb-user .icon-btn:hover { color: var(--sb-text-strong); background: var(--sb-hover); }
 /* وقتی منو جمع می‌شود: ریل با آیکون‌های روشن و شعاع مشخص */
 html[data-skin="banafsheh"].sb-collapsed .sb-item { min-height: 54px; border-radius: 16px; padding-inline: 0; justify-content: center; }
-html[data-skin="banafsheh"].sb-collapsed .sb-item > span:first-of-type { width: 26px; height: 26px; display: grid; place-items: center; background: rgba(255,255,255,.08); border-radius: 12px; }
-html[data-skin="banafsheh"].sb-collapsed .sb-item:hover > span:first-of-type { background: rgba(255,255,255,.18); }
-html[data-skin="banafsheh"].sb-collapsed .sb-item.active > span:first-of-type { background: var(--brand); color: var(--on-brand); box-shadow: 0 0 16px rgba(45,212,191,.55); }
+html[data-skin="banafsheh"].sb-collapsed .sb-item > span:first-of-type { width: 26px; height: 26px; display: grid; place-items: center; background: color-mix(in srgb, var(--sb-text-strong) 8%, transparent); border-radius: 12px; }
+html[data-skin="banafsheh"].sb-collapsed .sb-item:hover > span:first-of-type { background: color-mix(in srgb, var(--sb-text-strong) 18%, transparent); }
+html[data-skin="banafsheh"].sb-collapsed .sb-item.active > span:first-of-type { background: var(--brand); color: var(--on-brand); box-shadow: 0 0 16px color-mix(in srgb, var(--brand) 55%, transparent); }
 html[data-skin="banafsheh"].sb-collapsed .sb-brand { align-items: center; padding-inline: 0; }
 html[data-skin="banafsheh"].sb-collapsed .sb-user { background: none; border: 0; padding: 0; }
-html[data-skin="banafsheh"].sb-collapsed .sb-user .avatar-img { box-shadow: 0 0 0 2px rgba(94,234,212,.5); }
+html[data-skin="banafsheh"].sb-collapsed .sb-user .avatar-img { box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand) 50%, transparent); }
 
 /* ---------- نوار بالا ---------- */
 html[data-skin="banafsheh"] .topbar {
-  background: color-mix(in srgb, var(--surface) 78%, transparent); border-color: rgba(255,255,255,.08);
+  background: color-mix(in srgb, var(--surface) 78%, transparent); border-color: var(--border);
   box-shadow: 0 16px 38px -26px rgba(0,0,0,.7);
 }
 html[data-skin="banafsheh"] .crumb h1 { font-size: 1.28rem; font-weight: 900; letter-spacing: -.02em; color: var(--text); }
@@ -129,7 +262,7 @@ html[data-skin="banafsheh"] .tabbar { border-radius: 22px; }
 
 /* =========================================================
    بنفشه — داشبورد مالی (صفحه «نمای کلی»)
-   تیره‌ی نهایه‌ای با رنگ‌های تایلی و هاله‌های سبز:
+   تیره‌ی نهایه‌ای با رنگ برند هر تم:
    سربرگ داشبورد مالی، ۴ کارت KPI، سه نوار ستون‌نما،
    وضعیت سفارش‌ها، آخرین تراکنش‌ها، پرفروش‌ها و کارهای در انتظار
    فقط برای صفحه‌ی index.html و بر اساس data-page برقرار می‌شود.
@@ -141,11 +274,11 @@ html[data-skin="banafsheh"] body[data-page="overview"] .fin-head {
   margin: 0 0 20px; padding: 6px 2px 4px;
 }
 html[data-skin="banafsheh"] body[data-page="overview"] .fin-eyebrow {
-  margin: 0 0 7px; color: #5eead4; font-size: .7rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase;
+  margin: 0 0 7px; color: var(--brand-text); font-size: .7rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase;
 }
 html[data-skin="banafsheh"] body[data-page="overview"] .fin-head h1 {
   margin: 0; font-size: clamp(1.5rem, 2.6vw, 2.05rem); font-weight: 900; line-height: 1.35; letter-spacing: -.02em;
-  background: linear-gradient(120deg, #eafffa, #9ee8da 55%, #f5f2f6 95%);
+  background: linear-gradient(120deg, var(--text) 10%, color-mix(in srgb, var(--brand-text) 75%, var(--text)) 55%, var(--text) 95%);
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
 }
 html[data-skin="banafsheh"] body[data-page="overview"] .fin-sub { margin: 9px 0 0; color: var(--text-2); font-size: .92rem; }
@@ -155,16 +288,16 @@ html[data-skin="banafsheh"] body[data-page="overview"] .fin-period button {
   border-radius: 999px; font-weight: 700; font-size: .84rem; padding: 7px 17px;
 }
 html[data-skin="banafsheh"] body[data-page="overview"] .fin-period { background: var(--surface-2); border-color: var(--border); box-shadow: none; padding: 5px; }
-html[data-skin="banafsheh"] body[data-page="overview"] .fin-period button[aria-pressed="true"] { background: var(--brand); color: var(--on-brand); box-shadow: 0 8px 22px -10px rgba(45, 212, 191, .65); }
-html[data-skin="banafsheh"] body[data-page="overview"] .btn-teal {
+html[data-skin="banafsheh"] body[data-page="overview"] .fin-period button[aria-pressed="true"] { background: var(--brand); color: var(--on-brand); box-shadow: 0 8px 22px -10px color-mix(in srgb, var(--brand) 65%, transparent); }
+html[data-skin="banafsheh"] body[data-page="overview"] .btn-brand {
   display: inline-flex; align-items: center; gap: 8px; cursor: pointer; text-decoration: none;
   min-height: 42px; padding: 0 20px; border-radius: 999px;
-  background: linear-gradient(135deg, #5eead4, #2dd4bf); color: #032621; border: 0;
+  background: linear-gradient(135deg, var(--brand-text), var(--brand)); color: var(--on-brand); border: 0;
   font: inherit; font-size: .9rem; font-weight: 800; letter-spacing: -.01em;
-  box-shadow: 0 14px 30px -12px rgba(45, 212, 191, .7), inset 0 1px 0 rgba(255,255,255,.4);
+  box-shadow: 0 14px 30px -12px color-mix(in srgb, var(--brand) 70%, transparent), inset 0 1px 0 rgba(255,255,255,.4);
   transition: transform .25s var(--spring), filter .25s, box-shadow .25s;
 }
-html[data-skin="banafsheh"] body[data-page="overview"] .btn-teal:hover { transform: translateY(-2px); filter: brightness(1.07); box-shadow: 0 22px 38px -14px rgba(45, 212, 191, .8), inset 0 1px 0 rgba(255,255,255,.4); }
+html[data-skin="banafsheh"] body[data-page="overview"] .btn-brand:hover { transform: translateY(-2px); filter: brightness(1.07); box-shadow: 0 22px 38px -14px color-mix(in srgb, var(--brand) 80%, transparent), inset 0 1px 0 rgba(255,255,255,.4); }
 
 /* ---------- کارت‌های KPI ---------- */
 html[data-skin="banafsheh"] body[data-page="overview"] .g-kpi { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 16px; }
@@ -308,7 +441,7 @@ html[data-skin="banafsheh"] body[data-page="overview"] .fin-attention .att-item 
   html[data-skin="banafsheh"] body[data-page="overview"] .fin-head-actions { gap: 8px; }
   html[data-skin="banafsheh"] body[data-page="overview"] .fin-period { order: 2; width: 100%; justify-content: center; }
   html[data-skin="banafsheh"] body[data-page="overview"] .fin-period button { flex: 1; padding: 7px 8px; }
-  html[data-skin="banafsheh"] body[data-page="overview"] .btn-teal { order: 1; width: 100%; justify-content: center; }
+  html[data-skin="banafsheh"] body[data-page="overview"] .btn-brand { order: 1; width: 100%; justify-content: center; }
 }
 
 /* ---------- نمودارها در صفحه «نمای کلی» ---------- */

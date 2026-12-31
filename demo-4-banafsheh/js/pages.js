@@ -49,42 +49,6 @@ const SOURCES = [
   { label: 'ایمیل', share: 8, icon: 'mail', c: 'var(--c4)' },
   { label: 'سایت‌های ارجاع‌دهنده', share: 5, icon: 'boxIn', c: 'var(--c3)' },
 ];
-const LIVE_PAGES = [
-  { path: '/products/airpro-headphone', share: .34 },
-  { path: '/blog/seo-guide-1404', share: .22 },
-  { path: '/category/accessories', share: .15 },
-];
-
-// tick یعنی فقط یک نمونه جدید رسیده و نوار باید یک خانه جلو برود
-const renderLive = (tick) => {
-  rollTo($('liveNow'), state.live);
-  const strip = $('liveBars'), size = state.liveHist.length;
-  const bar = (v) => el('i', { style: 'height:' + Math.round(v / 140 * 100) + '%' });
-  if (!tick || strip.childElementCount !== size) strip.replaceChildren(...state.liveHist.map(bar));
-  else {
-    const b = bar(state.live);
-    strip.firstChild.remove();
-    strip.append(b);
-    if (!reduced()) {
-      strip.animate([{ transform: 'translateX(' + strip.clientWidth / size + 'px)' }, { transform: 'none' }], { duration: 700, easing: EASE });
-      b.animate([{ transform: 'scaleY(0)' }, { transform: 'none' }], { duration: 700, easing: EASE });
-    }
-  }
-  const holder = $('livePages');
-  if (!holder.childElementCount) {
-    holder.replaceChildren(...LIVE_PAGES.map((p) => el('div', { class: 'live-page' },
-      el('span', { style: 'direction:ltr;font-size:.72rem;width:46%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap', title: p.path }, p.path),
-      el('span', { class: 'meter', style: '--sc:var(--c1)' }, el('i')),
-      el('b', { class: 'num' }))));
-    void holder.offsetWidth;
-  }
-  LIVE_PAGES.forEach((p, i) => {
-    const cnt = Math.max(1, Math.round(state.live * p.share * (0.85 + Math.random() * 0.3)));
-    holder.children[i].querySelector('i').style.width = Math.min(100, cnt / 45 * 100) + '%';
-    holder.children[i].querySelector('b').textContent = toFa(cnt);
-  });
-};
-
 /* ---------- نمودار اصلی؛ شاخص آن از کارت‌های بالا انتخاب می‌شود ---------- */
 const METRICS = {
   visits: { label: 'بازدید', colorVar: '--c1', get: (d) => d.visits, fmt: fmtN },
