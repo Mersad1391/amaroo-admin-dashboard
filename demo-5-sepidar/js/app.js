@@ -16,8 +16,7 @@
   applySiteName();
   document.title = route.label + ' — سپیدار | داشبورد مدیریت سایت';
 
-  // منو و اعلان‌ها
-  document.documentElement.classList.toggle('sb-collapsed', !!UI.collapsed);
+  // منو و اعلان‌ها (سایدبار سپیدار دکمه‌ی جمع‌کردن ندارد و همیشه کامل است)
   renderBell();
   renderNav();
 

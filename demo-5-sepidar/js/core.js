@@ -408,12 +408,6 @@ const SHELL = `
       <b>سپیدار</b>
       <span>مدیریت سایت نوین‌شاپ</span>
     </div>
-    <button type="button" class="sb-collapse" id="collapseBtn" aria-label="جمع کردن منو" title="جمع کردن منو">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6" /></svg>
-    </button>
-    <button type="button" class="sb-close" id="sidebarClose" aria-label="بستن منو" title="بستن منو">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12" /></svg>
-    </button>
   </div>
   <nav class="sb-nav" id="sideNav" aria-label="صفحه‌ها"></nav>
   <div class="sb-foot">
@@ -660,7 +654,7 @@ const setMobileNav = (open) => {
   document.body.classList.toggle('locked', open);
   document.body.classList.toggle('nav-open', open);
   $('menuBtn').setAttribute('aria-expanded', String(open));
-  if (open) setTimeout(() => $('sidebarClose').focus({ preventScroll: true }), 320);
+  if (open) setTimeout(() => { const f = document.querySelector('#sidebar .sb-item'); if (f) f.focus({ preventScroll: true }); }, 320);
   else $('menuBtn').focus({ preventScroll: true });
 };
 const closeMobileNav = () => setMobileNav(false);
@@ -668,15 +662,9 @@ const closeMobileNav = () => setMobileNav(false);
 /* ---------- اتصال رویدادهای پوسته ---------- */
 function initChrome() {
   $('menuBtn').addEventListener('click', () => setMobileNav(!$('sidebar').classList.contains('open')));
-  $('sidebarClose').addEventListener('click', closeMobileNav);
   $('scrim').addEventListener('click', closeMobileNav);
   // اگر پنجره بزرگ شد، حالت کشوی موبایل بسته شود
   addEventListener('resize', () => { if (innerWidth > 1024) closeMobileNav(); });
-  $('collapseBtn').addEventListener('click', () => {
-    UI.collapsed = !UI.collapsed;
-    document.documentElement.classList.toggle('sb-collapsed', UI.collapsed);
-    saveUI();
-  });
   $('drawerScrim').addEventListener('click', () => { if (typeof closeDrawer === 'function') closeDrawer(); });
   $('drawerClose').addEventListener('click', () => { if (typeof closeDrawer === 'function') closeDrawer(); });
   document.querySelector('[data-action="logout"]').addEventListener('click', () => toast('این یک قالب نمایشی است و خروج غیرفعال است'));

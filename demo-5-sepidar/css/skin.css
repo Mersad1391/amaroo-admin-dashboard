@@ -63,7 +63,7 @@
 /* ---------- توکن‌های مشترک ---------- */
 html[data-skin="sepidar"] {
   --display: 'Lalezar', 'Vazirmatn', system-ui, sans-serif;
-  --r-xl: 12px; --r-lg: 10px; --r-md: 8px; --r-sm: 6px; --sb-w: 256px;
+  --r-xl: 10px; --r-lg: 8px; --r-md: 6px; --r-sm: 4px; --sb-w: 260px; --sb-gap: 20px;
   --spring: cubic-bezier(.3, 1.3, .5, 1);
   /* سایدبار در هر دو پوسته تیره می‌ماند؛ رنگش از --sb-bg* هر رنگ می‌آید */
   --sb-text: #c3d8ca; --sb-text-strong: #f8f3e3;
@@ -218,12 +218,17 @@ html[data-skin="sepidar"] .page-head {
 html[data-skin="sepidar"] .page-head::after {
   content: ""; position: absolute; bottom: -1px; inset-inline-start: 0; width: 88px; height: 3px; background: var(--brand);
 }
+html[data-skin="sepidar"] .sec-head {
+  border-bottom: 3px double color-mix(in srgb, var(--brand) 45%, var(--border));
+  padding-bottom: 12px;
+}
 
 /* ---------- پس‌زمینه ---------- */
 html[data-skin="sepidar"] body::before {
   background:
     radial-gradient(900px 520px at 100% -10%, color-mix(in srgb, var(--ink-glow) 38%, transparent), transparent 65%),
-    radial-gradient(700px 460px at 0% 105%, color-mix(in srgb, var(--brand) 10%, transparent), transparent 65%);
+    radial-gradient(700px 460px at 0% 105%, color-mix(in srgb, var(--brand) 10%, transparent), transparent 65%),
+    repeating-linear-gradient(0deg, transparent 0 27px, color-mix(in srgb, var(--brand) 6%, transparent) 27px 28px);
 }
 ::selection { background: color-mix(in srgb, var(--brand) 82%, transparent); color: var(--on-brand); }
 html[data-skin="sepidar"] ::-webkit-scrollbar { width: 10px; height: 10px; }
@@ -231,20 +236,30 @@ html[data-skin="sepidar"] ::-webkit-scrollbar-thumb { background: var(--border-s
 html[data-skin="sepidar"] ::-webkit-scrollbar-track { background: transparent; }
 
 /* ---------- سایدبار: رفتار هسته + سربرگ روزنامه‌ای ---------- */
-html[data-skin="sepidar"] .sidebar { box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .9); }
+html[data-skin="sepidar"] .sidebar {
+  border: 1px solid color-mix(in srgb, var(--sb-acc) 42%, transparent);
+  box-shadow: 7px 7px 0 color-mix(in srgb, var(--sb-acc) 15%, transparent), 0 34px 64px -34px rgba(0, 0, 0, .9);
+}
 html[data-skin="sepidar"] .sidebar::before {
   background: radial-gradient(380px 260px at 100% 0%, color-mix(in srgb, var(--sb-acc) 18%, transparent), transparent 70%);
 }
 html[data-skin="sepidar"] .sb-brand {
   border-bottom: 3px double color-mix(in srgb, var(--sb-acc) 65%, transparent);
+  padding: 22px 18px 18px;
 }
 html[data-skin="sepidar"] .sb-group {
   font-size: .7rem; font-weight: 800; letter-spacing: .14em;
   color: color-mix(in srgb, var(--sb-acc) 82%, var(--sb-text));
 }
 html[data-skin="sepidar"] .sb-item { border-radius: var(--r-md); }
-html[data-skin="sepidar"] .sb-logo { border-radius: var(--r-md); }
+html[data-skin="sepidar"] .sb-logo { width: 50px; height: 50px; border-radius: var(--r-md); }
 html[data-skin="sepidar"] .sb-user { border-radius: var(--r-md); }
+html[data-skin="sepidar"] .sb-item.active { color: var(--sb-bg2); font-weight: 800; }
+html[data-skin="sepidar"] .sb-item.active > span:first-of-type { color: var(--sb-bg2); opacity: 1; }
+html[data-skin="sepidar"] .sb-pill {
+  background: var(--sb-acc);
+  box-shadow: 3px 3px 0 color-mix(in srgb, var(--sb-acc) 38%, transparent);
+}
 
 /* ---------- نوار بالا: خط زیرین طلایی دوتایی ---------- */
 html[data-skin="sepidar"][data-theme="dark"] .topbar {
@@ -262,10 +277,11 @@ html[data-skin="sepidar"] :is(.kpi-ico, .ph-icon, .dd-ico, .feed-ico) { border-r
 html[data-skin="sepidar"] .btn-primary { box-shadow: 3px 3px 0 color-mix(in srgb, var(--brand) 35%, transparent); }
 html[data-skin="sepidar"] .btn-primary:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 color-mix(in srgb, var(--brand) 45%, transparent); }
 html[data-skin="sepidar"] .tabbar { border-radius: var(--r-lg); }
+html[data-skin="sepidar"] .btn-ghost:hover { box-shadow: 2px 2px 0 color-mix(in srgb, var(--brand) 28%, transparent); }
 
 /* ---------- کارت‌ها: تخت با نوار بالایی برند و سایه‌ی سخت هنگام هاور ---------- */
 html[data-skin="sepidar"] .card {
-  box-shadow: inset 0 3px 0 color-mix(in srgb, var(--brand) 45%, transparent), var(--shadow-1);
+  box-shadow: 3px 3px 0 color-mix(in srgb, var(--brand) 13%, transparent), inset 0 3px 0 color-mix(in srgb, var(--brand) 45%, transparent), var(--shadow-1);
 }
 html[data-skin="sepidar"] .card:hover {
   box-shadow: inset 0 3px 0 var(--brand), 5px 5px 0 color-mix(in srgb, var(--brand) 20%, transparent);
@@ -306,6 +322,11 @@ html[data-skin="sepidar"][data-theme="dark"] .hero {
 html[data-skin="sepidar"] .hero::before {
   background-image: linear-gradient(color-mix(in srgb, var(--brand) 9%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--brand) 9%, transparent) 1px, transparent 1px);
   mask-image: radial-gradient(ellipse at 100% 0%, #000 20%, transparent 70%);
+}
+html[data-skin="sepidar"] .hero::after {
+  content: ''; position: absolute; inset: 10px; pointer-events: none;
+  border: 1px solid color-mix(in srgb, var(--brand) 38%, transparent);
+  border-radius: calc(var(--r-xl) - 4px);
 }
 html[data-skin="sepidar"] .hero-date { border-radius: var(--r-sm); color: var(--brand-text); background: var(--brand-soft); border: 1px solid color-mix(in srgb, var(--brand) 35%, transparent); }
 html[data-skin="sepidar"] .ticker { border-radius: var(--r-md); border: 1px solid color-mix(in srgb, var(--brand) 35%, transparent); }
@@ -351,6 +372,10 @@ html[data-skin="sepidar"] .avatar { border-radius: 34%; }
 html[data-skin="sepidar"] .toast { border-radius: var(--r-md); border: 1px solid color-mix(in srgb, var(--toast-acc) 55%, transparent); }
 html[data-skin="sepidar"] .dd { border-radius: var(--r-lg); }
 html[data-skin="sepidar"] .drawer { border-radius: var(--r-lg) 0 0 var(--r-lg); }
+
+@media (max-width: 720px) {
+  html[data-skin="sepidar"] { --sb-gap: 10px; }
+}
 
 @media (max-width: 640px) {
   html[data-skin="sepidar"] :is(h1, h2) { font-size: 1.35em; }

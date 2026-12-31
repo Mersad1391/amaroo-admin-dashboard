@@ -10,6 +10,5 @@
     ['sidebar', 'radius', 'motion'].forEach(function (key) {
       if (ui[key]) root.setAttribute('data-' + key, ui[key]);
     });
-    if (ui.collapsed) root.classList.add('sb-collapsed');
   } catch (e) {}
 })();
