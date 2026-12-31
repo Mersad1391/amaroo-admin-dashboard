@@ -301,6 +301,35 @@ renderers.analytics = () => {
       meter);
   }));
 
+
+  // بازدید بر اساس روز هفته (شنبه تا جمعه) — نمودار اختصاصی سپیدار در آمار
+  const wdNames = ['شنبه', 'یکشنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنجشنبه', 'جمعه'];
+  const wdOrder = [6, 0, 1, 2, 3, 4, 5]; // getDay: شنبه = ۶
+  const wdSums = Array(7).fill(0), wdCounts = Array(7).fill(0);
+  TRAFFIC.slice(-90).forEach((d) => {
+    const i = wdOrder.indexOf(new Date(d.date + 'T12:00').getDay());
+    wdSums[i] += d.visits; wdCounts[i]++;
+  });
+  const wdAvg = wdSums.map((s, i) => s / Math.max(1, wdCounts[i]));
+  const wdMaxVal = Math.max(...wdAvg), wdPeak = wdAvg.indexOf(wdMaxVal), wdLow = wdAvg.indexOf(Math.min(...wdAvg));
+  const wdCols = wdAvg.map((v, i) => el('div', {
+    class: 'bar-col',
+    onmousemove: (e) => floatTip(e, '<b>' + wdNames[i] + '</b><br>میانگین بازدید: ' + fmtN(Math.round(v))),
+    onmouseleave: hideFloatTip,
+  }, el('div', { class: 'bar-fill' + (v === wdMaxVal ? ' hot' : ''), style: '--bh:' + (v / wdMaxVal * 100).toFixed(1) + '%;--d:' + i * 70 + 'ms' }, el('b', {}, compactFmt.format(Math.round(v))))));
+  const wdHolder = $('weekdayBars');
+  wdHolder.classList.remove('in');
+  wdHolder.replaceChildren(
+    el('div', { class: 'bars-plot' }, el('div', { class: 'bars-row' }, wdCols)),
+    el('div', { class: 'bars-x' }, wdNames.map((n) => el('span', {}, n))));
+  void wdHolder.offsetWidth;
+  onView(wdHolder, () => wdHolder.classList.add('in'));
+  const wdStat = (label, v, note) => el('div', {}, el('span', {}, label), el('b', { class: 'num' }, v), el('small', {}, note));
+  $('weekdayStats').replaceChildren(
+    wdStat('پربازدیدترین روز', wdNames[wdPeak], 'میانگین ' + fmtN(Math.round(wdMaxVal)) + ' بازدید'),
+    wdStat('آرام‌ترین روز', wdNames[wdLow], 'میانگین ' + fmtN(Math.round(wdAvg[wdLow])) + ' بازدید'),
+    wdStat('میانگین کل', fmtN(Math.round(wdAvg.reduce((s, v) => s + v, 0) / 7)), 'بازدید روزانه'));
+
   renderHeatmap();
 };
 

@@ -63,7 +63,7 @@
 /* ---------- توکن‌های مشترک ---------- */
 html[data-skin="sepidar"] {
   --display: 'Lalezar', 'Vazirmatn', system-ui, sans-serif;
-  --r-xl: 10px; --r-lg: 8px; --r-md: 6px; --r-sm: 4px; --sb-w: 260px; --sb-gap: 20px;
+  --r-xl: 8px; --r-lg: 7px; --r-md: 5px; --r-sm: 3px; --sb-w: 260px; --sb-gap: 20px;
   --spring: cubic-bezier(.3, 1.3, .5, 1);
   /* سایدبار در هر دو پوسته تیره می‌ماند؛ رنگش از --sb-bg* هر رنگ می‌آید */
   --sb-text: #c3d8ca; --sb-text-strong: #f8f3e3;
@@ -395,4 +395,83 @@ html[data-skin="sepidar"] .drawer { border-radius: var(--r-lg) 0 0 var(--r-lg); 
 @media (max-width: 640px) {
   html[data-skin="sepidar"] :is(h1, h2) { font-size: 1.35em; }
   html[data-skin="sepidar"] .hero-title { font-size: 1.55rem; }
+}
+
+/* =========================================================
+   بازطراحی بنیادی سپیدار — «کاملاً متفاوت از دموی پایه»:
+   - سایدبار عمودی در دسکتاپ به «داک پایینی شناور» تبدیل می‌شود
+     (آیکون‌ها؛ آیتم فعال طلایی با برچسب باز می‌شود).
+     در موبایل/تبلت، کشوی استاندارد هسته دست‌نخورده می‌ماند.
+   - نوار بالا در دسکتاپ سربرگ روزنامه‌ای تمام‌عرض می‌شود.
+   - کارت‌های جدول قابشان را از دست می‌دهند (صفحه‌ی دفتر باز).
+   - تیتر بخش‌های نمای کلی شماره‌ی چاپی (۰۱، ۰۲…) می‌گیرند.
+   ========================================================= */
+
+/* شماره‌ی چاپی بخش‌ها */
+html[data-skin="sepidar"] .content { counter-reset: sepidar-sec; }
+html[data-skin="sepidar"] .home-sec,
+html[data-skin="sepidar"] .att-head { counter-increment: sepidar-sec; }
+html[data-skin="sepidar"] .sec-head h2 { padding-inline-start: 0; }
+html[data-skin="sepidar"] .sec-head h2::before {
+  content: counter(sepidar-sec, decimal-leading-zero);
+  position: static; transform: none; width: auto; height: auto; flex: none;
+  font-family: 'Vazirmatn', system-ui, sans-serif; font-size: .78rem; font-weight: 800;
+  color: var(--brand-text); background: none; box-shadow: none; border-radius: 0;
+  margin-inline-end: 10px;
+}
+
+/* کارت جدول: بدون قاب؛ فقط سطرها و خط زیر سربرگ می‌مانند */
+html[data-skin="sepidar"] .card:has(.tbl-wrap) { background: transparent; border: 0; box-shadow: none; }
+html[data-skin="sepidar"] .card:has(.tbl-wrap) .card-h { margin-inline: 0; }
+
+/* برچسب نمودار روز هفته فقط روی پربازدیدترین روز */
+html[data-skin="sepidar"] #weekdayBars .bar-fill b { display: none; }
+html[data-skin="sepidar"] #weekdayBars .bar-fill.hot b { display: block; font-size: .8rem; font-weight: 800; color: var(--brand-text); }
+html[data-skin="sepidar"] #weekdayBars .bars-x span { font-size: .8rem; }
+
+@media (min-width: 1025px) {
+  /* داک پایینی شناور به‌جای سایدبار عمودی */
+  html[data-skin="sepidar"] .sidebar {
+    top: auto; bottom: 14px; inset-inline-start: auto; left: 50%; right: auto;
+    transform: translateX(-50%);
+    width: min(940px, calc(100vw - 36px)); height: 66px;
+    flex-direction: row; align-items: center; gap: 6px;
+    padding: 8px 12px; border-radius: calc(var(--r-xl) + 10px);
+  }
+  html[data-skin="sepidar"] .main { margin-inline-start: 0; padding-inline: 0; }
+  html[data-skin="sepidar"] .page { padding-inline: 22px; padding-bottom: 118px; }
+  html[data-skin="sepidar"] .sec-nav { top: 86px; }
+  /* سربرگ روزنامه‌ای تمام‌عرض */
+  html[data-skin="sepidar"] .topbar {
+    top: 0; max-width: none; margin: 0; height: 74px;
+    border-radius: 0; border-inline: 0; border-top: 0; padding-inline: 22px;
+  }
+  html[data-skin="sepidar"] .sb-brand { flex: none; padding: 0; border-bottom: 0; }
+  html[data-skin="sepidar"] .sb-brand-txt { display: none; }
+  html[data-skin="sepidar"] .sb-logo { width: 46px; height: 46px; }
+  html[data-skin="sepidar"] .sb-nav {
+    flex: 1; min-width: 0; display: flex; align-items: center; gap: 4px;
+    overflow-x: auto; overflow-y: hidden; padding: 0 4px; scrollbar-width: none;
+  }
+  html[data-skin="sepidar"] .sb-nav::-webkit-scrollbar { display: none; }
+  html[data-skin="sepidar"] .sb-group { display: none; }
+  html[data-skin="sepidar"] .sb-item {
+    width: 48px; height: 48px; min-height: 48px; flex: none;
+    justify-content: center; padding: 0; margin: 0;
+  }
+  html[data-skin="sepidar"] .sb-item:not(.active):hover { padding-inline-start: 0; }
+  html[data-skin="sepidar"] .sb-item .sb-label { display: none; }
+  html[data-skin="sepidar"] .sb-item.active { width: auto; padding-inline: 14px; gap: 8px; }
+  html[data-skin="sepidar"] .sb-item.active .sb-label { display: block; }
+  html[data-skin="sepidar"] .sb-badge {
+    position: absolute; top: 3px; inset-inline-end: 3px; min-width: 0;
+    padding: 0 5px; font-size: .62rem; line-height: 1.5;
+  }
+  html[data-skin="sepidar"] .sb-foot {
+    flex: none; padding: 0; border-top: 0; margin-inline-start: 4px; padding-inline-start: 10px;
+    border-inline-start: 1px solid var(--sb-line);
+  }
+  html[data-skin="sepidar"] .sb-user { padding: 4px; gap: 8px; }
+  html[data-skin="sepidar"] .sb-user-txt { display: none; }
+  html[data-skin="sepidar"] .sb-cta { display: none; }
 }
