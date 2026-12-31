@@ -161,77 +161,16 @@ html[data-skin="banafsheh"][data-theme="light"][data-accent="rose"] {
   --ink-bg: #1d0a12; --ink-glow: #4f152a; --toast-acc: #fb7185;
 }
 
-/* ---------- سایدبار تیره‌ی سرمه‌ای ---------- */
+/* ---------- سایدبار (مثل بقیه دموها: رفتار و چیدمان هسته، فقط رنگ بنفشه) ----------
+   ساختار، آیتم فعال (pill)، متن CTA، حالت جمع‌شده و هاورها همه از style.css
+   هسته می‌آیند؛ این پوسته فقط توکن‌های --sb-* را می‌دهد (در بالای فایل،
+   برای هر رنگ و پوسته) به‌همراه سایه و هاله‌ی ظریف برند. */
 html[data-skin="banafsheh"] .sidebar {
-  border-color: var(--sb-line);
-  background: linear-gradient(180deg, var(--sb-bg1) 0%, color-mix(in srgb, var(--sb-bg1) 55%, var(--sb-bg2)) 45%, var(--sb-bg2) 100%);
   box-shadow: 0 30px 60px -30px rgba(3, 10, 30, .9);
 }
 html[data-skin="banafsheh"] .sidebar::before {
-  background: radial-gradient(360px 240px at 50% 0%, color-mix(in srgb, var(--brand) 22%, transparent), transparent 70%);
+  background: radial-gradient(360px 240px at 100% 0%, color-mix(in srgb, var(--brand) 20%, transparent), transparent 70%);
 }
-html[data-skin="banafsheh"] .sb-brand {
-  padding: 20px 18px 16px; border-bottom-color: var(--sb-line); min-height: 86px;
-}
-html[data-skin="banafsheh"] .sb-logo {
-  width: 46px; height: 46px; border-radius: 15px; color: var(--on-brand);
-  background: linear-gradient(140deg, var(--brand-text), var(--brand) 60%, var(--brand-2));
-  box-shadow: 0 14px 28px -10px color-mix(in srgb, var(--brand) 55%, transparent), inset 0 1px 0 rgba(255,255,255,.4);
-}
-html[data-skin="banafsheh"] .sb-brand-txt b { font-size: 1.16rem; font-weight: 900; letter-spacing: -.02em; color: var(--sb-text-strong); text-shadow: 0 2px 14px color-mix(in srgb, var(--brand) 35%, transparent); }
-html[data-skin="banafsheh"] .sb-brand-txt span { font-size: .7rem; color: var(--sb-acc); opacity: 1; font-weight: 700; }
-html[data-skin="banafsheh"] .sb-group {
-  padding: 14px 22px 7px; font-size: .66rem; font-weight: 800; letter-spacing: .2em;
-  text-transform: uppercase; color: color-mix(in srgb, var(--sb-text) 62%, transparent);
-}
-html[data-skin="banafsheh"] .sb-group:first-child { padding-top: 8px; }
-html[data-skin="banafsheh"] .sb-item {
-  min-height: 48px; border-radius: 15px; padding: 0 14px; gap: 12px; font-size: .95rem; font-weight: 700;
-  color: var(--sb-text); letter-spacing: -.01em; background: color-mix(in srgb, var(--sb-text-strong) 3.5%, transparent);
-}
-html[data-skin="banafsheh"] .sb-item > span:first-of-type { opacity: .9; }
-html[data-skin="banafsheh"] .sb-item:hover { background: var(--sb-hover); color: var(--sb-text-strong); }
-html[data-skin="banafsheh"] .sb-item.active {
-  background: linear-gradient(180deg, color-mix(in srgb, var(--brand) 22%, transparent), color-mix(in srgb, var(--brand) 10%, transparent));
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brand) 45%, transparent), inset 0 1px 0 rgba(255,255,255,.12);
-  color: var(--sb-text-strong); font-weight: 800; border-radius: 16px;
-}
-html[data-skin="banafsheh"] .sb-item.active::before {
-  content: ""; position: absolute; inset-inline-start: 0; top: 9px; bottom: 9px; width: 4px; border-radius: 4px;
-  background: linear-gradient(180deg, var(--brand-text), var(--brand)); box-shadow: 0 0 12px color-mix(in srgb, var(--brand) 80%, transparent);
-}
-html[data-skin="banafsheh"] .sb-item.active > span:first-of-type { color: var(--brand-text); opacity: 1; }
-html[data-skin="banafsheh"] .sb-pill { display: none; }
-html[data-skin="banafsheh"] .sb-badge { min-width: 24px; height: 24px; border-radius: 999px; font-size: .72rem; background: var(--danger); color: #fff; box-shadow: 0 6px 14px -6px color-mix(in srgb, var(--danger) 80%, transparent); }
-html[data-skin="banafsheh"] .sb-badge.soft { background: color-mix(in srgb, var(--sb-text-strong) 16%, transparent); color: var(--sb-text-strong); box-shadow: none; }
-html[data-skin="banafsheh"] .sb-cta {
-  margin: 2px 12px 10px; border-radius: 18px; padding: 8px; border: 1px solid color-mix(in srgb, var(--brand) 45%, transparent);
-  background: linear-gradient(150deg, color-mix(in srgb, var(--brand) 26%, transparent), color-mix(in srgb, var(--brand-2) 14%, transparent)); position: relative;
-}
-html[data-skin="banafsheh"] .sb-cta b { display: block; font-size: .88rem; color: var(--sb-text-strong); text-align: center; line-height: 1.5; }
-html[data-skin="banafsheh"] .sb-cta p { display: none; }
-html[data-skin="banafsheh"] .sb-cta button {
-  width: 100%; border: 0; cursor: pointer; border-radius: 13px; padding: 12px 14px; margin-top: 7px;
-  font: inherit; font-size: .86rem; font-weight: 800; color: var(--on-brand);
-  background: linear-gradient(135deg, var(--brand-text), var(--brand)); box-shadow: 0 16px 30px -12px color-mix(in srgb, var(--brand) 75%, transparent), inset 0 1px 0 rgba(255,255,255,.5);
-  transition: transform .3s var(--spring), filter .25s;
-}
-html[data-skin="banafsheh"] .sb-cta button:hover { transform: translateY(-2px); filter: brightness(1.06); }
-html[data-skin="banafsheh"] .sb-foot { padding: 12px; border-top: 1px solid var(--sb-line); }
-html[data-skin="banafsheh"] .sb-user { border-radius: 18px; padding: 10px 12px; background: color-mix(in srgb, var(--sb-text-strong) 9%, transparent); border: 1px solid color-mix(in srgb, var(--sb-text-strong) 14%, transparent); }
-html[data-skin="banafsheh"] .sb-user .avatar { box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand) 50%, transparent); }
-html[data-skin="banafsheh"] .sb-user-txt b { color: var(--sb-text-strong); font-size: .92rem; }
-html[data-skin="banafsheh"] .sb-user-txt span { color: var(--sb-text); opacity: 1; }
-html[data-skin="banafsheh"] .sb-user .icon-btn { color: var(--sb-text); }
-html[data-skin="banafsheh"] .sb-user .icon-btn:hover { color: var(--sb-text-strong); background: var(--sb-hover); }
-/* وقتی منو جمع می‌شود: ریل با آیکون‌های روشن و شعاع مشخص */
-html[data-skin="banafsheh"].sb-collapsed .sb-item { min-height: 54px; border-radius: 16px; padding-inline: 0; justify-content: center; }
-html[data-skin="banafsheh"].sb-collapsed .sb-item > span:first-of-type { width: 26px; height: 26px; display: grid; place-items: center; background: color-mix(in srgb, var(--sb-text-strong) 8%, transparent); border-radius: 12px; }
-html[data-skin="banafsheh"].sb-collapsed .sb-item:hover > span:first-of-type { background: color-mix(in srgb, var(--sb-text-strong) 18%, transparent); }
-html[data-skin="banafsheh"].sb-collapsed .sb-item.active > span:first-of-type { background: var(--brand); color: var(--on-brand); box-shadow: 0 0 16px color-mix(in srgb, var(--brand) 55%, transparent); }
-html[data-skin="banafsheh"].sb-collapsed .sb-brand { align-items: center; padding-inline: 0; }
-html[data-skin="banafsheh"].sb-collapsed .sb-user { background: none; border: 0; padding: 0; }
-html[data-skin="banafsheh"].sb-collapsed .sb-user .avatar-img { box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand) 50%, transparent); }
 
 /* ---------- نوار بالا ---------- */
 html[data-skin="banafsheh"] .topbar {
@@ -456,6 +395,21 @@ html[data-skin="banafsheh"] body[data-page="overview"] .d-legend button.hot { bo
 html[data-skin="banafsheh"] body[data-page="overview"] .donut-center b { font-size: 1.5rem; }
 html[data-skin="banafsheh"] body[data-page="overview"] .g-fin-3-charts { grid-template-columns: 1.7fr 1fr 1fr; }
 html[data-skin="banafsheh"] body[data-page="overview"] .fin-cal-b { padding-bottom: 10px; }
+/* ستون‌های ردیف نمودار هرگز از عرض صفحه بیرون نمی‌زنند (min-width نقشه حرارتی
+   و کارت‌ها خنثی می‌شود؛ اسکرول داخل خود کارت تقویم می‌ماند) */
+html[data-skin="banafsheh"] body[data-page="overview"] .g-fin-3 > * { min-width: 0; }
+html[data-skin="banafsheh"] body[data-page="overview"] .fin-cal-card { overflow: hidden; }
+html[data-skin="banafsheh"] body[data-page="overview"] .fin-cal-b,
+html[data-skin="banafsheh"] body[data-page="overview"] .fin-cal-b .hm-wrap { min-width: 0; max-width: 100%; }
+html[data-skin="banafsheh"] body[data-page="overview"] .fin-cal-card .hm.cal { min-width: 0; }
+/* برچسب مقدار فقط روی بلندترین میله؛ مقدار بقیه در تولتیپ هاور و محور مقادیر هست
+   (در ستون باریک، برچسب بالای هر ۷ میله روی هم می‌افتاد) */
+html[data-skin="banafsheh"] body[data-page="overview"] .fin-bars-card .bar-fill b { display: none; }
+html[data-skin="banafsheh"] body[data-page="overview"] .fin-bars-card .bar-fill.hot b {
+  display: block; font-size: .8rem; font-weight: 800; color: var(--brand-text);
+}
+html[data-skin="banafsheh"] body[data-page="overview"] .fin-bars-card .bars-grid em { font-size: .68rem; }
+html[data-skin="banafsheh"] body[data-page="overview"] .fin-bars-card .bars-x span { font-size: .8rem; }
 html[data-skin="banafsheh"] body[data-page="overview"] .fin-bars-b { display: flex; flex-direction: column; }
 html[data-skin="banafsheh"] body[data-page="overview"] .fin-bars-b .bars { padding-top: 6px; }
 html[data-skin="banafsheh"] body[data-page="overview"] .fin-bars-b .bars-plot { min-height: 250px; height: auto; flex: 1; }
