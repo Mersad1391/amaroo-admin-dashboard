@@ -218,6 +218,24 @@
           <div class="card-b"><div class="src-list" id="cityList"></div></div>
         </div>
       </div>
+
+      <!-- بخش‌های اختصاصی سپیدار: مالی ماه و الگوی ساعتی فروش -->
+      <div class="grid g-half">
+        <div class="card">
+          <div class="card-h"><h3>درآمد و هزینه‌ی ماه‌های اخیر</h3><span class="sub">شش ماه گذشته</span><span class="grow"></span><span class="avg-key">سود خالص ماه</span></div>
+          <div class="card-b">
+            <div class="bars" id="finBarsMini"></div>
+            <div class="chart-stats" id="finStatsMini"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>فروش در ساعات روز</h3><span class="sub">میانگین ۷ روز اخیر</span><span class="grow"></span><span class="avg-key">ساعت اوج با برچسب</span></div>
+          <div class="card-b">
+            <div class="bars" id="hourSales"></div>
+            <div class="chart-stats" id="hourStats"></div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- ===== محتوا ===== -->
@@ -241,10 +259,18 @@
         </div>
       </div>
 
-      <div class="grid">
+      <div class="grid g-half">
         <div class="card">
           <div class="card-h"><h3>رویدادهای اخیر</h3></div>
           <div class="card-b"><div class="feed" id="activityFeed"></div></div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>نوشته‌ها به تفکیک وضعیت</h3><span class="grow"></span><a class="btn btn-ghost btn-sm" href="posts.html">همه نوشته‌ها</a></div>
+          <div class="card-b">
+            <div class="mix-bar" id="postMixBar" aria-hidden="true"></div>
+            <div class="mix-list" id="postMixList"></div>
+            <div class="kv"><div class="kv-row"><span>مجموع نوشته‌ها</span><b class="num" id="postMixTotal"></b></div></div>
+          </div>
         </div>
       </div>
     </section>

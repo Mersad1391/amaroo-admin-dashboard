@@ -367,6 +367,21 @@ html[data-skin="sepidar"] .tbl th {
 html[data-skin="sepidar"] tbody tr:nth-child(even) { background: color-mix(in srgb, var(--brand) 4%, transparent); }
 html[data-skin="sepidar"] .st { border-radius: var(--r-sm); }
 
+/* خط ستونی زیر سربرگ کارت‌ها + خط کشیده پس از تیتر بخش‌ها (روزنامه‌ای) */
+html[data-skin="sepidar"] .card-h {
+  margin-inline: 20px; padding-inline: 0; padding-bottom: 10px;
+  border-bottom: 1px solid color-mix(in srgb, var(--brand) 28%, var(--border));
+}
+html[data-skin="sepidar"] .sec-head h2 { display: flex; align-items: center; width: 100%; }
+html[data-skin="sepidar"] .sec-head h2::after {
+  content: ''; flex: 1; min-width: 24px; margin-inline-start: 16px;
+  border-top: 3px double color-mix(in srgb, var(--brand) 50%, var(--border));
+}
+/* برچسب نمودار ساعتی فقط روی ساعت اوج */
+html[data-skin="sepidar"] #hourSales .bar-fill b { display: none; }
+html[data-skin="sepidar"] #hourSales .bar-fill.hot b { display: block; font-size: .8rem; font-weight: 800; color: var(--brand-text); }
+html[data-skin="sepidar"] #hourSales .bars-x span { font-size: .8rem; }
+
 /* ---------- جزئیات ---------- */
 html[data-skin="sepidar"] .avatar { border-radius: 34%; }
 html[data-skin="sepidar"] .toast { border-radius: var(--r-md); border: 1px solid color-mix(in srgb, var(--toast-acc) 55%, transparent); }

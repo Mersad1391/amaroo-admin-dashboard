@@ -246,6 +246,87 @@ const renderHealth = () => {
   }));
 };
 
+/* ---------- بخش‌های اختصاصی سپیدار در نمای کلی ---------- */
+const miniStat = (label, v, note) => el('div', {}, el('span', {}, label), el('b', { class: 'num' }, v), el('small', {}, note));
+
+/* مالی شش ماه اخیر: نمودار گروهی درآمد/هزینه + سود خالص ماه جاری */
+const renderFinMini = () => {
+  const map = new Map();
+  TRAFFIC.forEach((d) => {
+    const date = new Date(d.date + 'T12:00');
+    const key = jFmt(date, { month: 'long', year: 'numeric' });
+    if (!map.has(key)) map.set(key, { label: jFmt(date, { month: 'long' }), income: 0, orders: 0 });
+    const m = map.get(key); m.income += d.revenue; m.orders += d.orders;
+  });
+  const factors = [0.62, 0.58, 0.66, 0.60, 0.64, 0.59];
+  const months = Array.from(map.values()).slice(-6).map((m, i) => Object.assign(m, { cost: Math.round(m.income * factors[i % factors.length]) }));
+  const max = Math.max(...months.map((m) => Math.max(m.income, m.cost))) * 1.08;
+  const short = (v) => compactFmt.format(v * curFactor());
+  const holder = $('finBarsMini');
+  holder.classList.remove('in');
+  holder.replaceChildren(
+    el('div', { class: 'bars-plot' },
+      [0, 1, 2, 3, 4].map((g) => el('span', { class: 'bars-grid', style: 'bottom:' + g * 25 + '%' }, el('em', {}, short(max * g / 4)))),
+      el('div', { class: 'bars-row' }, months.map((m, i) => el('div', {
+        class: 'bar-col pair',
+        onmousemove: (e) => floatTip(e, '<b>' + m.label + '</b><br>درآمد: ' + money(m.income) + '<br>هزینه: ' + money(m.cost) + '<br>سود: <b>' + money(m.income - m.cost) + '</b>'),
+        onmouseleave: hideFloatTip,
+      },
+        el('div', { class: 'bar-fill', style: '--bh:' + (m.income / max * 100).toFixed(1) + '%;--d:' + i * 90 + 'ms' }),
+        el('div', { class: 'bar-fill hot', style: '--bh:' + (m.cost / max * 100).toFixed(1) + '%;--d:' + (i * 90 + 60) + 'ms' }))))),
+    el('div', { class: 'bars-x' }, months.map((m) => el('span', {}, m.label))));
+  void holder.offsetWidth;
+  onView(holder, () => holder.classList.add('in'));
+  const last = months[months.length - 1];
+  $('finStatsMini').replaceChildren(
+    miniStat('درآمد ماه جاری', moneyShort(last.income), fmtN(last.orders) + ' سفارش'),
+    miniStat('هزینه ماه جاری', moneyShort(last.cost), 'خرید، تبلیغ و حقوق'),
+    miniStat('سود خالص ماه', moneyShort(last.income - last.cost), 'حاشیه سود ' + fmtPct((last.income - last.cost) / last.income * 100, 0)));
+};
+
+/* فروش در ساعات روز: میانگین ۷ روز اخیر؛ ساعت اوج با برچسب مبلغ */
+const renderHourSales = () => {
+  const sums = Array(24).fill(0), counts = Array(24).fill(0);
+  const now = Date.now();
+  soldOrders().forEach((o) => {
+    const t = Date.parse(o.date);
+    if (Number.isNaN(t) || now - t > 7 * 864e5) return;
+    const h = new Date(t).getHours();
+    sums[h] += o.total || 0; counts[h]++;
+  });
+  const max = Math.max(...sums, 1);
+  const peak = sums.indexOf(Math.max(...sums));
+  const holder = $('hourSales');
+  holder.classList.remove('in');
+  holder.replaceChildren(
+    el('div', { class: 'bars-plot' },
+      el('div', { class: 'bars-row' }, sums.map((v, h) => el('div', {
+        class: 'bar-col',
+        onmousemove: (e) => floatTip(e, '<b>ساعت ' + toFa(h) + '</b><br>فروش: ' + money(v) + '<br>سفارش: ' + toFa(counts[h])),
+        onmouseleave: hideFloatTip,
+      }, el('div', { class: 'bar-fill' + (h === peak ? ' hot' : ''), style: '--bh:' + (v / max * 100).toFixed(1) + '%;--d:' + h * 35 + 'ms' }, el('b', {}, moneyShort(v))))))),
+    el('div', { class: 'bars-x' }, sums.map((_, h) => el('span', {}, h % 3 === 0 ? toFa(h) : ''))));
+  void holder.offsetWidth;
+  onView(holder, () => holder.classList.add('in'));
+  $('hourStats').replaceChildren(
+    miniStat('اوج فروش', 'ساعت ' + toFa(peak), moneyShort(sums[peak]) + ' در این ساعت'),
+    miniStat('میانگین هر ساعت', moneyShort(sums.reduce((s, v) => s + v, 0) / 24), 'فروش روزانه‌ی متوسط'),
+    miniStat('سفارش ۷ روز اخیر', toFa(counts.reduce((s, v) => s + v, 0)), 'به تفکیک ساعت روز'));
+};
+
+/* نوشته‌ها به تفکیک وضعیت */
+const renderPostMix = () => {
+  const defs = [['published', 'منتشرشده', 'var(--c2)'], ['review', 'در انتظار بازبینی', 'var(--c4)'], ['draft', 'پیش‌نویس', 'var(--c8)']];
+  const total = DB.posts.length || 1;
+  const parts = defs.map(([k, label, c]) => ({ k, label, c, n: DB.posts.filter((p) => p.status === k).length })).filter((p) => p.n);
+  $('postMixBar').replaceChildren(...parts.map((p) => el('i', { style: 'flex-grow:' + p.n + ';background:' + p.c, title: p.label })));
+  $('postMixList').replaceChildren(...parts.map((p) => el('a', { href: 'posts.html' },
+    el('span', { class: 'dot', style: 'background:' + p.c }), el('span', {}, p.label),
+    el('b', { class: 'num' }, toFa(p.n)), el('small', { class: 'num' }, fmtPct(p.n / total * 100, 0)))));
+  $('postMixTotal').textContent = toFa(DB.posts.length);
+  onView($('postMixBar'), () => $('postMixBar').classList.add('in'));
+};
+
 /* ---------- ساخت همه بخش‌ها ---------- */
 function renderHome() {
   renderToday();
@@ -255,6 +336,9 @@ function renderHome() {
   renderCities();
   renderProducts();
   renderTopPosts();
+  renderFinMini();
+  renderHourSales();
+  renderPostMix();
   renderHomeComments();
   renderHealth();
 }
